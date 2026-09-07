@@ -2,14 +2,16 @@
 
 import React from "react";
 import { CRMProvider } from "@/context/CRMContext";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { TopNav } from "@/components/layout/TopNav";
-import { UndoToast } from "@/components/layout/UndoToast";
-import { CompanyDetailDrawer } from "@/components/drawer/CompanyDetailDrawer";
-import { StageTransitionModal } from "@/components/modals/StageTransitionModal";
-import { NewDealModal } from "@/components/modals/NewDealModal";
-import { LoyalRecommendationModal } from "@/components/modals/LoyalRecommendationModal";
-import { CSVModal } from "@/components/modals/CSVModal";
+import {
+  Sidebar,
+  TopNav,
+  UndoToast,
+  CompanyDetailDrawer,
+  StageTransitionModal,
+  NewDealModal,
+  LoyalRecommendationModal,
+  CSVModal,
+} from "./_component";
 
 export default function DashboardLayout({
   children,

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Organization, PipelineStage, CustomerStage } from "@/types/crm";
 import { useCRM } from "@/context/CRMContext";
-import { formatCurrencyKR, getDaysSince, checkLoyalEligibility } from "@/lib/analytics";
+import { formatCurrencyKR, getDaysSince, getDaysUntil, checkLoyalEligibility } from "@/lib/analytics";
 import {
   Calendar,
   MoreVertical,
@@ -14,10 +14,10 @@ import {
 
 interface CustomerCardProps {
   org: Organization;
-  stage: PipelineStage;
+  stage?: PipelineStage;
 }
 
-export function CustomerCard({ org, stage }: CustomerCardProps) {
+export function CustomerCard({ org }: CustomerCardProps) {
   const {
     moveCustomerStage,
     setSelectedOrgId,
@@ -52,9 +52,7 @@ export function CustomerCard({ org, stage }: CustomerCardProps) {
   let renewalText = "갱신일 미정";
   let isRenewalUrgent = false;
   if (org.renewalExpectedAt) {
-    const diffDays = Math.ceil(
-      (new Date(org.renewalExpectedAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-    );
+    const diffDays = getDaysUntil(org.renewalExpectedAt);
     if (diffDays < 0) {
       renewalText = `만료 ${Math.abs(diffDays)}일 경과`;
       isRenewalUrgent = true;

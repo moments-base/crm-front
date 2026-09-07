@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 import {
   Deal,
   Organization,
@@ -13,6 +13,7 @@ import {
   ViewTab,
   FilterCriteria,
   CustomerStage,
+  StageTransitionExtraData,
 } from "@/types/crm";
 import {
   SALES_STAGES,
@@ -30,10 +31,21 @@ import {
   calculateTodayMetrics,
   checkLoyalEligibility,
   getDaysSince,
+  getDaysUntil,
   StageFunnelMetric,
   BottleneckDiagnosis,
   TodayDashboardMetrics,
 } from "@/lib/analytics";
+import {
+  fetchCrmBootstrap,
+  transitionDealApi,
+  updateCustomerStageApi,
+  createDealApi,
+  createActivityApi,
+  updateDealApi,
+  updateOrganizationApi,
+  resetCrmDataApi,
+} from "@/lib/api";
 
 export interface UndoState {
   dealId: string;
@@ -99,7 +111,7 @@ interface CRMContextType {
   executeDealTransition: (
     dealId: string,
     targetStageId: string,
-    extraData?: Record<string, any>,
+    extraData?: StageTransitionExtraData,
     reason?: string
   ) => void;
   moveCustomerStage: (orgId: string, targetStageId: CustomerStage) => void;
@@ -166,9 +178,39 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     }
   }, [undoState]);
 
+  // Sync initial CRM data from Spring Boot Backend
+  useEffect(() => {
+    let isMounted = true;
+    fetchCrmBootstrap()
+      .then((data) => {
+        if (!isMounted || !data) return;
+        queueMicrotask(() => {
+          if (data.deals?.length > 0) setDeals(data.deals);
+          if (data.organizations?.length > 0) setOrganizations(data.organizations);
+          if (data.contacts?.length > 0) setContacts(data.contacts);
+          if (data.activities?.length > 0) setActivities(data.activities);
+          if (data.purchases?.length > 0) setPurchases(data.purchases);
+          if (data.transitions?.length > 0) setTransitions(data.transitions);
+        });
+      })
+      .catch((err) => {
+        console.info("Backend offline or initializing, running in local mode:", err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Derived lookups
-  const getOrgById = (id?: string) => organizations.find((o) => o.id === id);
-  const getContactById = (id?: string) => contacts.find((c) => c.id === id);
+  const getOrgById = useCallback(
+    (id?: string) => organizations.find((o) => o.id === id),
+    [organizations]
+  );
+  const getContactById = useCallback(
+    (id?: string) => contacts.find((c) => c.id === id),
+    [contacts]
+  );
 
   // Compute analytics
   const { metrics: funnelMetrics, bottleneck } = useMemo(() => {
@@ -225,14 +267,13 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   const executeDealTransition = (
     dealId: string,
     targetStageId: string,
-    extraData?: Record<string, any>,
+    extraData?: StageTransitionExtraData,
     reason?: string
   ) => {
     const deal = deals.find((d) => d.id === dealId);
     if (!deal) return;
 
     const fromStageId = deal.stageId;
-    const fromStage = SALES_STAGES.find((s) => s.id === fromStageId);
     const toStage = SALES_STAGES.find((s) => s.id === targetStageId);
     const org = getOrgById(deal.organizationId);
 
@@ -354,6 +395,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
     // Close pending modal
     setPendingTransition(null);
+
+    // Sync transition with Spring Boot Backend
+    transitionDealApi(dealId, targetStageId, extraData, reason).catch((err) => {
+      console.warn("Failed to sync transition with backend, keeping local state:", err);
+    });
   };
 
   // Move Customer across Customer Stages
@@ -375,6 +421,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         return o;
       })
     );
+
+    // Sync with Spring Boot Backend
+    updateCustomerStageApi(orgId, targetStageId).catch((err) => {
+      console.warn("Failed to sync customer stage with backend:", err);
+    });
   };
 
   // Promote to Loyal Customer
@@ -426,6 +477,9 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           : d
       )
     );
+    updateDealApi(dealId, updates).catch((err) => {
+      console.warn("Failed to sync deal update with backend:", err);
+    });
   };
 
   // Update Organization details
@@ -437,6 +491,9 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           : o
       )
     );
+    updateOrganizationApi(orgId, updates).catch((err) => {
+      console.warn("Failed to sync organization update with backend:", err);
+    });
   };
 
   // Add an Activity to a customer/deal
@@ -467,6 +524,10 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         return o;
       })
     );
+
+    createActivityApi(newAct).catch((err) => {
+      console.warn("Failed to sync activity with backend:", err);
+    });
   };
 
   // Create new Deal & optionally Organization/Contact
@@ -552,6 +613,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     setTransitions((prev) => [transition, ...prev]);
 
     setIsNewDealModalOpen(false);
+
+    // Sync with Spring Boot Backend
+    createDealApi(payload).catch((err) => {
+      console.warn("Failed to sync created deal with backend:", err);
+    });
   };
 
   // Reset to initial mock dataset
@@ -566,6 +632,20 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     setActiveFilter("all");
     setSearchQuery("");
     setUndoState(null);
+
+    resetCrmDataApi()
+      .then((data) => {
+        if (!data) return;
+        if (data.deals?.length > 0) setDeals(data.deals);
+        if (data.organizations?.length > 0) setOrganizations(data.organizations);
+        if (data.contacts?.length > 0) setContacts(data.contacts);
+        if (data.activities?.length > 0) setActivities(data.activities);
+        if (data.purchases?.length > 0) setPurchases(data.purchases);
+        if (data.transitions?.length > 0) setTransitions(data.transitions);
+      })
+      .catch((err) => {
+        console.warn("Failed to reset backend database, reset locally:", err);
+      });
   };
 
   // Filtered Deals based on activeFilter & searchQuery
@@ -588,7 +668,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       }
       return true;
     });
-  }, [deals, organizations, activeFilter, searchQuery]);
+  }, [deals, getOrgById, activeFilter, searchQuery]);
 
   // Filtered Customers based on activeFilter & searchQuery
   const filteredCustomers = useMemo(() => {
@@ -605,9 +685,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       }
       if (activeFilter === "repurchase_this_month") {
         if (!org.renewalExpectedAt) return false;
-        const diffDays = Math.ceil(
-          (new Date(org.renewalExpectedAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-        );
+        const diffDays = getDaysUntil(org.renewalExpectedAt);
         return diffDays >= -5 && diffDays <= 35;
       }
       return true;

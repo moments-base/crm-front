@@ -1,130 +1,57 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useCRM } from "@/context/CRMContext";
+import React from "react";
 import {
   X,
   AlertTriangle,
   Sparkles,
 } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
+import { useStageTransitionModal } from "../_hook";
 
 export function StageTransitionModal() {
   const {
-    pendingTransition,
-    setPendingTransition,
-    executeDealTransition,
-    getOrgById,
-    contacts,
-  } = useCRM();
+    isOpen,
+    deal,
+    targetStage,
+    fromStage,
+    isBackward,
+    isSkip,
+    org,
+    proposalAmount,
+    setProposalAmount,
+    proposalContent,
+    setProposalContent,
+    nextAction,
+    setNextAction,
+    nextActionAt,
+    setNextActionAt,
+    expectedCloseDate,
+    setExpectedCloseDate,
+    decisionMaker,
+    setDecisionMaker,
+    probability,
+    setProbability,
+    actualAmount,
+    setActualAmount,
+    contractDate,
+    setContractDate,
+    serviceStartDate,
+    setServiceStartDate,
+    serviceEndDate,
+    setServiceEndDate,
+    productName,
+    setProductName,
+    backwardReason,
+    setBackwardReason,
+    customReason,
+    setCustomReason,
+    formError,
+    handleClose,
+    handleSubmit,
+  } = useStageTransitionModal();
 
-  const [proposalAmount, setProposalAmount] = useState<number>(20000000);
-  const [proposalContent, setProposalContent] = useState("");
-  const [nextAction, setNextAction] = useState("");
-  const [nextActionAt, setNextActionAt] = useState("");
-
-  const [expectedCloseDate, setExpectedCloseDate] = useState("");
-  const [decisionMaker, setDecisionMaker] = useState("");
-  const [probability, setProbability] = useState<number>(70);
-
-  const [actualAmount, setActualAmount] = useState<number>(20000000);
-  const [contractDate, setContractDate] = useState("");
-  const [serviceStartDate, setServiceStartDate] = useState("");
-  const [serviceEndDate, setServiceEndDate] = useState("");
-  const [productName, setProductName] = useState("연간 B2B 엔터프라이즈 라이선스");
-
-  const [backwardReason, setBackwardReason] = useState("고객 요구사항 재확인");
-  const [customReason, setCustomReason] = useState("");
-
-  const [formError, setFormError] = useState("");
-
-  useEffect(() => {
-    if (pendingTransition) {
-      const { deal } = pendingTransition;
-      const todayStr = new Date().toISOString().split("T")[0];
-      const nextWeekStr = new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0];
-      const nextYearStr = new Date(Date.now() + 365 * 86400000).toISOString().split("T")[0];
-
-      setProposalAmount(deal.expectedAmount || 20000000);
-      setActualAmount(deal.expectedAmount || 20000000);
-      setNextAction(deal.nextAction || "제안서 피드백 확인");
-      setNextActionAt(nextWeekStr);
-      setExpectedCloseDate(deal.expectedCloseDate || nextWeekStr);
-      setContractDate(todayStr);
-      setServiceStartDate(todayStr);
-      setServiceEndDate(nextYearStr);
-      setFormError("");
-    }
-  }, [pendingTransition]);
-
-  if (!pendingTransition) return null;
-
-  const { deal, targetStage, fromStage, isBackward, isSkip } = pendingTransition;
-  const org = getOrgById(deal.organizationId);
-
-  const handleClose = () => {
-    setPendingTransition(null);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError("");
-
-    const extraData: Record<string, any> = {};
-    let finalReason = undefined;
-
-    if (isBackward) {
-      finalReason =
-        backwardReason === "기타" ? customReason || "기타 사유" : backwardReason;
-      executeDealTransition(deal.id, targetStage.id, extraData, finalReason);
-      return;
-    }
-
-    if (targetStage.id === "proposal") {
-      if (!proposalAmount || proposalAmount <= 0) {
-        setFormError("예상 계약금액을 올바르게 입력해 주세요.");
-        return;
-      }
-      if (!nextAction.trim()) {
-        setFormError("다음 행동을 입력해 주세요.");
-        return;
-      }
-      if (!nextActionAt) {
-        setFormError("다음 행동 예정일을 선택해 주세요.");
-        return;
-      }
-      extraData.expectedAmount = proposalAmount;
-      extraData.proposalContent = proposalContent;
-      extraData.nextAction = nextAction;
-      extraData.nextActionAt = nextActionAt;
-    } else if (targetStage.id === "negotiation") {
-      if (!expectedCloseDate) {
-        setFormError("예상 계약일을 선택해 주세요.");
-        return;
-      }
-      extraData.expectedCloseDate = expectedCloseDate;
-      extraData.decisionMaker = decisionMaker;
-      extraData.probability = probability / 100;
-      extraData.nextAction = "최종 계약서 날인 및 조율";
-      extraData.nextActionAt = expectedCloseDate;
-    } else if (targetStage.id === "won") {
-      if (!actualAmount || actualAmount <= 0) {
-        setFormError("실제 계약금액을 올바르게 입력해 주세요.");
-        return;
-      }
-      if (!contractDate) {
-        setFormError("계약 체결일을 선택해 주세요.");
-        return;
-      }
-      extraData.actualAmount = actualAmount;
-      extraData.contractDate = contractDate;
-      extraData.contractStartedAt = serviceStartDate;
-      extraData.contractEndedAt = serviceEndDate;
-      extraData.productName = productName;
-    }
-
-    executeDealTransition(deal.id, targetStage.id, extraData, finalReason);
-  };
+  if (!isOpen || !deal || !targetStage || !fromStage) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/30 backdrop-blur-2xs animate-fadeIn">

@@ -15,6 +15,11 @@ export function TopNav() {
 
   const pathname = usePathname();
 
+  // Do not render TopNav on /dashboard (Today's Dashboard)
+  if (pathname === "/dashboard") {
+    return null;
+  }
+
   const getBreadcrumb = () => {
     switch (pathname) {
       case "/dashboard/sales":
@@ -75,7 +80,10 @@ export function TopNav() {
         {/* Date Indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-2 text-xs font-normal text-neutral-600 bg-white border border-neutral-200 rounded-xl">
           <Calendar className="w-3.5 h-3.5 text-neutral-400" />
-          <span>2026.09 (오늘)</span>
+          <span>
+            {new Date().getFullYear()}.
+            {String(new Date().getMonth() + 1).padStart(2, "0")} (오늘)
+          </span>
         </div>
 
         {/* New Deal Primary Button */}

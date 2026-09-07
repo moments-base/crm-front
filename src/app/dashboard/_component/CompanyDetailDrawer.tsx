@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import { useCRM } from "@/context/CRMContext";
+import React from "react";
 import {
   X,
   Calendar,
@@ -14,120 +13,54 @@ import {
   ExternalLink,
   CheckCircle2,
 } from "lucide-react";
-import { formatCurrencyKR, getDaysSince } from "@/lib/analytics";
+import { formatCurrencyKR } from "@/lib/analytics";
 import { ActivityType } from "@/types/crm";
+import { useCompanyDetailDrawer } from "../_hook";
+
+function getActivityIcon(type: ActivityType) {
+  switch (type) {
+    case "meeting":
+      return <User className="w-3.5 h-3.5 text-neutral-600" />;
+    case "call":
+      return <Phone className="w-3.5 h-3.5 text-neutral-600" />;
+    case "proposal":
+      return <FileText className="w-3.5 h-3.5 text-neutral-600" />;
+    case "contract":
+      return <CheckCircle2 className="w-3.5 h-3.5 text-neutral-600" />;
+    default:
+      return <MessageSquare className="w-3.5 h-3.5 text-neutral-400" />;
+  }
+}
 
 export function CompanyDetailDrawer() {
   const {
-    selectedOrgId,
-    setSelectedOrgId,
-    selectedDealId,
-    setSelectedDealId,
-    getOrgById,
-    deals,
-    contacts,
-    employments,
-    activities,
-    purchases,
-    salesStages,
-    updateDeal,
-    addActivity,
-  } = useCRM();
+    isOpen,
+    org,
+    activeDeal,
+    orgContacts,
+    orgEmployments,
+    orgActivities,
+    currentStage,
+    dwellDays,
+    lastResponseDays,
+    newActivityType,
+    setNewActivityType,
+    newActivitySubject,
+    setNewActivitySubject,
+    newActivityContent,
+    setNewActivityContent,
+    isEditingNextAction,
+    setIsEditingNextAction,
+    editNextActionText,
+    setEditNextActionText,
+    editNextActionDate,
+    setEditNextActionDate,
+    handleClose,
+    handleSaveNextAction,
+    handleAddActivity,
+  } = useCompanyDetailDrawer();
 
-  const [newActivityType, setNewActivityType] = useState<ActivityType>("note");
-  const [newActivitySubject, setNewActivitySubject] = useState("");
-  const [newActivityContent, setNewActivityContent] = useState("");
-
-  const [isEditingNextAction, setIsEditingNextAction] = useState(false);
-  const [editNextActionText, setEditNextActionText] = useState("");
-  const [editNextActionDate, setEditNextActionDate] = useState("");
-
-  if (!selectedOrgId && !selectedDealId) return null;
-
-  let org = selectedOrgId ? getOrgById(selectedOrgId) : undefined;
-  let activeDeal = selectedDealId
-    ? deals.find((d) => d.id === selectedDealId)
-    : deals.find((d) => d.organizationId === org?.id && d.status === "open");
-
-  if (!org && activeDeal) {
-    org = getOrgById(activeDeal.organizationId);
-  }
-
-  if (!org) return null;
-
-  const orgContacts = contacts.filter(
-    (c) => c.currentOrganizationId === org?.id
-  );
-  const orgEmployments = employments.filter(
-    (e) => e.organizationId === org?.id
-  );
-  const orgActivities = activities
-    .filter((a) => a.organizationId === org?.id)
-    .sort(
-      (a, b) =>
-        new Date(b.occurredAt).getTime() - new Date(a.occurredAt).getTime()
-    );
-  const orgPurchases = purchases.filter((p) => p.organizationId === org?.id);
-
-  const currentStage = activeDeal
-    ? salesStages.find((s) => s.id === activeDeal.stageId)
-    : undefined;
-
-  const dwellDays = activeDeal
-    ? getDaysSince(activeDeal.enteredCurrentStageAt)
-    : 0;
-
-  const lastResponseDays = org.lastInboundAt
-    ? getDaysSince(org.lastInboundAt)
-    : undefined;
-
-  const handleClose = () => {
-    setSelectedOrgId(null);
-    setSelectedDealId(null);
-    setIsEditingNextAction(false);
-  };
-
-  const handleSaveNextAction = () => {
-    if (activeDeal) {
-      updateDeal(activeDeal.id, {
-        nextAction: editNextActionText,
-        nextActionAt: editNextActionDate || undefined,
-      });
-      setIsEditingNextAction(false);
-    }
-  };
-
-  const handleAddActivity = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newActivitySubject.trim()) return;
-
-    addActivity({
-      organizationId: org!.id,
-      dealId: activeDeal?.id,
-      type: newActivityType,
-      subject: newActivitySubject,
-      content: newActivityContent,
-      direction: "outbound",
-    });
-
-    setNewActivitySubject("");
-    setNewActivityContent("");
-  };
-
-  const getActivityIcon = (type: ActivityType) => {
-    switch (type) {
-      case "meeting":
-        return <User className="w-3.5 h-3.5 text-neutral-600" />;
-      case "call":
-        return <Phone className="w-3.5 h-3.5 text-neutral-600" />;
-      case "proposal":
-        return <FileText className="w-3.5 h-3.5 text-neutral-600" />;
-      case "contract":
-        return <CheckCircle2 className="w-3.5 h-3.5 text-neutral-600" />;
-      default:
-        return <MessageSquare className="w-3.5 h-3.5 text-neutral-400" />;
-    }
-  };
+  if (!isOpen || !org) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/20 backdrop-blur-2xs animate-fadeIn">

@@ -6,7 +6,6 @@ import { useCRM } from "@/context/CRMContext";
 import { formatCurrencyKR, getDaysSince } from "@/lib/analytics";
 import {
   Calendar,
-  Clock,
   User,
   MoreVertical,
   CheckCircle,

@@ -3,7 +3,6 @@ import {
   Organization,
   StageTransition,
   PipelineStage,
-  Contact,
 } from "@/types/crm";
 import { SALES_STAGES } from "./mockData";
 
@@ -50,6 +49,13 @@ export function getDaysSince(dateString?: string): number {
   if (!dateString) return 0;
   const diff = Date.now() - new Date(dateString).getTime();
   return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+}
+
+// Calculate days until target date (positive = future, negative = past)
+export function getDaysUntil(dateString?: string): number {
+  if (!dateString) return 0;
+  const diff = new Date(dateString).getTime() - Date.now();
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
 // Format Korean currency nicely (e.g. 20000000 -> 2,000만원, 150000000 -> 1억 5,000만원)

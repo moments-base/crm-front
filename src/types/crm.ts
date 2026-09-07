@@ -127,6 +127,20 @@ export interface PipelineStage {
   maxDaysWarning?: number;
 }
 
+export interface StageTransitionExtraData {
+  expectedAmount?: number | string;
+  probability?: number | string;
+  expectedCloseDate?: string;
+  actualAmount?: number | string;
+  nextAction?: string;
+  nextActionAt?: string;
+  productName?: string;
+  contractDate?: string;
+  contractStartedAt?: string;
+  contractEndedAt?: string;
+  [key: string]: unknown;
+}
+
 export interface StageTransition {
   id: string;
   entityType: "deal" | "organization";
@@ -140,7 +154,7 @@ export interface StageTransition {
 
   durationInPreviousStageSeconds?: number;
   reason?: string;
-  extraData?: Record<string, any>;
+  extraData?: StageTransitionExtraData;
 }
 
 export interface Activity {
