@@ -2,8 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { useCRM } from "@/context/CRMContext";
-import { formatCurrencyKR } from "@/lib/analytics";
+import { formatCurrencyKR, BottleneckDiagnosis } from "@/lib/analytics";
 import {
   TrendingDown,
   Clock,
@@ -12,9 +11,17 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export function BottleneckAnalysis() {
+import { useFunnelAnalytics } from "../_hook/useFunnelAnalytics";
+
+export function BottleneckAnalysis({
+  bottleneck: propBottleneck,
+}: {
+  bottleneck?: BottleneckDiagnosis | null;
+} = {}) {
   const router = useRouter();
-  const { bottleneck, setActiveFilter } = useCRM();
+  const { bottleneck: hookBottleneck } = useFunnelAnalytics();
+  const bottleneck =
+    propBottleneck !== undefined ? propBottleneck : hookBottleneck;
 
   if (!bottleneck) return null;
 
@@ -38,8 +45,7 @@ export function BottleneckAnalysis() {
 
         <button
           onClick={() => {
-            setActiveFilter("stagnant_7d");
-            router.push("/dashboard/sales");
+            router.push("/dashboard/sales?filter=stagnant_7d");
           }}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-colors self-start sm:self-auto"
         >

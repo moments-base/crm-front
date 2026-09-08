@@ -7,9 +7,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
-import { useStageTransitionModal } from "../_hook";
+import { useStageTransitionModal, StageTransitionModalProps } from "../_hook";
 
-export function StageTransitionModal() {
+export function StageTransitionModal(props: StageTransitionModalProps = {}) {
   const {
     isOpen,
     deal,
@@ -49,7 +49,7 @@ export function StageTransitionModal() {
     formError,
     handleClose,
     handleSubmit,
-  } = useStageTransitionModal();
+  } = useStageTransitionModal(props);
 
   if (!isOpen || !deal || !targetStage || !fromStage) return null;
 

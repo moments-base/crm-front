@@ -5,6 +5,21 @@ import { useCRM } from "@/context/CRMContext";
 import { getDaysSince } from "@/lib/analytics";
 import { ActivityType, Activity, Contact, Deal, Employment, Organization, PipelineStage, Purchase } from "@/types/crm";
 
+export interface UseCompanyDetailDrawerProps {
+  selectedOrgId?: string | null;
+  selectedDealId?: string | null;
+  onClose?: () => void;
+  org?: Organization;
+  activeDeal?: Deal;
+  orgContacts?: Contact[];
+  orgEmployments?: Employment[];
+  orgActivities?: Activity[];
+  orgPurchases?: Purchase[];
+  salesStages?: PipelineStage[];
+  onUpdateDeal?: (dealId: string, updates: Partial<Deal>) => void;
+  onAddActivity?: (activity: Omit<Activity, "id" | "occurredAt" | "createdBy"> & { occurredAt?: string }) => void;
+}
+
 export interface UseCompanyDetailDrawerReturn {
   isOpen: boolean;
   org?: Organization;
@@ -33,22 +48,30 @@ export interface UseCompanyDetailDrawerReturn {
   handleAddActivity: (e: React.FormEvent) => void;
 }
 
-export function useCompanyDetailDrawer(): UseCompanyDetailDrawerReturn {
-  const {
-    selectedOrgId,
-    setSelectedOrgId,
-    selectedDealId,
-    setSelectedDealId,
-    getOrgById,
-    deals,
-    contacts,
-    employments,
-    activities,
-    purchases,
-    salesStages,
-    updateDeal,
-    addActivity,
-  } = useCRM();
+export function useCompanyDetailDrawer(
+  props: UseCompanyDetailDrawerProps = {}
+): UseCompanyDetailDrawerReturn {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Outside CRMProvider
+  }
+
+  const selectedOrgId =
+    props.selectedOrgId !== undefined ? props.selectedOrgId : crmContext?.selectedOrgId;
+  const selectedDealId =
+    props.selectedDealId !== undefined ? props.selectedDealId : crmContext?.selectedDealId;
+
+  const deals: Deal[] = crmContext?.deals || [];
+  const contacts: Contact[] = props.orgContacts || crmContext?.contacts || [];
+  const employments: Employment[] = props.orgEmployments || crmContext?.employments || [];
+  const activities: Activity[] = props.orgActivities || crmContext?.activities || [];
+  const purchases: Purchase[] = props.orgPurchases || crmContext?.purchases || [];
+  const salesStages: PipelineStage[] = props.salesStages || crmContext?.salesStages || [];
+
+  const updateDeal = props.onUpdateDeal || crmContext?.updateDeal || (() => {});
+  const addActivity = props.onAddActivity || crmContext?.addActivity || (() => {});
 
   const [newActivityType, setNewActivityType] = useState<ActivityType>("note");
   const [newActivitySubject, setNewActivitySubject] = useState("");
@@ -84,13 +107,15 @@ export function useCompanyDetailDrawer(): UseCompanyDetailDrawerReturn {
     };
   }
 
-  let org = selectedOrgId ? getOrgById(selectedOrgId) : undefined;
-  const activeDeal = selectedDealId
-    ? deals.find((d) => d.id === selectedDealId)
-    : deals.find((d) => d.organizationId === org?.id && d.status === "open");
+  let org = props.org || (selectedOrgId ? crmContext?.getOrgById?.(selectedOrgId) : undefined);
+  const activeDeal =
+    props.activeDeal ||
+    (selectedDealId
+      ? deals.find((d) => d.id === selectedDealId)
+      : deals.find((d) => d.organizationId === org?.id && d.status === "open"));
 
   if (!org && activeDeal) {
-    org = getOrgById(activeDeal.organizationId);
+    org = crmContext?.getOrgById?.(activeDeal.organizationId);
   }
 
   if (!org) {
@@ -119,19 +144,19 @@ export function useCompanyDetailDrawer(): UseCompanyDetailDrawerReturn {
     };
   }
 
-  const orgContacts = contacts.filter(
+  const orgContacts = props.orgContacts || contacts.filter(
     (c) => c.currentOrganizationId === org?.id
   );
-  const orgEmployments = employments.filter(
+  const orgEmployments = props.orgEmployments || employments.filter(
     (e) => e.organizationId === org?.id
   );
-  const orgActivities = activities
+  const orgActivities = props.orgActivities || activities
     .filter((a) => a.organizationId === org?.id)
     .sort(
       (a, b) =>
         new Date(b.occurredAt).getTime() - new Date(a.occurredAt).getTime()
     );
-  const orgPurchases = purchases.filter((p) => p.organizationId === org?.id);
+  const orgPurchases = props.orgPurchases || purchases.filter((p) => p.organizationId === org?.id);
 
   const currentStage = activeDeal
     ? salesStages.find((s) => s.id === activeDeal.stageId)
@@ -146,8 +171,12 @@ export function useCompanyDetailDrawer(): UseCompanyDetailDrawerReturn {
     : undefined;
 
   const handleClose = () => {
-    setSelectedOrgId(null);
-    setSelectedDealId(null);
+    if (props.onClose) {
+      props.onClose();
+    } else {
+      crmContext?.setSelectedOrgId?.(null);
+      crmContext?.setSelectedDealId?.(null);
+    }
     setIsEditingNextAction(false);
   };
 

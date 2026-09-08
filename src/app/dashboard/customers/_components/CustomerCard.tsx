@@ -12,18 +12,34 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-interface CustomerCardProps {
+export interface CustomerCardProps {
   org: Organization;
   stage?: PipelineStage;
+  customerStages?: PipelineStage[];
+  onMoveStage?: (orgId: string, stageId: CustomerStage) => void;
+  onSelectOrg?: (orgId: string) => void;
+  onRecommendLoyal?: (org: Organization) => void;
 }
 
-export function CustomerCard({ org }: CustomerCardProps) {
-  const {
-    moveCustomerStage,
-    setSelectedOrgId,
-    customerStages,
-    setLoyalRecommendationOrg,
-  } = useCRM();
+export function CustomerCard({
+  org,
+  stage,
+  customerStages: propStages,
+  onMoveStage,
+  onSelectOrg,
+  onRecommendLoyal,
+}: CustomerCardProps) {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Outside CRMProvider
+  }
+
+  const customerStages = propStages || crmContext?.customerStages || [];
+  const moveCustomerStage = onMoveStage || crmContext?.moveCustomerStage || (() => {});
+  const setSelectedOrgId = onSelectOrg || crmContext?.setSelectedOrgId || (() => {});
+  const setLoyalRecommendationOrg = onRecommendLoyal || crmContext?.setLoyalRecommendationOrg || (() => {});
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -59,13 +75,16 @@ export function CustomerCard({ org }: CustomerCardProps) {
     } else if (diffDays === 0) {
       renewalText = "오늘 갱신일";
       isRenewalUrgent = true;
-    } else {
+    } else if (diffDays <= 30) {
       renewalText = `갱신 D-${diffDays}`;
-      isRenewalUrgent = diffDays <= 30;
+      isRenewalUrgent = diffDays <= 7;
+    } else {
+      renewalText = `${org.renewalExpectedAt.slice(0, 10)} 갱신`;
     }
   }
 
-  const isLoyalEligible = checkLoyalEligibility(org);
+  const isEligibleForLoyal =
+    org.customerStage !== "loyal" && checkLoyalEligibility(org);
 
   const handleDragStart = (e: React.DragEvent) => {
     e.dataTransfer.setData("text/plain", org.id);
@@ -124,7 +143,7 @@ export function CustomerCard({ org }: CustomerCardProps) {
               <div className="px-3 py-1 text-[10px] font-normal text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1">
                 고객 단계 변경
               </div>
-              {customerStages.map((s) => (
+              {customerStages.map((s: PipelineStage) => (
                 <button
                   key={s.id}
                   disabled={s.id === org.customerStage}
@@ -140,94 +159,72 @@ export function CustomerCard({ org }: CustomerCardProps) {
                 >
                   <span>{s.name}</span>
                   {s.id === org.customerStage && (
-                    <CheckCircle2 className="w-3 h-3 text-neutral-900" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
                   )}
                 </button>
               ))}
-              <div className="border-t border-neutral-100 mt-1 pt-1">
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    openDrawer();
-                  }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-neutral-50 text-neutral-900 font-normal flex items-center gap-1.5"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>고객 상세 보기</span>
-                </button>
-              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Cumulative Revenue */}
-      <div className="flex items-baseline justify-between mb-2.5">
-        <div>
-          <span className="text-[10px] text-neutral-400 block font-normal">누적 매출</span>
-          <span className="text-xs font-medium text-neutral-900">
-            {formatCurrencyKR(org.totalRevenue)}
-          </span>
+      {/* Cumulative Revenue & Purchase Count */}
+      <div className="flex items-baseline justify-between mt-3">
+        <div className="text-xs font-medium text-neutral-900">
+          {formatCurrencyKR(org.totalRevenue)}
         </div>
-        <span className="text-[11px] text-neutral-400 font-normal">
-          구매 {org.purchaseCount}회
-        </span>
+        <div className="text-[11px] font-normal text-neutral-400">
+          누적 {org.purchaseCount}회 구매
+        </div>
       </div>
 
-      {/* Renewal D-Day & Last contact alerts */}
-      <div className="space-y-1.5 mb-3 text-xs">
-        <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-neutral-100">
-          <span className="text-neutral-400 flex items-center gap-1 text-[11px] font-normal">
-            <Calendar className="w-3 h-3 text-neutral-400" />
-            <span>갱신·재구매</span>
-          </span>
+      {/* Renewal / Contract Period Status */}
+      <div className="mt-3 flex items-center gap-2 flex-wrap">
+        <span
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-normal border ${
+            isRenewalUrgent
+              ? "bg-white text-neutral-900 border-neutral-900 font-medium"
+              : "bg-white text-neutral-500 border-neutral-200"
+          }`}
+        >
+          <Calendar className="w-3 h-3 text-neutral-400" />
+          <span>{renewalText}</span>
+        </span>
+
+        {lastContactDays !== undefined && (
           <span
-            className={`text-[11px] font-normal ${
-              isRenewalUrgent ? "text-neutral-900" : "text-neutral-500"
+            className={`text-[10px] font-normal ${
+              noContactAlert ? "text-neutral-900 font-medium" : "text-neutral-400"
             }`}
           >
-            {renewalText}
+            {lastContactDays === 0 ? "오늘 소통" : `${lastContactDays}일 전 소통`}
           </span>
-        </div>
-
-        {noContactAlert && (
-          <div className="flex items-center gap-1.5 text-[11px] text-neutral-600 font-normal bg-white border border-neutral-200 rounded-lg p-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-            <span>{lastContactDays}일간 소통 부재</span>
-          </div>
         )}
       </div>
 
-      {/* Loyal Customer Prompt */}
-      {isLoyalEligible && org.customerStage !== "loyal" && (
-        <div
-          onClick={(e) => {
-            e.stopPropagation();
-            setLoyalRecommendationOrg(org);
-          }}
-          className="mb-2 p-2 rounded-lg bg-white border border-neutral-200 text-xs font-normal flex items-center justify-between cursor-pointer hover:border-neutral-800 transition-colors"
-        >
-          <div className="flex items-center gap-1.5 text-neutral-800">
-            <Sparkles className="w-3 h-3 text-neutral-400" />
-            <span>충성 고객 조건 달성</span>
+      {/* Loyal Promotion Recommendation Pill */}
+      {isEligibleForLoyal && (
+        <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-neutral-900 text-[11px] font-normal">
+            <Sparkles className="w-3.5 h-3.5 text-neutral-500" />
+            <span>VIP 충성 고객 승급 가능</span>
           </div>
-          <span className="underline text-[11px] text-neutral-400">추천 &gt;</span>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setLoyalRecommendationOrg(org);
+            }}
+            className="px-2 py-0.5 text-[10px] font-normal bg-white text-neutral-900 rounded-md border border-neutral-200 hover:border-neutral-900 transition-colors"
+          >
+            승급 검토
+          </button>
         </div>
       )}
 
-      {/* Bottom Footer Tags */}
-      <div className="flex items-center justify-between pt-2 border-t border-neutral-100 text-xs text-neutral-400 font-normal">
-        <span>
-          최근:{" "}
-          {org.lastPurchaseAt
-            ? new Date(org.lastPurchaseAt).toLocaleDateString("ko-KR", {
-                month: "numeric",
-                day: "numeric",
-              })
-            : "없음"}
-        </span>
-        <span>
-          {lastContactDays !== undefined ? `${lastContactDays}일 전 접촉` : "접촉 없음"}
+      {/* Hover Drawer Hint */}
+      <div className="absolute right-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="p-1 rounded-md bg-white border border-neutral-200 text-neutral-400 shadow-2xs hover:text-neutral-900 inline-block">
+          <ExternalLink className="w-3 h-3" />
         </span>
       </div>
     </div>

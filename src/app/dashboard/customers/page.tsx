@@ -1,20 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { HeartHandshake } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
-import { useCustomerKanban } from "../_hook";
-import { CustomerCard } from "../_component";
+import { useCustomerKanban } from "./_hook";
+import { CustomerCard } from "./_components/CustomerCard";
+import { LoyalRecommendationModal, CompanyDetailDrawer } from "../_component";
 
-export default function CustomerKanbanPage() {
+function CustomerKanbanContent() {
   const {
     customerStages,
+    organizations,
+    deals,
+    contacts,
+    activities,
+    purchases,
     filteredCustomers,
     dragOverStageId,
     handleDragOver,
     handleDragLeave,
     handleDrop,
+    moveCustomerStage,
+    promoteToLoyal,
+    loyalRecommendationOrg,
+    setLoyalRecommendationOrg,
+    selectedOrgId,
+    setSelectedOrgId,
+    selectedDealId,
+    setSelectedDealId,
   } = useCustomerKanban();
 
   const totalCustomerRevenue = filteredCustomers.reduce(
@@ -121,7 +135,15 @@ export default function CustomerKanbanPage() {
                     </div>
                   ) : (
                     stageCustomers.map((org) => (
-                      <CustomerCard key={org.id} org={org} stage={stage} />
+                      <CustomerCard
+                        key={org.id}
+                        org={org}
+                        stage={stage}
+                        customerStages={customerStages}
+                        onMoveStage={moveCustomerStage}
+                        onSelectOrg={(orgId) => setSelectedOrgId(orgId)}
+                        onRecommendLoyal={(o) => setLoyalRecommendationOrg(o)}
+                      />
                     ))
                   )}
                 </div>
@@ -130,6 +152,40 @@ export default function CustomerKanbanPage() {
           })}
         </div>
       </div>
+
+      {/* Loyal Recommendation Modal managed by Customer Hook */}
+      <LoyalRecommendationModal
+        org={loyalRecommendationOrg}
+        onClose={() => setLoyalRecommendationOrg(null)}
+        onPromote={promoteToLoyal}
+      />
+
+      {/* Drawer */}
+      <CompanyDetailDrawer
+        selectedOrgId={selectedOrgId}
+        selectedDealId={selectedDealId}
+        onClose={() => {
+          setSelectedOrgId(null);
+          setSelectedDealId(null);
+        }}
+        org={selectedOrgId ? organizations.find((o) => o.id === selectedOrgId) : undefined}
+        activeDeal={
+          selectedDealId
+            ? deals.find((d) => d.id === selectedDealId)
+            : deals.find((d) => d.organizationId === selectedOrgId && d.status === "open")
+        }
+        orgContacts={contacts.filter((c) => c.currentOrganizationId === selectedOrgId)}
+        orgActivities={activities.filter((a) => a.organizationId === selectedOrgId)}
+        orgPurchases={purchases.filter((p) => p.organizationId === selectedOrgId)}
+      />
     </div>
+  );
+}
+
+export default function CustomerKanbanPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-neutral-400 text-xs">로딩 중...</div>}>
+      <CustomerKanbanContent />
+    </Suspense>
   );
 }

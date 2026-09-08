@@ -3,9 +3,28 @@
 import React from "react";
 import { useCRM } from "@/context/CRMContext";
 import { RotateCcw, X, CheckCircle2 } from "lucide-react";
+import { UndoState } from "@/app/dashboard/sales/_hook/useSalesKanban";
+import { PipelineStage } from "@/types/crm";
 
-export function UndoToast() {
-  const { undoState, undoLastTransition, clearUndo, salesStages } = useCRM();
+export interface UndoToastProps {
+  undoState?: UndoState | null;
+  onUndo?: () => void;
+  onDismiss?: () => void;
+  salesStages?: PipelineStage[];
+}
+
+export function UndoToast(props: UndoToastProps = {}) {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Outside CRMProvider
+  }
+
+  const undoState = props.undoState !== undefined ? props.undoState : crmContext?.undoState;
+  const undoLastTransition = props.onUndo || crmContext?.undoLastTransition || (() => {});
+  const clearUndo = props.onDismiss || crmContext?.clearUndo || (() => {});
+  const salesStages: PipelineStage[] = props.salesStages || crmContext?.salesStages || [];
 
   if (!undoState) return null;
 

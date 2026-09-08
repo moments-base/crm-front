@@ -1,22 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import { Plus } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
-import { useSalesKanban } from "../_hook";
-import { DealCard } from "../_component";
+import { useSalesKanban } from "./_hook";
+import { DealCard } from "./_components/DealCard";
+import {
+  NewDealModal,
+  StageTransitionModal,
+  UndoToast,
+  CompanyDetailDrawer,
+} from "../_component";
 
-export default function SalesKanbanPage() {
+function SalesKanbanContent() {
   const {
     salesStages,
+    deals,
     filteredDeals,
+    contacts,
     dragOverStageId,
     totalPipelineAmount,
     totalWeightedAmount,
     handleDragOver,
     handleDragLeave,
     handleDrop,
+    requestDealTransition,
+    executeDealTransition,
+    createDeal,
+    updateDeal,
+    addActivity,
+    getOrgById,
+    getContactById,
+    isNewDealModalOpen,
     setIsNewDealModalOpen,
+    pendingTransition,
+    setPendingTransition,
+    undoState,
+    undoLastTransition,
+    clearUndo,
+    selectedDealId,
+    setSelectedDealId,
+    selectedOrgId,
+    setSelectedOrgId,
   } = useSalesKanban();
 
   return (
@@ -123,7 +148,19 @@ export default function SalesKanbanPage() {
                     </div>
                   ) : (
                     stageDeals.map((deal) => (
-                      <DealCard key={deal.id} deal={deal} stage={stage} />
+                      <DealCard
+                        key={deal.id}
+                        deal={deal}
+                        stage={stage}
+                        org={getOrgById(deal.organizationId)}
+                        contact={getContactById(deal.primaryContactId)}
+                        salesStages={salesStages}
+                        onRequestTransition={requestDealTransition}
+                        onSelectDeal={(dealId, orgId) => {
+                          setSelectedDealId(dealId);
+                          if (orgId) setSelectedOrgId(orgId);
+                        }}
+                      />
                     ))
                   )}
                 </div>
@@ -132,6 +169,51 @@ export default function SalesKanbanPage() {
           })}
         </div>
       </div>
+
+      {/* Local Modals, Toasts & Drawers Managed by Hook */}
+      <NewDealModal
+        isOpen={isNewDealModalOpen}
+        onClose={() => setIsNewDealModalOpen(false)}
+        onSubmit={createDeal}
+        salesStages={salesStages}
+      />
+
+      <StageTransitionModal
+        pendingTransition={pendingTransition}
+        onClose={() => setPendingTransition(null)}
+        onConfirm={executeDealTransition}
+        getOrgById={getOrgById}
+        contacts={contacts}
+      />
+
+      <UndoToast
+        undoState={undoState}
+        onUndo={undoLastTransition}
+        onDismiss={clearUndo}
+        salesStages={salesStages}
+      />
+
+      <CompanyDetailDrawer
+        selectedOrgId={selectedOrgId}
+        selectedDealId={selectedDealId}
+        onClose={() => {
+          setSelectedOrgId(null);
+          setSelectedDealId(null);
+        }}
+        org={selectedOrgId ? getOrgById(selectedOrgId) : undefined}
+        activeDeal={selectedDealId ? deals.find((d) => d.id === selectedDealId) : undefined}
+        salesStages={salesStages}
+        onUpdateDeal={updateDeal}
+        onAddActivity={addActivity}
+      />
     </div>
+  );
+}
+
+export default function SalesKanbanPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-neutral-400 text-xs">로딩 중...</div>}>
+      <SalesKanbanContent />
+    </Suspense>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Deal, PipelineStage } from "@/types/crm";
-import { useCRM } from "@/context/CRMContext";
+import { Deal, PipelineStage, Organization, Contact } from "@/types/crm";
+import { SALES_STAGES } from "@/lib/mockData";
 import { formatCurrencyKR, getDaysSince } from "@/lib/analytics";
 import {
   Calendar,
@@ -12,26 +12,29 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-interface DealCardProps {
+export interface DealCardProps {
   deal: Deal;
   stage: PipelineStage;
+  org?: Organization;
+  contact?: Contact;
+  salesStages?: PipelineStage[];
+  onRequestTransition?: (dealId: string, stageId: string) => void;
+  onSelectDeal?: (dealId: string, orgId?: string) => void;
 }
 
-export function DealCard({ deal, stage }: DealCardProps) {
-  const {
-    getOrgById,
-    getContactById,
-    requestDealTransition,
-    setSelectedDealId,
-    setSelectedOrgId,
-    salesStages,
-  } = useCRM();
-
+export function DealCard({
+  deal,
+  stage,
+  org,
+  contact,
+  salesStages = [],
+  onRequestTransition,
+  onSelectDeal,
+}: DealCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  const org = getOrgById(deal.organizationId);
-  const contact = getContactById(deal.primaryContactId);
+  const stages = salesStages && salesStages.length > 0 ? salesStages : SALES_STAGES;
 
   const dwellDays = getDaysSince(deal.enteredCurrentStageAt);
   const isStagnant = dwellDays >= (stage.maxDaysWarning || 7);
@@ -49,8 +52,7 @@ export function DealCard({ deal, stage }: DealCardProps) {
   };
 
   const openDrawer = () => {
-    setSelectedDealId(deal.id);
-    if (org) setSelectedOrgId(org.id);
+    onSelectDeal?.(deal.id, org?.id);
   };
 
   return (
@@ -78,6 +80,7 @@ export function DealCard({ deal, stage }: DealCardProps) {
 
         <div className="relative" onClick={(e) => e.stopPropagation()}>
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             className="p-1 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
           >
@@ -85,112 +88,110 @@ export function DealCard({ deal, stage }: DealCardProps) {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 top-6 w-44 bg-white rounded-xl shadow-lg border border-neutral-200 py-1 z-40 text-xs animate-fadeIn">
-              <div className="px-3 py-1 text-[10px] font-normal text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1">
-                단계 이동
+            <>
+              {/* Invisible backdrop to dismiss dropdown on outside click */}
+              <div
+                className="fixed inset-0 z-30"
+                onClick={() => setMenuOpen(false)}
+              />
+              <div className="absolute right-0 top-6 w-44 bg-white rounded-xl shadow-lg border border-neutral-200 py-1 z-40 text-xs animate-fadeIn">
+                <div className="px-3 py-1 text-[10px] font-normal text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1">
+                  단계 이동
+                </div>
+                {stages.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    disabled={s.id === deal.stageId}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onRequestTransition?.(deal.id, s.id);
+                    }}
+                    className={`w-full text-left px-3 py-1.5 flex items-center justify-between text-xs font-normal ${
+                      s.id === deal.stageId
+                        ? "text-neutral-300 cursor-not-allowed bg-neutral-50"
+                        : "text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer"
+                    }`}
+                  >
+                    <span>{s.name}</span>
+                    {s.id === deal.stageId && <CheckCircle className="w-3 h-3 text-neutral-400" />}
+                  </button>
+                ))}
               </div>
-              {salesStages.map((s) => (
-                <button
-                  key={s.id}
-                  disabled={s.id === deal.stageId}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    requestDealTransition(deal.id, s.id);
-                  }}
-                  className={`w-full text-left px-3 py-1.5 flex items-center justify-between text-xs font-normal ${
-                    s.id === deal.stageId
-                      ? "text-neutral-300 cursor-not-allowed"
-                      : "hover:bg-neutral-50 text-neutral-700"
-                  }`}
-                >
-                  <span>{s.name}</span>
-                  {s.id === deal.stageId && <CheckCircle className="w-3 h-3 text-neutral-900" />}
-                </button>
-              ))}
-              <div className="border-t border-neutral-100 mt-1 pt-1">
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    openDrawer();
-                  }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-neutral-50 text-neutral-900 font-normal flex items-center gap-1.5"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>상세 보기</span>
-                </button>
-              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Amount & Probability Row */}
+      <div className="flex items-baseline justify-between mt-3">
+        <div className="text-xs font-medium text-neutral-900">
+          {formatCurrencyKR(deal.expectedAmount || 0)}
+        </div>
+        <div className="text-[11px] font-normal text-neutral-400">
+          확률 {Math.round((deal.probability ?? 0) * 100)}%
+        </div>
+      </div>
+
+      {/* Dwell Days & Risk Warning Pill */}
+      <div className="mt-3 flex items-center gap-2 flex-wrap">
+        <span
+          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-normal border ${
+            isStagnant
+              ? "bg-white text-neutral-900 border-neutral-900 font-medium"
+              : "bg-white text-neutral-500 border-neutral-200"
+          }`}
+        >
+          {dwellDays === 0 ? "오늘 진입" : `${dwellDays}일 체류`}
+        </span>
+
+        {lastResponseDays !== undefined && (
+          <span className="inline-flex items-center text-[10px] font-normal text-neutral-400">
+            {lastResponseDays === 0 ? "오늘 인바운드" : `${lastResponseDays}일 전 회신`}
+          </span>
+        )}
+      </div>
+
+      {/* Next Action Box */}
+      <div className="mt-3 pt-2.5 border-t border-neutral-100 flex flex-col gap-1 text-[11px]">
+        {deal.nextAction ? (
+          <div className="flex items-start gap-1.5 text-neutral-600 font-normal">
+            <span className="text-[10px] px-1 rounded bg-neutral-100 text-neutral-500 shrink-0 mt-0.5">
+              Next
+            </span>
+            <span className="line-clamp-1">{deal.nextAction}</span>
+          </div>
+        ) : (
+          <span className="text-neutral-400 italic text-[11px] font-normal">
+            다음 액션 미입력
+          </span>
+        )}
+
+        <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
+          {deal.nextActionAt ? (
+            <div className="flex items-center gap-1 font-normal">
+              <Calendar className="w-3 h-3 text-neutral-400" />
+              <span>{deal.nextActionAt.slice(5, 10)} 예정</span>
+            </div>
+          ) : (
+            <div />
+          )}
+
+          {contact && (
+            <div className="flex items-center gap-1 font-normal text-neutral-500">
+              <User className="w-3 h-3 text-neutral-400" />
+              <span className="truncate max-w-[80px]">
+                {contact.name} {contact.jobTitle}
+              </span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Expected Amount */}
-      <div className="flex items-baseline justify-between mb-2.5">
-        <span className="text-xs font-medium text-neutral-900">
-          {formatCurrencyKR(deal.expectedAmount || 0)}
-        </span>
-        {deal.probability !== undefined && (
-          <span className="text-[11px] font-normal text-neutral-400">
-            {Math.round(deal.probability * 100)}%
-          </span>
-        )}
-      </div>
-
-      {/* Contact Tag */}
-      {contact && (
-        <div className="flex items-center gap-1.5 text-xs text-neutral-600 mb-2.5 bg-white p-2 rounded-lg border border-neutral-100">
-          <User className="w-3 h-3 text-neutral-400 shrink-0" />
-          <span className="font-normal text-neutral-800 text-[11px]">
-            {contact.name}
-          </span>
-          <span className="text-[10px] text-neutral-300">·</span>
-          <span className="text-[11px] text-neutral-400 font-normal truncate">
-            {contact.jobTitle || "담당자"}
-          </span>
-        </div>
-      )}
-
-      {/* Next Action Box */}
-      <div className="mb-3">
-        {deal.nextAction ? (
-          <div className="text-xs bg-white border border-neutral-100 rounded-lg p-2">
-            <div className="flex items-center gap-1 text-[10px] font-normal text-neutral-400 mb-0.5">
-              <Calendar className="w-3 h-3 text-neutral-400" />
-              <span>
-                다음 행동:{" "}
-                {deal.nextActionAt
-                  ? new Date(deal.nextActionAt).toLocaleDateString("ko-KR", {
-                      month: "numeric",
-                      day: "numeric",
-                    })
-                  : "일정 미지정"}
-              </span>
-            </div>
-            <p className="text-neutral-700 text-xs font-normal line-clamp-1">
-              {deal.nextAction}
-            </p>
-          </div>
-        ) : (
-          <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 font-normal bg-white border border-neutral-200 rounded-lg p-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
-            <span>다음 행동 및 후속 일정 없음</span>
-          </div>
-        )}
-      </div>
-
-      {/* Status Tags Footer */}
-      <div className="flex items-center justify-between pt-2 border-t border-neutral-100 text-xs">
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-normal border border-neutral-200 text-neutral-600 bg-white">
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              isStagnant ? "bg-amber-500" : "bg-neutral-300"
-            }`}
-          />
-          <span>{dwellDays}일 체류</span>
-        </span>
-
-        <span className="text-[11px] text-neutral-400 font-normal">
-          {lastResponseDays !== undefined ? `${lastResponseDays}일 전 응답` : "응답 대기"}
+      {/* Hover Drawer Hint */}
+      <div className="absolute right-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="p-1 rounded-md bg-white border border-neutral-200 text-neutral-400 shadow-2xs hover:text-neutral-900 inline-block">
+          <ExternalLink className="w-3 h-3" />
         </span>
       </div>
     </div>

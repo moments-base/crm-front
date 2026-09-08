@@ -5,27 +5,58 @@ import { useCRM } from "@/context/CRMContext";
 import { X, Plus } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
 
-export function NewDealModal() {
-  const { isNewDealModalOpen, setIsNewDealModalOpen, createDeal, salesStages } =
-    useCRM();
+export interface NewDealModalProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+  onSubmit?: (payload: {
+    name: string;
+    orgName: string;
+    industry?: string;
+    stageId: string;
+    expectedAmount: number;
+    nextAction?: string;
+    nextActionAt?: string;
+    contactName?: string;
+    contactJobTitle?: string;
+  }) => void;
+  salesStages?: any[];
+}
+
+export function NewDealModal({
+  isOpen: propIsOpen,
+  onClose: propOnClose,
+  onSubmit: propOnSubmit,
+  salesStages: propSalesStages,
+}: NewDealModalProps = {}) {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Rendered outside CRMProvider
+  }
+
+  const isOpen = propIsOpen !== undefined ? propIsOpen : (crmContext?.isNewDealModalOpen ?? false);
+  const handleClose = propOnClose || (() => crmContext?.setIsNewDealModalOpen(false));
+  const submitDeal = propOnSubmit || ((payload: any) => crmContext?.createDeal(payload));
+  const stages = propSalesStages || crmContext?.salesStages || [];
 
   const [orgName, setOrgName] = useState("");
   const [industry, setIndustry] = useState("이커머스/유통");
   const [dealName, setDealName] = useState("");
-  const [stageId, setStageId] = useState(salesStages[0]?.id || "lead");
+  const [stageId, setStageId] = useState(stages[0]?.id || "lead");
   const [expectedAmount, setExpectedAmount] = useState<number>(15000000);
   const [contactName, setContactName] = useState("");
   const [contactJobTitle, setContactJobTitle] = useState("대표이사");
   const [nextAction, setNextAction] = useState("");
   const [nextActionAt, setNextActionAt] = useState("");
 
-  if (!isNewDealModalOpen) return null;
+  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!orgName.trim() || !dealName.trim()) return;
 
-    createDeal({
+    submitDeal({
       orgName: orgName.trim(),
       industry,
       name: dealName.trim(),
@@ -63,7 +94,7 @@ export function NewDealModal() {
             </div>
           </div>
           <button
-            onClick={() => setIsNewDealModalOpen(false)}
+            onClick={handleClose}
             className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
           >
             <X className="w-4 h-4" />
@@ -125,7 +156,7 @@ export function NewDealModal() {
                 onChange={(e) => setStageId(e.target.value)}
                 className="w-full px-3.5 py-2 text-xs bg-white border border-neutral-200 rounded-xl font-normal text-neutral-900 focus:outline-none focus:border-neutral-900"
               >
-                {salesStages.map((s) => (
+                {stages.map((s: any) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
@@ -210,7 +241,7 @@ export function NewDealModal() {
           <div className="pt-4 border-t border-neutral-100 flex justify-end gap-2.5">
             <button
               type="button"
-              onClick={() => setIsNewDealModalOpen(false)}
+              onClick={handleClose}
               className="px-4 py-2 font-normal text-neutral-600 hover:text-neutral-900 rounded-xl transition-colors"
             >
               취소

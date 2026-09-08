@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { useCRM } from "@/context/CRMContext";
-import { getDaysSince } from "@/lib/analytics";
+import { Deal, Organization, Activity, PipelineStage } from "@/types/crm";
+import { SALES_STAGES } from "@/lib/mockData";
+import { fetchCrmBootstrap } from "@/lib/api";
+import { calculateTodayMetrics, calculateFunnelMetrics, getDaysSince } from "@/lib/analytics";
 import {
   PriorityDealItem,
   MonthlyChartItem,
@@ -11,16 +13,52 @@ import {
 
 export function useTodayDashboard() {
   const router = useRouter();
-  const {
-    todayMetrics,
-    setActiveFilter,
-    deals,
-    activities,
-    setSelectedDealId,
-    setSelectedOrgId,
-    bottleneck,
-    getOrgById,
-  } = useCRM();
+
+  // 1. Local Domain State (Independent of CRMContext)
+  const [deals, setDeals] = useState<Deal[]>([]);
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [salesStages, setSalesStages] = useState<PipelineStage[]>(SALES_STAGES);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
+  const [selectedDealId, setSelectedDealId] = useState<string | null>(null);
+
+  // Fetch initial data directly from Spring Boot Backend
+  const refreshFromBackend = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const data = await fetchCrmBootstrap();
+      if (data) {
+        if (data.salesStages?.length > 0) setSalesStages(data.salesStages);
+        if (data.deals) setDeals(data.deals);
+        if (data.organizations) setOrganizations(data.organizations);
+        if (data.activities) setActivities(data.activities);
+      }
+    } catch (err) {
+      console.info("Backend unreachable in today dashboard:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshFromBackend();
+  }, [refreshFromBackend]);
+
+  const getOrgById = useCallback(
+    (id?: string) => organizations.find((o) => o.id === id),
+    [organizations]
+  );
+
+  // 2. Calculate Today Metrics & Bottleneck directly in hook
+  const todayMetrics = useMemo(() => {
+    return calculateTodayMetrics(deals, organizations);
+  }, [deals, organizations]);
+
+  const bottleneck = useMemo(() => {
+    return calculateFunnelMetrics(deals, [], salesStages).bottleneck;
+  }, [deals, salesStages]);
 
   const [selectedMonth, setSelectedMonth] = useState("Last Month");
   const [activeBarIdx, setActiveBarIdx] = useState<number>(4);
@@ -31,10 +69,10 @@ export function useTodayDashboard() {
     path: "/dashboard/sales" | "/dashboard/customers",
     filter: "stagnant_7d" | "no_next_action" | "no_contact_30d" | "repurchase_this_month"
   ) => {
-    setActiveFilter(filter);
-    router.push(path);
+    router.push(`${path}?filter=${filter}`);
   };
 
+  // 3. Compute Priority Deals (stagnant >= 7 days or no next action)
   const allPriorityDeals: PriorityDealItem[] = useMemo(() => {
     return deals
       .filter((d) => d.status === "open")
@@ -55,8 +93,10 @@ export function useTodayDashboard() {
     );
   }, [allPriorityDeals, currentPage, pageSize]);
 
+  // 4. Activity Feed (slice latest 4)
   const recentFeed = useMemo(() => activities.slice(0, 4), [activities]);
 
+  // 5. Monthly Trend Chart
   const chartData: MonthlyChartItem[] = [
     { month: "Apr", value: 35, count: 70 },
     { month: "May", value: 50, count: 95 },
@@ -85,9 +125,15 @@ export function useTodayDashboard() {
     chartData,
     handleCardClick,
     getOrgById,
+    selectedDealId,
     setSelectedDealId,
+    selectedOrgId,
     setSelectedOrgId,
-    setActiveFilter,
+    setActiveFilter: (filter: string) => {
+      // no-op or route if needed
+    },
     navigate: (path: string) => router.push(path),
+    refreshFromBackend,
+    isLoading,
   };
 }

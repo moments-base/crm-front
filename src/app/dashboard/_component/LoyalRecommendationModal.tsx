@@ -4,13 +4,28 @@ import React from "react";
 import { useCRM } from "@/context/CRMContext";
 import { Sparkles, CheckCircle2 } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
+import { Organization } from "@/types/crm";
 
-export function LoyalRecommendationModal() {
-  const {
-    loyalRecommendationOrg,
-    setLoyalRecommendationOrg,
-    promoteToLoyal,
-  } = useCRM();
+export interface LoyalRecommendationModalProps {
+  org?: Organization | null;
+  onClose?: () => void;
+  onPromote?: (orgId: string) => void;
+}
+
+export function LoyalRecommendationModal(props: LoyalRecommendationModalProps = {}) {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Outside CRMProvider
+  }
+
+  const loyalRecommendationOrg =
+    props.org !== undefined ? props.org : crmContext?.loyalRecommendationOrg;
+  const handleClose =
+    props.onClose || (() => crmContext?.setLoyalRecommendationOrg?.(null));
+  const handlePromote =
+    props.onPromote || ((id: string) => crmContext?.promoteToLoyal?.(id));
 
   if (!loyalRecommendationOrg) return null;
 
@@ -52,16 +67,16 @@ export function LoyalRecommendationModal() {
 
         <div className="flex items-center justify-center gap-2.5 pt-1">
           <button
-            onClick={() => setLoyalRecommendationOrg(null)}
+            onClick={handleClose}
             className="px-4 py-2 text-xs font-normal text-neutral-600 hover:text-neutral-900 rounded-xl transition-colors"
           >
             나중에 하기
           </button>
           <button
-            onClick={() => promoteToLoyal(loyalRecommendationOrg.id)}
-            className="px-4 py-2 text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 rounded-xl transition-colors"
+            onClick={() => handlePromote(loyalRecommendationOrg.id)}
+            className="px-4 py-2 text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 rounded-xl transition-colors shadow-2xs"
           >
-            충성 고객 단계로 이동
+            충성 고객으로 승급 확정
           </button>
         </div>
       </div>

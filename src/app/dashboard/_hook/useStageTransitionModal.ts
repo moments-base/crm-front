@@ -47,14 +47,44 @@ export interface UseStageTransitionModalReturn {
   handleSubmit: (e: React.FormEvent) => void;
 }
 
-export function useStageTransitionModal(): UseStageTransitionModalReturn {
-  const {
-    pendingTransition,
-    setPendingTransition,
-    executeDealTransition,
-    getOrgById,
-    contacts,
-  } = useCRM();
+export interface StageTransitionModalProps {
+  pendingTransition?: any;
+  onClose?: () => void;
+  onConfirm?: (
+    dealId: string,
+    targetStageId: string,
+    extraData?: any,
+    reason?: string
+  ) => void;
+  getOrgById?: (id?: string) => any;
+  contacts?: any[];
+}
+
+export function useStageTransitionModal(
+  props: StageTransitionModalProps = {}
+): UseStageTransitionModalReturn {
+  let crmContext: any = null;
+  try {
+    crmContext = useCRM();
+  } catch (e) {
+    // Rendered outside CRMProvider
+  }
+
+  const pendingTransition =
+    props.pendingTransition !== undefined
+      ? props.pendingTransition
+      : crmContext?.pendingTransition;
+
+  const closeHandler =
+    props.onClose || (() => crmContext?.setPendingTransition?.(null));
+
+  const executeTransition =
+    props.onConfirm ||
+    ((dealId: string, targetStageId: string, extraData?: any, reason?: string) =>
+      crmContext?.executeDealTransition?.(dealId, targetStageId, extraData, reason));
+
+  const getOrg = props.getOrgById || crmContext?.getOrgById || (() => undefined);
+  const contactsList = props.contacts || crmContext?.contacts || [];
 
   const [proposalAmount, setProposalAmount] = useState<number>(20000000);
   const [proposalContent, setProposalContent] = useState("");
@@ -138,10 +168,10 @@ export function useStageTransitionModal(): UseStageTransitionModalReturn {
   }
 
   const { deal, targetStage, fromStage, isBackward, isSkip } = pendingTransition;
-  const org = getOrgById(deal.organizationId);
+  const org = getOrg(deal.organizationId);
 
   const handleClose = () => {
-    setPendingTransition(null);
+    closeHandler();
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -154,7 +184,7 @@ export function useStageTransitionModal(): UseStageTransitionModalReturn {
     if (isBackward) {
       finalReason =
         backwardReason === "기타" ? customReason || "기타 사유" : backwardReason;
-      executeDealTransition(deal.id, targetStage.id, extraData, finalReason);
+      executeTransition(deal.id, targetStage.id, extraData, finalReason);
       return;
     }
 
@@ -201,7 +231,7 @@ export function useStageTransitionModal(): UseStageTransitionModalReturn {
       extraData.productName = productName;
     }
 
-    executeDealTransition(deal.id, targetStage.id, extraData, finalReason);
+    executeTransition(deal.id, targetStage.id, extraData, finalReason);
   };
 
   return {
@@ -212,7 +242,7 @@ export function useStageTransitionModal(): UseStageTransitionModalReturn {
     isBackward,
     isSkip,
     org,
-    contacts,
+    contacts: contactsList,
     proposalAmount,
     setProposalAmount,
     proposalContent,

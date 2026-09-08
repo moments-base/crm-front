@@ -32,7 +32,9 @@ function getActivityIcon(type: ActivityType) {
   }
 }
 
-export function CompanyDetailDrawer() {
+import { UseCompanyDetailDrawerProps } from "../_hook";
+
+export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
   const {
     isOpen,
     org,
@@ -58,7 +60,7 @@ export function CompanyDetailDrawer() {
     handleClose,
     handleSaveNextAction,
     handleAddActivity,
-  } = useCompanyDetailDrawer();
+  } = useCompanyDetailDrawer(props);
 
   if (!isOpen || !org) return null;
 

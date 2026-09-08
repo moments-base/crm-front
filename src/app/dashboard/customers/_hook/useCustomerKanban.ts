@@ -1,42 +1,67 @@
 "use client";
 
-import React, { useState } from "react";
-import { useCRM } from "@/context/CRMContext";
+import { useState } from "react";
+import { useKanbanDragDrop } from "@/app/dashboard/_hook/useKanbanDragDrop";
 import { CustomerStage } from "@/types/crm";
+import { useCustomerData } from "./useCustomerData";
+import { useCustomerFilters } from "./useCustomerFilters";
 
 export function useCustomerKanban() {
-  const { customerStages, filteredCustomers, moveCustomerStage } = useCRM();
-  const [dragOverStageId, setDragOverStageId] = useState<string | null>(null);
+  // 1. Core Data & Mutations
+  const customerData = useCustomerData();
 
-  const handleDragOver = (e: React.DragEvent, stageId: string) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
-    if (dragOverStageId !== stageId) {
-      setDragOverStageId(stageId);
-    }
-  };
+  // 2. Search & Filtering
+  const filters = useCustomerFilters({
+    organizations: customerData.organizations,
+  });
 
-  const handleDragLeave = (e: React.DragEvent, stageId: string) => {
-    if (dragOverStageId === stageId) {
-      setDragOverStageId(null);
-    }
-  };
+  // 3. Drag & Drop Event Handling
+  const dragDrop = useKanbanDragDrop({
+    onDropItem: (orgId, stageId) => {
+      customerData.moveCustomerStage(orgId, stageId as CustomerStage);
+    },
+  });
 
-  const handleDrop = (e: React.DragEvent, stageId: string) => {
-    e.preventDefault();
-    setDragOverStageId(null);
-    const orgId = e.dataTransfer.getData("text/plain");
-    if (orgId) {
-      moveCustomerStage(orgId, stageId as CustomerStage);
-    }
-  };
+  // 4. Drawer Selection UI States
+  const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
+  const [selectedDealId, setSelectedDealId] = useState<string | null>(null);
 
   return {
-    customerStages,
-    filteredCustomers,
-    dragOverStageId,
-    handleDragOver,
-    handleDragLeave,
-    handleDrop,
+    // Entities & lookups
+    customerStages: customerData.customerStages,
+    organizations: customerData.organizations,
+    deals: customerData.deals,
+    contacts: customerData.contacts,
+    activities: customerData.activities,
+    purchases: customerData.purchases,
+    isLoading: customerData.isLoading,
+    isBackendConnected: customerData.isBackendConnected,
+    refreshFromBackend: customerData.refreshFromBackend,
+
+    // Filtering
+    filteredCustomers: filters.filteredCustomers,
+    searchQuery: filters.searchQuery,
+    setSearchQuery: filters.setSearchQuery,
+    activeFilter: filters.activeFilter,
+    setActiveFilter: filters.setActiveFilter,
+
+    // Mutations & Promotions
+    moveCustomerStage: customerData.moveCustomerStage,
+    promoteToLoyal: customerData.promoteToLoyal,
+    updateOrganization: customerData.updateOrganization,
+    loyalRecommendationOrg: customerData.loyalRecommendationOrg,
+    setLoyalRecommendationOrg: customerData.setLoyalRecommendationOrg,
+
+    // Drag & Drop
+    dragOverStageId: dragDrop.dragOverStageId,
+    handleDragOver: dragDrop.handleDragOver,
+    handleDragLeave: dragDrop.handleDragLeave,
+    handleDrop: dragDrop.handleDrop,
+
+    // Drawer Selection
+    selectedOrgId,
+    setSelectedOrgId,
+    selectedDealId,
+    setSelectedDealId,
   };
 }
