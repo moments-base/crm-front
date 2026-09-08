@@ -9,6 +9,7 @@ import {
   CustomerStage,
   StageTransitionExtraData,
 } from "@/types/crm";
+import axiosClient from "./axiosClient";
 
 export interface CrmBootstrapData {
   salesStages: PipelineStage[];
@@ -21,40 +22,7 @@ export interface CrmBootstrapData {
   transitions: StageTransition[];
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
-
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const url = `${API_BASE_URL}${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options?.headers || {}),
-    },
-  });
-
-  if (!res.ok) {
-    const errorText = await res.text().catch(() => "");
-    throw new Error(`API Error ${res.status}: ${errorText || res.statusText}`);
-  }
-
-  return res.json() as Promise<T>;
-}
-
-// 1. Bootstrap CRM data
-export async function fetchCrmBootstrap(): Promise<CrmBootstrapData> {
-  return request<CrmBootstrapData>("/api/crm/bootstrap");
-}
-
-// 2. Reset CRM data to initial seed
-export async function resetCrmDataApi(): Promise<CrmBootstrapData> {
-  return request<CrmBootstrapData>("/api/crm/reset", {
-    method: "POST",
-  });
-}
-
-// 3. Create Deal
-export async function createDealApi(payload: {
+export interface CreateDealPayload {
   name: string;
   orgName: string;
   industry?: string;
@@ -64,64 +32,9 @@ export async function createDealApi(payload: {
   contactJobTitle?: string;
   nextAction?: string;
   nextActionAt?: string;
-}): Promise<Deal> {
-  return request<Deal>("/api/deals", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
 }
 
-// 4. Update Deal
-export async function updateDealApi(dealId: string, updates: Partial<Deal>): Promise<Deal> {
-  return request<Deal>(`/api/deals/${dealId}`, {
-    method: "PATCH",
-    body: JSON.stringify(updates),
-  });
-}
-
-// 5. Transition Deal Stage (with automated dual funnel)
-export async function transitionDealApi(
-  dealId: string,
-  targetStageId: string,
-  extraData?: StageTransitionExtraData,
-  reason?: string
-): Promise<Deal> {
-  return request<Deal>(`/api/deals/${dealId}/transition`, {
-    method: "POST",
-    body: JSON.stringify({
-      targetStageId,
-      reason,
-      extraData,
-    }),
-  });
-}
-
-// 6. Update Customer Lifecycle Stage
-export async function updateCustomerStageApi(
-  orgId: string,
-  targetCustomerStage: CustomerStage
-): Promise<Organization> {
-  return request<Organization>(`/api/organizations/${orgId}/stage`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      targetCustomerStage,
-    }),
-  });
-}
-
-// 7. Update Organization
-export async function updateOrganizationApi(
-  orgId: string,
-  updates: Partial<Organization>
-): Promise<Organization> {
-  return request<Organization>(`/api/organizations/${orgId}`, {
-    method: "PATCH",
-    body: JSON.stringify(updates),
-  });
-}
-
-// 8. Create Activity
-export async function createActivityApi(activity: {
+export interface CreateActivityPayload {
   organizationId: string;
   contactId?: string;
   dealId?: string;
@@ -131,9 +44,103 @@ export async function createActivityApi(activity: {
   content?: string;
   occurredAt?: string;
   createdBy?: string;
-}): Promise<Activity> {
-  return request<Activity>("/api/activities", {
-    method: "POST",
-    body: JSON.stringify(activity),
+}
+
+// 0. Health check
+export async function checkBackendHealth(): Promise<boolean> {
+  try {
+    await axiosClient.get("/api/crm/bootstrap", { timeout: 3000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// 1. Bootstrap CRM data (All pipelines, deals, orgs, activities, purchases, transitions)
+export async function fetchCrmBootstrap(): Promise<CrmBootstrapData> {
+  const res = await axiosClient.get<CrmBootstrapData>("/api/crm/bootstrap");
+  return res.data;
+}
+
+// 2. Reset CRM data to initial seed in H2 DB
+export async function resetCrmDataApi(): Promise<CrmBootstrapData> {
+  const res = await axiosClient.post<CrmBootstrapData>("/api/crm/reset");
+  return res.data;
+}
+
+// 3. Deals API
+export async function getAllDealsApi(): Promise<Deal[]> {
+  const res = await axiosClient.get<Deal[]>("/api/deals");
+  return res.data;
+}
+
+export async function getDealByIdApi(dealId: string): Promise<Deal> {
+  const res = await axiosClient.get<Deal>(`/api/deals/${dealId}`);
+  return res.data;
+}
+
+export async function createDealApi(payload: CreateDealPayload): Promise<Deal> {
+  const res = await axiosClient.post<Deal>("/api/deals", payload);
+  return res.data;
+}
+
+export async function updateDealApi(dealId: string, updates: Partial<Deal>): Promise<Deal> {
+  const res = await axiosClient.patch<Deal>(`/api/deals/${dealId}`, updates);
+  return res.data;
+}
+
+export async function transitionDealApi(
+  dealId: string,
+  targetStageId: string,
+  extraData?: StageTransitionExtraData,
+  reason?: string
+): Promise<Deal> {
+  const res = await axiosClient.post<Deal>(`/api/deals/${dealId}/transition`, {
+    targetStageId,
+    reason,
+    extraData,
   });
+  return res.data;
+}
+
+// 4. Organizations / Customers API
+export async function getAllOrganizationsApi(): Promise<Organization[]> {
+  const res = await axiosClient.get<Organization[]>("/api/organizations");
+  return res.data;
+}
+
+export async function getOrganizationByIdApi(orgId: string): Promise<Organization> {
+  const res = await axiosClient.get<Organization>(`/api/organizations/${orgId}`);
+  return res.data;
+}
+
+export async function updateCustomerStageApi(
+  orgId: string,
+  targetCustomerStage: CustomerStage
+): Promise<Organization> {
+  const res = await axiosClient.patch<Organization>(`/api/organizations/${orgId}/stage`, {
+    targetCustomerStage,
+  });
+  return res.data;
+}
+
+export async function updateOrganizationApi(
+  orgId: string,
+  updates: Partial<Organization>
+): Promise<Organization> {
+  const res = await axiosClient.patch<Organization>(`/api/organizations/${orgId}`, updates);
+  return res.data;
+}
+
+// 5. Activities API
+export async function getAllActivitiesApi(organizationId?: string): Promise<Activity[]> {
+  const res = await axiosClient.get<Activity[]>("/api/activities", {
+    params: organizationId ? { organizationId } : undefined,
+  });
+  return res.data;
+}
+
+export async function createActivityApi(activity: CreateActivityPayload): Promise<Activity> {
+  const res = await axiosClient.post<Activity>("/api/activities", activity);
+  return res.data;
 }

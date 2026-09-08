@@ -3,9 +3,8 @@
 import React, { useState } from "react";
 import { useCRM } from "@/context/CRMContext";
 import { CustomerStage } from "@/types/crm";
-import { UseCustomerKanbanReturn } from "../_lib/types";
 
-export function useCustomerKanban(): UseCustomerKanbanReturn {
+export function useCustomerKanban() {
   const { customerStages, filteredCustomers, moveCustomerStage } = useCRM();
   const [dragOverStageId, setDragOverStageId] = useState<string | null>(null);
 

@@ -23,6 +23,8 @@ export function Sidebar() {
     setIsNewDealModalOpen,
     setIsCSVModalOpen,
     resetData,
+    isBackendConnected,
+    refreshFromBackend,
   } = useCRM();
 
   const pathname = usePathname();
@@ -181,6 +183,61 @@ export function Sidebar() {
             </nav>
           </div>
         </div>
+      </div>
+
+      {/* Backend Status Card */}
+      <div className="px-4 py-2">
+        {!isCollapsed ? (
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 text-xs">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  isBackendConnected === true
+                    ? "bg-emerald-500 animate-pulse"
+                    : isBackendConnected === false
+                    ? "bg-amber-400"
+                    : "bg-neutral-300"
+                }`}
+              />
+              <span className="truncate font-normal text-neutral-700 text-[11px]">
+                {isBackendConnected === true
+                  ? "Spring Boot 연동 (:8080)"
+                  : isBackendConnected === false
+                  ? "로컬 모드 (오프라인)"
+                  : "연결 확인 중..."}
+              </span>
+            </div>
+            <button
+              onClick={() => refreshFromBackend()}
+              className="text-[10px] text-neutral-500 hover:text-neutral-900 transition-colors shrink-0 ml-1 underline cursor-pointer"
+              title="백엔드 재연결 시도"
+            >
+              재연결
+            </button>
+          </div>
+        ) : (
+          <div
+            onClick={() => refreshFromBackend()}
+            className="flex justify-center p-2 rounded-xl bg-neutral-50 border border-neutral-200/70 cursor-pointer"
+            title={
+              isBackendConnected === true
+                ? "Spring Boot 연동 (:8080)"
+                : isBackendConnected === false
+                ? "로컬 모드 (오프라인) - 클릭 시 재연결"
+                : "연결 확인 중"
+            }
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isBackendConnected === true
+                  ? "bg-emerald-500"
+                  : isBackendConnected === false
+                  ? "bg-amber-400"
+                  : "bg-neutral-300"
+              }`}
+            />
+          </div>
+        )}
       </div>
 
       {/* Bottom Profile Row */}

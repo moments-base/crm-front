@@ -2,9 +2,8 @@
 
 import React, { useState, useMemo } from "react";
 import { useCRM } from "@/context/CRMContext";
-import { UseSalesKanbanReturn } from "../_lib/types";
 
-export function useSalesKanban(): UseSalesKanbanReturn {
+export function useSalesKanban() {
   const {
     salesStages,
     filteredDeals,

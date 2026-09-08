@@ -140,6 +140,10 @@ interface CRMContextType {
   todayMetrics: TodayDashboardMetrics;
   getOrgById: (id?: string) => Organization | undefined;
   getContactById: (id?: string) => Contact | undefined;
+  // Backend connection status & refresh
+  isBackendConnected: boolean | null;
+  refreshFromBackend: () => Promise<void>;
+
   filteredDeals: Deal[];
   filteredCustomers: Organization[];
 }
@@ -178,29 +182,30 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     }
   }, [undoState]);
 
-  // Sync initial CRM data from Spring Boot Backend
-  useEffect(() => {
-    let isMounted = true;
-    fetchCrmBootstrap()
-      .then((data) => {
-        if (!isMounted || !data) return;
-        queueMicrotask(() => {
-          if (data.deals?.length > 0) setDeals(data.deals);
-          if (data.organizations?.length > 0) setOrganizations(data.organizations);
-          if (data.contacts?.length > 0) setContacts(data.contacts);
-          if (data.activities?.length > 0) setActivities(data.activities);
-          if (data.purchases?.length > 0) setPurchases(data.purchases);
-          if (data.transitions?.length > 0) setTransitions(data.transitions);
-        });
-      })
-      .catch((err) => {
-        console.info("Backend offline or initializing, running in local mode:", err);
-      });
+  const [isBackendConnected, setIsBackendConnected] = useState<boolean | null>(null);
 
-    return () => {
-      isMounted = false;
-    };
+  // Sync CRM data from Spring Boot Backend via Axios
+  const refreshFromBackend = useCallback(async () => {
+    try {
+      const data = await fetchCrmBootstrap();
+      if (data) {
+        setIsBackendConnected(true);
+        if (data.deals?.length > 0) setDeals(data.deals);
+        if (data.organizations?.length > 0) setOrganizations(data.organizations);
+        if (data.contacts?.length > 0) setContacts(data.contacts);
+        if (data.activities?.length > 0) setActivities(data.activities);
+        if (data.purchases?.length > 0) setPurchases(data.purchases);
+        if (data.transitions?.length > 0) setTransitions(data.transitions);
+      }
+    } catch (err) {
+      console.info("Backend offline or unreachable, falling back to local state:", err);
+      setIsBackendConnected(false);
+    }
   }, []);
+
+  useEffect(() => {
+    refreshFromBackend();
+  }, [refreshFromBackend]);
 
   // Derived lookups
   const getOrgById = useCallback(
@@ -396,10 +401,12 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     // Close pending modal
     setPendingTransition(null);
 
-    // Sync transition with Spring Boot Backend
-    transitionDealApi(dealId, targetStageId, extraData, reason).catch((err) => {
-      console.warn("Failed to sync transition with backend, keeping local state:", err);
-    });
+    // Sync transition with Spring Boot Backend via Axios
+    transitionDealApi(dealId, targetStageId, extraData, reason)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync transition with backend, keeping local state:", err);
+      });
   };
 
   // Move Customer across Customer Stages
@@ -422,10 +429,12 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       })
     );
 
-    // Sync with Spring Boot Backend
-    updateCustomerStageApi(orgId, targetStageId).catch((err) => {
-      console.warn("Failed to sync customer stage with backend:", err);
-    });
+    // Sync with Spring Boot Backend via Axios
+    updateCustomerStageApi(orgId, targetStageId)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync customer stage with backend:", err);
+      });
   };
 
   // Promote to Loyal Customer
@@ -477,9 +486,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           : d
       )
     );
-    updateDealApi(dealId, updates).catch((err) => {
-      console.warn("Failed to sync deal update with backend:", err);
-    });
+    updateDealApi(dealId, updates)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync deal update with backend:", err);
+      });
   };
 
   // Update Organization details
@@ -491,9 +502,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           : o
       )
     );
-    updateOrganizationApi(orgId, updates).catch((err) => {
-      console.warn("Failed to sync organization update with backend:", err);
-    });
+    updateOrganizationApi(orgId, updates)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync organization update with backend:", err);
+      });
   };
 
   // Add an Activity to a customer/deal
@@ -525,9 +538,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       })
     );
 
-    createActivityApi(newAct).catch((err) => {
-      console.warn("Failed to sync activity with backend:", err);
-    });
+    createActivityApi(newAct)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync activity with backend:", err);
+      });
   };
 
   // Create new Deal & optionally Organization/Contact
@@ -614,10 +629,12 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
     setIsNewDealModalOpen(false);
 
-    // Sync with Spring Boot Backend
-    createDealApi(payload).catch((err) => {
-      console.warn("Failed to sync created deal with backend:", err);
-    });
+    // Sync with Spring Boot Backend via Axios
+    createDealApi(payload)
+      .then(() => setIsBackendConnected(true))
+      .catch((err) => {
+        console.warn("Failed to sync created deal with backend:", err);
+      });
   };
 
   // Reset to initial mock dataset
@@ -635,6 +652,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
     resetCrmDataApi()
       .then((data) => {
+        setIsBackendConnected(true);
         if (!data) return;
         if (data.deals?.length > 0) setDeals(data.deals);
         if (data.organizations?.length > 0) setOrganizations(data.organizations);
@@ -748,6 +766,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         todayMetrics,
         getOrgById,
         getContactById,
+        isBackendConnected,
+        refreshFromBackend,
         filteredDeals,
         filteredCustomers,
       }}

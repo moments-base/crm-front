@@ -11,6 +11,8 @@ export function TopNav() {
     searchQuery,
     setSearchQuery,
     setIsNewDealModalOpen,
+    isBackendConnected,
+    refreshFromBackend,
   } = useCRM();
 
   const pathname = usePathname();
@@ -76,6 +78,30 @@ export function TopNav() {
             </button>
           )}
         </div>
+
+        {/* Backend Status Indicator */}
+        <button
+          onClick={() => refreshFromBackend()}
+          className="cursor-pointer hidden md:flex items-center gap-2 px-3 py-2 text-xs font-normal border border-neutral-200 bg-white rounded-xl transition-colors hover:bg-neutral-50 text-neutral-600"
+          title="클릭하여 백엔드(:8080) 재연결 시도"
+        >
+          <span
+            className={`w-2 h-2 rounded-full ${
+              isBackendConnected === true
+                ? "bg-emerald-500 animate-pulse"
+                : isBackendConnected === false
+                ? "bg-amber-400"
+                : "bg-neutral-300"
+            }`}
+          />
+          <span>
+            {isBackendConnected === true
+              ? "백엔드 연동 (:8080)"
+              : isBackendConnected === false
+              ? "로컬 모드 (오프라인)"
+              : "연결 확인 중"}
+          </span>
+        </button>
 
         {/* Date Indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-2 text-xs font-normal text-neutral-600 bg-white border border-neutral-200 rounded-xl">

@@ -2,9 +2,8 @@
 
 import { useMemo } from "react";
 import { useCRM } from "@/context/CRMContext";
-import { UseFunnelAnalyticsReturn } from "../_lib/types";
 
-export function useFunnelAnalytics(): UseFunnelAnalyticsReturn {
+export function useFunnelAnalytics() {
   const { funnelMetrics, transitions, deals, getOrgById } = useCRM();
 
   const totalActiveDeals = useMemo(() => {

@@ -1,14 +1,18 @@
 "use client";
 
-import React from "react";
 import { History } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
 import { useFunnelAnalytics } from "../_hook";
 import { BottleneckAnalysis } from "../_component";
 
 export default function AnalyticsPage() {
-  const { funnelMetrics, transitions, deals, getOrgById, totalActiveDeals } =
-    useFunnelAnalytics();
+  const {
+    funnelMetrics,
+    transitions,
+    deals,
+    getOrgById,
+    totalActiveDeals,
+  } = useFunnelAnalytics();
 
   return (
     <div className="space-y-10 animate-fadeIn pb-16 bg-white">

@@ -1,6 +1,6 @@
 export { useTodayDashboard } from "./useTodayDashboard";
-export { useSalesKanban } from "./useSalesKanban";
-export { useCustomerKanban } from "./useCustomerKanban";
-export { useFunnelAnalytics } from "./useFunnelAnalytics";
+export { useSalesKanban } from "../sales/_hook/useSalesKanban";
+export { useCustomerKanban } from "../customers/_hook/useCustomerKanban";
+export { useFunnelAnalytics } from "../analytics/_hook/useFunnelAnalytics";
 export { useCompanyDetailDrawer } from "./useCompanyDetailDrawer";
 export { useStageTransitionModal } from "./useStageTransitionModal";

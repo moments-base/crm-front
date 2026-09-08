@@ -5,12 +5,11 @@ import { useRouter } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
 import { getDaysSince } from "@/lib/analytics";
 import {
-  UseTodayDashboardReturn,
   PriorityDealItem,
   MonthlyChartItem,
 } from "../_lib/types";
 
-export function useTodayDashboard(): UseTodayDashboardReturn {
+export function useTodayDashboard() {
   const router = useRouter();
   const {
     todayMetrics,
