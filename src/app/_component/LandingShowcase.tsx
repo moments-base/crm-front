@@ -31,13 +31,7 @@ export function LandingShowcase() {
               href="/dashboard/sales"
               className="px-3 py-1.5 text-xs font-normal text-neutral-700 bg-white border border-neutral-200 rounded-xl hover:border-neutral-900 transition-colors"
             >
-              영업 칸반 열기 →
-            </Link>
-            <Link
-              href="/dashboard/customers"
-              className="px-3 py-1.5 text-xs font-normal text-neutral-700 bg-white border border-neutral-200 rounded-xl hover:border-neutral-900 transition-colors"
-            >
-              고객 생애주기 열기 →
+              영업 퍼널 열기 →
             </Link>
           </div>
         </div>

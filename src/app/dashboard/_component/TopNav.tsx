@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
 import { Search, Calendar, Plus, X, Home } from "lucide-react";
 
@@ -12,29 +11,6 @@ export function TopNav() {
     setSearchQuery,
     setIsNewDealModalOpen,
   } = useCRM();
-
-  const pathname = usePathname();
-
-  // Do not render TopNav on /dashboard (Today's Dashboard)
-  if (pathname === "/dashboard") {
-    return null;
-  }
-
-  const getBreadcrumb = () => {
-    switch (pathname) {
-      case "/dashboard/sales":
-        return { parent: "Pipelines", current: "영업 퍼널 칸반" };
-      case "/dashboard/customers":
-        return { parent: "Pipelines", current: "고객 퍼널 칸반" };
-      case "/dashboard/analytics":
-        return { parent: "Analytics", current: "퍼널 & 병목 분석" };
-      case "/dashboard":
-      default:
-        return { parent: "Main Menu", current: "Dashboard (오늘의 대시보드)" };
-    }
-  };
-
-  const breadcrumb = getBreadcrumb();
 
   return (
     <header className="h-18 border-b border-neutral-200/80 bg-white sticky top-0 z-20 px-8 sm:px-12 lg:px-16 flex items-center justify-between gap-6">
@@ -48,10 +24,10 @@ export function TopNav() {
           <Home className="w-3.5 h-3.5" />
         </Link>
         <span className="text-neutral-300">/</span>
-        <span className="text-neutral-400 font-normal">{breadcrumb.parent}</span>
+        <span className="text-neutral-400 font-normal">Pipelines</span>
         <span className="text-neutral-300">/</span>
         <div className="font-normal text-neutral-900 text-xs">
-          <span>{breadcrumb.current}</span>
+          <span>영업 퍼널 칸반</span>
         </div>
       </div>
 
@@ -62,7 +38,7 @@ export function TopNav() {
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
-            placeholder="Search anything..."
+            placeholder="검색어를 입력하세요..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
@@ -89,7 +65,7 @@ export function TopNav() {
         {/* New Deal Primary Button */}
         <button
           onClick={() => setIsNewDealModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-colors"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all"
         >
           <Plus className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">새 딜 추가</span>

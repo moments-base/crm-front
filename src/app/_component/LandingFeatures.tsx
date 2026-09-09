@@ -50,10 +50,10 @@ export function LandingFeatures() {
               첫 구매가 성사되면 고객 생애주기 칸반으로 자동 전환됩니다. 이용 중, 반복 고객, 충성 고객으로 단계별 업셀과 리텐션을 관리하세요.
             </p>
             <Link
-              href="/dashboard/customers"
+              href="/dashboard/sales"
               className="inline-flex items-center gap-1.5 text-xs text-neutral-900 hover:underline pt-2 font-normal"
             >
-              <span>고객 생애주기 확인하기</span>
+              <span>영업 퍼널에서 확인하기</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -70,10 +70,10 @@ export function LandingFeatures() {
               어느 단계에서 딜이 정체되고 있는지, 전환율이 급감한 구간은 어디인지 수학적 분석과 위험 신호(후속일정 누락, 체류일수 초과)로 감지합니다.
             </p>
             <Link
-              href="/dashboard/analytics"
+              href="/dashboard/sales"
               className="inline-flex items-center gap-1.5 text-xs text-neutral-900 hover:underline pt-2 font-normal"
             >
-              <span>병목 분석 리포트 보기</span>
+              <span>영업 퍼널에서 확인하기</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>

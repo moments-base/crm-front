@@ -14,34 +14,10 @@ export function LandingFooter() {
         </div>
         <div className="flex items-center gap-6">
           <Link
-            href="/blog"
-            className="text-neutral-900 font-medium hover:text-neutral-600 transition-colors"
-          >
-            블로그
-          </Link>
-          <Link
-            href="/dashboard"
-            className="hover:text-neutral-900 transition-colors"
-          >
-            대시보드
-          </Link>
-          <Link
             href="/dashboard/sales"
             className="hover:text-neutral-900 transition-colors"
           >
             영업 퍼널
-          </Link>
-          <Link
-            href="/dashboard/customers"
-            className="hover:text-neutral-900 transition-colors"
-          >
-            고객 생애주기
-          </Link>
-          <Link
-            href="/dashboard/analytics"
-            className="hover:text-neutral-900 transition-colors"
-          >
-            퍼널 분석
           </Link>
         </div>
       </div>

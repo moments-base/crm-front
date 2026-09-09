@@ -24,7 +24,7 @@ export function LandingHero() {
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
         <Link
-          href="/dashboard"
+          href="/dashboard/sales"
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all"
         >
           <span>지금 무료로 체험하기</span>

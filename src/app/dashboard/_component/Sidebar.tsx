@@ -5,10 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
 import {
-  LayoutDashboard,
   Kanban,
-  Users,
-  LineChart,
   Plus,
   FileSpreadsheet,
   PanelLeftClose,
@@ -83,60 +80,18 @@ export function Sidebar() {
             )}
 
             <nav className="space-y-1">
-              {/* Dashboard */}
-              <Link
-                href="/dashboard"
-                onClick={handleNavClick}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
-                  pathname === "/dashboard"
-                    ? "bg-neutral-100 text-neutral-900 font-medium"
-                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
-                }`}
-              >
-                <LayoutDashboard className="w-4 h-4 shrink-0 text-neutral-400" />
-                {!isCollapsed && <span>Dashboard (오늘의 대시보드)</span>}
-              </Link>
-
               {/* Sales Funnel */}
               <Link
                 href="/dashboard/sales"
                 onClick={handleNavClick}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
-                  pathname === "/dashboard/sales"
+                  pathname === "/dashboard/sales" || pathname === "/dashboard"
                     ? "bg-neutral-100 text-neutral-900 font-medium"
                     : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
                 }`}
               >
                 <Kanban className="w-4 h-4 shrink-0 text-neutral-400" />
                 {!isCollapsed && <span>영업 퍼널 (Sales)</span>}
-              </Link>
-
-              {/* Customer Funnel */}
-              <Link
-                href="/dashboard/customers"
-                onClick={handleNavClick}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
-                  pathname === "/dashboard/customers"
-                    ? "bg-neutral-100 text-neutral-900 font-medium"
-                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
-                }`}
-              >
-                <Users className="w-4 h-4 shrink-0 text-neutral-400" />
-                {!isCollapsed && <span>고객 생애주기 (Customer)</span>}
-              </Link>
-
-              {/* Funnel & Bottleneck Analytics */}
-              <Link
-                href="/dashboard/analytics"
-                onClick={handleNavClick}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
-                  pathname === "/dashboard/analytics"
-                    ? "bg-neutral-100 text-neutral-900 font-medium"
-                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
-                }`}
-              >
-                <LineChart className="w-4 h-4 shrink-0 text-neutral-400" />
-                {!isCollapsed && <span>퍼널·병목 분석</span>}
               </Link>
             </nav>
           </div>

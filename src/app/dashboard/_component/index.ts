@@ -1,15 +1,8 @@
-export { MetricKpiCards } from "./MetricKpiCards";
-export { MonthlyPerformanceChart } from "./MonthlyPerformanceChart";
-export { ActivityTimelineFeed } from "./ActivityTimelineFeed";
-export { PriorityDealsTable } from "./PriorityDealsTable";
 export { DealCard } from "../sales/_components/DealCard";
-export { CustomerCard } from "../customers/_components/CustomerCard";
-export { BottleneckAnalysis } from "../analytics/_components/BottleneckAnalysis";
 export { CompanyDetailDrawer } from "./CompanyDetailDrawer";
 export { Sidebar } from "./Sidebar";
 export { TopNav } from "./TopNav";
 export { UndoToast } from "./UndoToast";
 export { CSVModal } from "./CSVModal";
-export { LoyalRecommendationModal } from "./LoyalRecommendationModal";
 export { NewDealModal } from "./NewDealModal";
 export { StageTransitionModal } from "./StageTransitionModal";

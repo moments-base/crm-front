@@ -9,7 +9,6 @@ import {
   CompanyDetailDrawer,
   StageTransitionModal,
   NewDealModal,
-  LoyalRecommendationModal,
   CSVModal,
 } from "./_component";
 
@@ -36,7 +35,6 @@ export default function DashboardLayout({
         <CompanyDetailDrawer />
         <StageTransitionModal />
         <NewDealModal />
-        <LoyalRecommendationModal />
         <CSVModal />
         <UndoToast />
       </div>

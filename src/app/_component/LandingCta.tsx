@@ -16,10 +16,10 @@ export function LandingCta() {
         </p>
         <div className="pt-2">
           <Link
-            href="/dashboard"
+            href="/dashboard/sales"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all"
           >
-            <span>NextCRM 대시보드 시작하기</span>
+            <span>영업 퍼널 시작하기</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
