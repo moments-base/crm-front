@@ -9,6 +9,7 @@ import {
   Organization,
   PipelineStage,
   StageTransitionExtraData,
+  CustomerResponse,
 } from "@/types/crm";
 import { transitionDealApi } from "@/lib/api";
 
@@ -33,6 +34,7 @@ export interface UseDealTransitionsParams {
   deals: Deal[];
   salesStages: PipelineStage[];
   getOrgById: (id?: string) => Organization | undefined;
+  getCustomerById?: (id?: string) => CustomerResponse | undefined;
   setDeals: React.Dispatch<React.SetStateAction<Deal[]>>;
   setTransitions: React.Dispatch<React.SetStateAction<StageTransition[]>>;
   setPurchases: React.Dispatch<React.SetStateAction<Purchase[]>>;
@@ -45,6 +47,7 @@ export function useDealTransitions({
   deals,
   salesStages,
   getOrgById,
+  getCustomerById,
   setDeals,
   setTransitions,
   setPurchases,

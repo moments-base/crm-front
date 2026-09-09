@@ -18,6 +18,10 @@ function SalesKanbanContent() {
     deals,
     filteredDeals,
     contacts,
+    customers,
+    getCustomerById,
+    updateCustomer,
+    deleteCustomer,
     dragOverStageId,
     totalPipelineAmount,
     totalWeightedAmount,
@@ -147,21 +151,25 @@ function SalesKanbanContent() {
                       <span>카드를 여기로 드롭</span>
                     </div>
                   ) : (
-                    stageDeals.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        stage={stage}
-                        org={getOrgById(deal.organizationId)}
-                        contact={getContactById(deal.primaryContactId)}
-                        salesStages={salesStages}
-                        onRequestTransition={requestDealTransition}
-                        onSelectDeal={(dealId, orgId) => {
-                          setSelectedDealId(dealId);
-                          if (orgId) setSelectedOrgId(orgId);
-                        }}
-                      />
-                    ))
+                    stageDeals.map((deal) => {
+                      const customer = deal.customer || getCustomerById(deal.customerId || deal.organizationId);
+                      return (
+                        <DealCard
+                          key={deal.id}
+                          deal={deal}
+                          stage={stage}
+                          customer={customer}
+                          org={getOrgById(deal.organizationId)}
+                          contact={getContactById(deal.primaryContactId)}
+                          salesStages={salesStages}
+                          onRequestTransition={requestDealTransition}
+                          onSelectDeal={(dealId, orgId) => {
+                            setSelectedDealId(dealId);
+                            if (orgId) setSelectedOrgId(orgId);
+                          }}
+                        />
+                      );
+                    })
                   )}
                 </div>
               </div>
@@ -200,10 +208,12 @@ function SalesKanbanContent() {
           setSelectedOrgId(null);
           setSelectedDealId(null);
         }}
+        customer={selectedOrgId ? getCustomerById(selectedOrgId) : undefined}
         org={selectedOrgId ? getOrgById(selectedOrgId) : undefined}
         activeDeal={selectedDealId ? deals.find((d) => d.id === selectedDealId) : undefined}
         salesStages={salesStages}
         onUpdateDeal={updateDeal}
+        onUpdateCustomer={updateCustomer}
         onAddActivity={addActivity}
       />
     </div>

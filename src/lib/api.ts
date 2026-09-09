@@ -8,6 +8,10 @@ import {
   StageTransition,
   CustomerStage,
   StageTransitionExtraData,
+  CustomerResponse,
+  CustomerCreateRequest,
+  CustomerUpdateRequest,
+  Customer,
 } from "@/types/crm";
 import axiosClient from "./axiosClient";
 
@@ -20,11 +24,17 @@ export interface CrmBootstrapData {
   activities: Activity[];
   purchases: Purchase[];
   transitions: StageTransition[];
+  customers?: CustomerResponse[];
 }
 
 export interface CreateDealPayload {
   name: string;
-  orgName: string;
+  orgName?: string;
+  companyName?: string;
+  customerName?: string;
+  email?: string;
+  phone?: string;
+  memo?: string;
   industry?: string;
   stageId: string;
   expectedAmount: number;
@@ -49,17 +59,53 @@ export interface CreateActivityPayload {
 // 0. Health check
 export async function checkBackendHealth(): Promise<boolean> {
   try {
-    await axiosClient.get("/api/crm/bootstrap", { timeout: 3000 });
+    // Check Spring Boot backend health via /api/customers
+    await axiosClient.get("/api/customers", { timeout: 3000 });
     return true;
   } catch {
-    return false;
+    try {
+      await axiosClient.get("/api/crm/bootstrap", { timeout: 3000 });
+      return true;
+    } catch {
+      return false;
+    }
   }
 }
 
 // 1. Bootstrap CRM data (All pipelines, deals, orgs, activities, purchases, transitions)
 export async function fetchCrmBootstrap(): Promise<CrmBootstrapData> {
-  const res = await axiosClient.get<CrmBootstrapData>("/api/crm/bootstrap");
-  return res.data;
+  try {
+    const res = await axiosClient.get<CrmBootstrapData>("/api/crm/bootstrap");
+    return res.data;
+  } catch {
+    // If backend only has /api/customers implemented, load customers and return
+    try {
+      const customers = await getAllCustomersApi();
+      return {
+        salesStages: [],
+        customerStages: [],
+        deals: [],
+        organizations: [],
+        contacts: [],
+        activities: [],
+        purchases: [],
+        transitions: [],
+        customers,
+      };
+    } catch {
+      return {
+        salesStages: [],
+        customerStages: [],
+        deals: [],
+        organizations: [],
+        contacts: [],
+        activities: [],
+        purchases: [],
+        transitions: [],
+        customers: [],
+      };
+    }
+  }
 }
 
 // 2. Reset CRM data to initial seed in H2 DB
@@ -103,7 +149,39 @@ export async function transitionDealApi(
   return res.data;
 }
 
-// 4. Organizations / Customers API
+// 4. Backend Customer API (com.crm.back.core.customer.controller.CustomerController)
+export async function getAllCustomersApi(companyName?: string): Promise<CustomerResponse[]> {
+  const res = await axiosClient.get<CustomerResponse[]>("/api/customers", {
+    params: companyName ? { companyName } : undefined,
+  });
+  return res.data;
+}
+
+export async function getCustomerByIdApi(id: string): Promise<CustomerResponse> {
+  const res = await axiosClient.get<CustomerResponse>(`/api/customers/${id}`);
+  return res.data;
+}
+
+export async function createCustomerApi(
+  payload: CustomerCreateRequest
+): Promise<CustomerResponse> {
+  const res = await axiosClient.post<CustomerResponse>("/api/customers", payload);
+  return res.data;
+}
+
+export async function updateCustomerApi(
+  id: string,
+  payload: CustomerUpdateRequest
+): Promise<CustomerResponse> {
+  const res = await axiosClient.put<CustomerResponse>(`/api/customers/${id}`, payload);
+  return res.data;
+}
+
+export async function deleteCustomerApi(id: string): Promise<void> {
+  await axiosClient.delete(`/api/customers/${id}`);
+}
+
+// 5. Legacy Organizations API (for backward compatibility)
 export async function getAllOrganizationsApi(): Promise<Organization[]> {
   const res = await axiosClient.get<Organization[]>("/api/organizations");
   return res.data;
@@ -132,7 +210,7 @@ export async function updateOrganizationApi(
   return res.data;
 }
 
-// 5. Activities API
+// 6. Activities API
 export async function getAllActivitiesApi(organizationId?: string): Promise<Activity[]> {
   const res = await axiosClient.get<Activity[]>("/api/activities", {
     params: organizationId ? { organizationId } : undefined,

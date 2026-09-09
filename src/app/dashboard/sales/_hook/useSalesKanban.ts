@@ -17,6 +17,7 @@ export function useSalesKanban() {
     deals: salesData.deals,
     salesStages: salesData.salesStages,
     getOrgById: salesData.getOrgById,
+    getCustomerById: salesData.getCustomerById,
     setDeals: salesData.setDeals,
     setTransitions: salesData.setTransitions,
     setPurchases: salesData.setPurchases,
@@ -30,6 +31,7 @@ export function useSalesKanban() {
     deals: salesData.deals,
     salesStages: salesData.salesStages,
     getOrgById: salesData.getOrgById,
+    getCustomerById: salesData.getCustomerById,
   });
 
   // 4. Drag & Drop Event Handling
@@ -43,6 +45,12 @@ export function useSalesKanban() {
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
 
   return {
+    // Customer Data & lookups
+    customers: salesData.customers,
+    getCustomerById: salesData.getCustomerById,
+    updateCustomer: salesData.updateCustomer,
+    deleteCustomer: salesData.deleteCustomer,
+
     // Data & lookups
     salesStages: salesData.salesStages,
     deals: salesData.deals,

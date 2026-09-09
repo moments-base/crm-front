@@ -12,10 +12,13 @@ import {
   Briefcase,
   ExternalLink,
   CheckCircle2,
+  Building2,
+  Mail,
+  Edit3,
 } from "lucide-react";
 import { formatCurrencyKR } from "@/lib/analytics";
 import { ActivityType } from "@/types/crm";
-import { useCompanyDetailDrawer } from "../_hook";
+import { useCompanyDetailDrawer, UseCompanyDetailDrawerProps } from "../_hook";
 
 function getActivityIcon(type: ActivityType) {
   switch (type) {
@@ -32,11 +35,10 @@ function getActivityIcon(type: ActivityType) {
   }
 }
 
-import { UseCompanyDetailDrawerProps } from "../_hook";
-
 export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
   const {
     isOpen,
+    customer,
     org,
     activeDeal,
     orgContacts,
@@ -57,12 +59,28 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
     setEditNextActionText,
     editNextActionDate,
     setEditNextActionDate,
+    isEditingCustomer,
+    setIsEditingCustomer,
+    editCustomerName,
+    setEditCustomerName,
+    editCustomerCompany,
+    setEditCustomerCompany,
+    editCustomerEmail,
+    setEditCustomerEmail,
+    editCustomerPhone,
+    setEditCustomerPhone,
+    editCustomerMemo,
+    setEditCustomerMemo,
     handleClose,
     handleSaveNextAction,
+    handleSaveCustomer,
     handleAddActivity,
   } = useCompanyDetailDrawer(props);
 
-  if (!isOpen || !org) return null;
+  if (!isOpen || (!customer && !org)) return null;
+
+  const displayTitle = customer?.companyName || org?.companyName || org?.name || "고객사";
+  const displayContactName = customer?.name || (orgContacts[0]?.name) || "담당자";
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/20 backdrop-blur-2xs animate-fadeIn">
@@ -71,20 +89,20 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-8 border-b border-neutral-100 flex items-start justify-between bg-white">
+        <div className="p-8 border-b border-neutral-100 flex items-start justify-between bg-white shrink-0">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-normal border border-neutral-200 text-neutral-700 bg-white">
-                {org.industry || "B2B 고객사"}
+                {org?.industry || "B2B 고객"}
               </span>
-              <span className="text-xs text-neutral-400 font-normal">
-                담당: {org.ownerName}
+              <span className="text-xs text-neutral-500 font-normal">
+                고객/담당자: <strong className="text-neutral-900 font-medium">{displayContactName}</strong>
               </span>
             </div>
             <h2 className="text-xl font-medium text-neutral-900 mt-2 tracking-tight">
-              {org.name}
+              {displayTitle}
             </h2>
-            {org.website && (
+            {org?.website && (
               <a
                 href={org.website}
                 target="_blank"
@@ -106,9 +124,143 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-8 space-y-8">
+        <div className="flex-1 overflow-y-auto p-8 space-y-7">
+          {/* Customer DTO Card (Backend CustomerResponse / CustomerUpdateRequest) */}
+          <div className="bg-white rounded-2xl p-6 border border-neutral-200 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-900 flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5 text-neutral-500" />
+                <span>고객 정보 (Customer)</span>
+              </span>
+              {!isEditingCustomer ? (
+                <button
+                  onClick={() => setIsEditingCustomer(true)}
+                  className="text-xs font-medium text-neutral-900 hover:underline inline-flex items-center gap-1"
+                >
+                  <Edit3 className="w-3 h-3 text-neutral-500" />
+                  <span>정보 수정</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleSaveCustomer}
+                    className="px-3 py-1 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 transition-colors shadow-2xs"
+                  >
+                    저장
+                  </button>
+                  <button
+                    onClick={() => setIsEditingCustomer(false)}
+                    className="px-2 py-1 rounded-lg text-xs font-normal text-neutral-500 hover:text-neutral-900"
+                  >
+                    취소
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {!isEditingCustomer ? (
+              <div className="space-y-2.5 text-xs">
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
+                    <span className="text-neutral-400 block text-[11px] font-normal">고객/담당자 이름</span>
+                    <span className="font-medium text-neutral-900 mt-0.5 block">
+                      {customer?.name || org?.name || "미지정"}
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
+                    <span className="text-neutral-400 block text-[11px] font-normal">회사명</span>
+                    <span className="font-medium text-neutral-900 mt-0.5 block">
+                      {customer?.companyName || org?.companyName || "미지정"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
+                    <span className="text-neutral-400 block text-[11px] font-normal">이메일 주소</span>
+                    <span className="font-medium text-neutral-900 mt-0.5 block truncate">
+                      {customer?.email || org?.email || "미등록"}
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
+                    <span className="text-neutral-400 block text-[11px] font-normal">휴대전화 번호</span>
+                    <span className="font-medium text-neutral-900 mt-0.5 block">
+                      {customer?.phone || org?.phone || "미등록"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
+                  <span className="text-neutral-400 block text-[11px] font-normal">고객 특이사항 및 메모</span>
+                  <p className="font-normal text-neutral-700 mt-1 leading-relaxed whitespace-pre-wrap">
+                    {customer?.memo || org?.memo || "등록된 특이사항 메모가 없습니다."}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3 pt-1 text-xs">
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-neutral-500 mb-1">고객/담당자 이름 *</label>
+                    <input
+                      type="text"
+                      value={editCustomerName}
+                      onChange={(e) => setEditCustomerName(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl"
+                      placeholder="이름"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-neutral-500 mb-1">회사명</label>
+                    <input
+                      type="text"
+                      value={editCustomerCompany}
+                      onChange={(e) => setEditCustomerCompany(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl"
+                      placeholder="회사명"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-neutral-500 mb-1">이메일 주소</label>
+                    <input
+                      type="email"
+                      value={editCustomerEmail}
+                      onChange={(e) => setEditCustomerEmail(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl"
+                      placeholder="이메일"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-neutral-500 mb-1">휴대전화 번호</label>
+                    <input
+                      type="tel"
+                      value={editCustomerPhone}
+                      onChange={(e) => setEditCustomerPhone(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl"
+                      placeholder="010-0000-0000"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-neutral-500 mb-1">고객 특이사항 및 메모</label>
+                  <textarea
+                    rows={3}
+                    value={editCustomerMemo}
+                    onChange={(e) => setEditCustomerMemo(e.target.value)}
+                    className="w-full p-3 text-xs bg-white border border-neutral-200 rounded-xl"
+                    placeholder="특이사항 및 메모 입력..."
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Active Deal Status */}
-          {activeDeal ? (
+          {activeDeal && (
             <div className="bg-white rounded-2xl p-6 border border-neutral-200 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-normal text-neutral-400 uppercase tracking-wider">
@@ -155,10 +307,6 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="bg-white rounded-2xl p-6 border border-neutral-200 text-xs text-neutral-700">
-              현재 활성 고객사 상태입니다. (누적 매출: {formatCurrencyKR(org.totalRevenue)}, 구매 횟수: {org.purchaseCount}회)
-            </div>
           )}
 
           {/* Next Action Box */}
@@ -186,7 +334,7 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleSaveNextAction}
-                      className="px-3 py-1 rounded-lg text-xs font-medium bg-neutral-900 text-white"
+                      className="px-3 py-1 rounded-lg text-xs font-medium bg-neutral-900 text-white shadow-2xs"
                     >
                       저장
                     </button>
@@ -235,65 +383,6 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
             </div>
           )}
 
-          {/* Key Contacts */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-medium text-neutral-900 flex items-center justify-between">
-              <span>주요 관계자</span>
-              <span className="text-xs text-neutral-400 font-normal">
-                {orgContacts.length}명
-              </span>
-            </h3>
-
-            <div className="space-y-2.5">
-              {orgContacts.map((contact) => (
-                <div
-                  key={contact.id}
-                  className="p-4 rounded-xl bg-white border border-neutral-200 flex items-center justify-between text-xs"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-neutral-900">
-                        {contact.name}
-                      </span>
-                      <span className="text-neutral-300">·</span>
-                      <span className="text-neutral-500 font-normal">
-                        {contact.jobTitle || "직함 미지정"}
-                      </span>
-                    </div>
-                    <p className="text-neutral-400 text-[11px] mt-0.5 font-normal">
-                      {contact.phone || contact.email || "연락처 미등록"}
-                    </p>
-                  </div>
-
-                  <span className="px-2 py-0.5 rounded-md text-[11px] font-normal border border-neutral-200 text-neutral-700 bg-white">
-                    {contact.decisionRole === "decision_maker"
-                      ? "의사결정권자"
-                      : contact.decisionRole === "champion"
-                      ? "챔피언"
-                      : "실무 책임자"}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {orgEmployments.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-white border border-neutral-100 text-xs text-neutral-600 space-y-1">
-                <span className="font-normal text-neutral-900 block mb-1">
-                  소속 이력:
-                </span>
-                {orgEmployments.map((emp) => (
-                  <div key={emp.id} className="flex items-center gap-2 font-normal">
-                    <Briefcase className="w-3.5 h-3.5 text-neutral-400" />
-                    <span>
-                      {emp.jobTitle} ({emp.relationshipType}) ·{" "}
-                      {emp.isCurrent ? "현재 소속" : "이전 소속"}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
           {/* Activity Timeline */}
           <div className="space-y-4">
             <h3 className="text-sm font-medium text-neutral-900">활동 타임라인</h3>
@@ -317,7 +406,7 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
                 </select>
                 <input
                   type="text"
-                  placeholder="활동 제목 (예: 박대표 미팅 완료)"
+                  placeholder="활동 제목 (예: 담당자 미팅 완료)"
                   value={newActivitySubject}
                   onChange={(e) => setNewActivitySubject(e.target.value)}
                   className="flex-1 px-3.5 py-2 text-xs bg-white border border-neutral-200 rounded-xl"
@@ -335,7 +424,7 @@ export function CompanyDetailDrawer(props: UseCompanyDetailDrawerProps = {}) {
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-xl hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-xl hover:bg-neutral-800 transition-colors flex items-center gap-1.5 shadow-2xs"
                 >
                   <Send className="w-3 h-3" />
                   <span>활동 기록</span>

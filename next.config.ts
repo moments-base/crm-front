@@ -1,7 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/api/customers",
+        destination: "http://localhost:8080/api/customers",
+      },
+      {
+        source: "/api/customers/:path*",
+        destination: "http://localhost:8080/api/customers/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

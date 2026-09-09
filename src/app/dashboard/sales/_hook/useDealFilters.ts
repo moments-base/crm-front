@@ -2,16 +2,17 @@
 
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import { Deal, Organization, PipelineStage, FilterCriteria } from "@/types/crm";
+import { Deal, Organization, PipelineStage, FilterCriteria, CustomerResponse } from "@/types/crm";
 import { getDaysSince } from "@/lib/analytics";
 
 export interface UseDealFiltersParams {
   deals: Deal[];
   salesStages: PipelineStage[];
   getOrgById: (id?: string) => Organization | undefined;
+  getCustomerById?: (id?: string) => CustomerResponse | undefined;
 }
 
-export function useDealFilters({ deals, salesStages, getOrgById }: UseDealFiltersParams) {
+export function useDealFilters({ deals, salesStages, getOrgById, getCustomerById }: UseDealFiltersParams) {
   const searchParams = useSearchParams();
 
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -27,10 +28,18 @@ export function useDealFilters({ deals, salesStages, getOrgById }: UseDealFilter
   const filteredDeals = useMemo(() => {
     return deals.filter((deal) => {
       const org = getOrgById(deal.organizationId);
+      const customer = deal.customer || getCustomerById?.(deal.customerId || deal.organizationId);
+
+      const q = searchQuery.toLowerCase();
       const matchesSearch =
         !searchQuery ||
-        deal.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        org?.name.toLowerCase().includes(searchQuery.toLowerCase());
+        deal.name.toLowerCase().includes(q) ||
+        (customer?.companyName && customer.companyName.toLowerCase().includes(q)) ||
+        (customer?.name && customer.name.toLowerCase().includes(q)) ||
+        (customer?.memo && customer.memo.toLowerCase().includes(q)) ||
+        (customer?.email && customer.email.toLowerCase().includes(q)) ||
+        (customer?.phone && customer.phone.includes(q)) ||
+        (org?.name && org.name.toLowerCase().includes(q));
 
       if (!matchesSearch) return false;
 
@@ -43,7 +52,7 @@ export function useDealFilters({ deals, salesStages, getOrgById }: UseDealFilter
       }
       return true;
     });
-  }, [deals, getOrgById, activeFilter, searchQuery]);
+  }, [deals, getOrgById, getCustomerById, activeFilter, searchQuery]);
 
   // Pipeline Financial Totals
   const totalPipelineAmount = useMemo(() => {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Deal, PipelineStage, Organization, Contact } from "@/types/crm";
+import { Deal, PipelineStage, Organization, Contact, CustomerResponse } from "@/types/crm";
 import { SALES_STAGES } from "@/lib/mockData";
 import { formatCurrencyKR, getDaysSince } from "@/lib/analytics";
 import {
@@ -10,11 +10,13 @@ import {
   MoreVertical,
   CheckCircle,
   ExternalLink,
+  MessageSquareQuote,
 } from "lucide-react";
 
 export interface DealCardProps {
   deal: Deal;
   stage: PipelineStage;
+  customer?: CustomerResponse;
   org?: Organization;
   contact?: Contact;
   salesStages?: PipelineStage[];
@@ -25,6 +27,7 @@ export interface DealCardProps {
 export function DealCard({
   deal,
   stage,
+  customer: propCustomer,
   org,
   contact,
   salesStages = [],
@@ -34,6 +37,7 @@ export function DealCard({
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
+  const customer = deal.customer || propCustomer;
   const stages = salesStages && salesStages.length > 0 ? salesStages : SALES_STAGES;
 
   const dwellDays = getDaysSince(deal.enteredCurrentStageAt);
@@ -52,7 +56,7 @@ export function DealCard({
   };
 
   const openDrawer = () => {
-    onSelectDeal?.(deal.id, org?.id);
+    onSelectDeal?.(deal.id, customer?.id || org?.id);
   };
 
   return (
@@ -71,7 +75,7 @@ export function DealCard({
       <div className="flex items-start justify-between gap-2 mb-1.5">
         <div className="flex-1 min-w-0">
           <h4 className="text-xs font-medium text-neutral-900 truncate">
-            {org?.name || "고객사"}
+            {customer?.companyName || org?.companyName || org?.name || "고객사"}
           </h4>
           <p className="text-[11px] text-neutral-400 truncate mt-0.5 font-normal">
             {deal.name}
@@ -167,6 +171,13 @@ export function DealCard({
           </span>
         )}
 
+        {/* Customer 특이사항 / 메모 프리뷰 */}
+        {customer?.memo && (
+          <div className="mt-1.5 px-2 py-1 rounded bg-neutral-50 border border-neutral-100/80 text-[10px] text-neutral-500 line-clamp-1 font-normal" title={customer.memo}>
+            메모: {customer.memo}
+          </div>
+        )}
+
         <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1">
           {deal.nextActionAt ? (
             <div className="flex items-center gap-1 font-normal">
@@ -177,14 +188,21 @@ export function DealCard({
             <div />
           )}
 
-          {contact && (
+          {customer ? (
+            <div className="flex items-center gap-1 font-normal text-neutral-600" title={`${customer.name} (고객/담당자)`}>
+              <User className="w-3 h-3 text-neutral-400" />
+              <span className="truncate max-w-[85px]">
+                {customer.name}
+              </span>
+            </div>
+          ) : contact ? (
             <div className="flex items-center gap-1 font-normal text-neutral-500">
               <User className="w-3 h-3 text-neutral-400" />
               <span className="truncate max-w-[80px]">
                 {contact.name} {contact.jobTitle}
               </span>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
 

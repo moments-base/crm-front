@@ -14,8 +14,11 @@ import {
   FilterCriteria,
   CustomerStage,
   StageTransitionExtraData,
+  CustomerResponse,
+  CustomerCreateRequest,
+  CustomerUpdateRequest,
 } from "@/types/crm";
-import { SALES_STAGES, CUSTOMER_STAGES } from "@/lib/mockData";
+import { SALES_STAGES, CUSTOMER_STAGES, INITIAL_CUSTOMERS } from "@/lib/mockData";
 import {
   fetchCrmBootstrap,
   transitionDealApi,
@@ -25,6 +28,10 @@ import {
   updateDealApi,
   updateOrganizationApi,
   resetCrmDataApi,
+  getAllCustomersApi,
+  createCustomerApi,
+  updateCustomerApi,
+  deleteCustomerApi,
 } from "@/lib/api";
 
 export interface UndoState {
@@ -46,7 +53,12 @@ export interface PendingTransition {
 
 export interface CreateDealPayload {
   name: string;
-  orgName: string;
+  customerName?: string;
+  companyName?: string;
+  email?: string;
+  phone?: string;
+  memo?: string;
+  orgName?: string;
   industry?: string;
   stageId: string;
   expectedAmount: number;
@@ -58,6 +70,8 @@ export interface CreateDealPayload {
 
 interface CRMContextType {
   // 1. Data Store
+  customers: CustomerResponse[];
+  setCustomers: React.Dispatch<React.SetStateAction<CustomerResponse[]>>;
   deals: Deal[];
   setDeals: React.Dispatch<React.SetStateAction<Deal[]>>;
   organizations: Organization[];
@@ -115,10 +129,13 @@ interface CRMContextType {
   resetData: () => void;
 
   // 6. Common Action Handlers (For modals and drawers)
+  getCustomerById: (id?: string) => CustomerResponse | undefined;
   getOrgById: (id?: string) => Organization | undefined;
   getContactById: (id?: string) => Contact | undefined;
   createDeal: (payload: CreateDealPayload) => void;
   updateDeal: (dealId: string, updates: Partial<Deal>) => void;
+  updateCustomer: (id: string, payload: CustomerUpdateRequest) => Promise<void>;
+  deleteCustomer: (id: string) => Promise<void>;
   updateOrganization: (orgId: string, updates: Partial<Organization>) => void;
   addActivity: (
     activity: Omit<Activity, "id" | "occurredAt" | "createdBy"> & { occurredAt?: string }
@@ -138,6 +155,7 @@ const CRMContext = createContext<CRMContextType | undefined>(undefined);
 
 export function CRMProvider({ children }: { children: React.ReactNode }) {
   // Core Entities State
+  const [customers, setCustomers] = useState<CustomerResponse[]>(INITIAL_CUSTOMERS);
   const [deals, setDeals] = useState<Deal[]>([]);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
@@ -179,17 +197,31 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   const refreshFromBackend = useCallback(async () => {
     try {
       setIsLoading(true);
+
+      // 1. Spring Boot Customer Controller (/api/customers) 연결
+      try {
+        const backendCustomers = await getAllCustomersApi();
+        if (backendCustomers && backendCustomers.length > 0) {
+          setCustomers(backendCustomers);
+          setIsBackendConnected(true);
+        }
+      } catch (err) {
+        console.info("Spring Boot Customer API unreachable yet:", err);
+      }
+
+      // 2. 전체 CRM bootstrap 데이터 조회
       const data = await fetchCrmBootstrap();
       if (data) {
         setIsBackendConnected(true);
+        if (data.customers && data.customers.length > 0) setCustomers(data.customers);
         if (data.salesStages?.length > 0) setSalesStages(data.salesStages);
         if (data.customerStages?.length > 0) setCustomerStages(data.customerStages);
-        if (data.deals) setDeals(data.deals);
-        if (data.organizations) setOrganizations(data.organizations);
-        if (data.contacts) setContacts(data.contacts);
-        if (data.activities) setActivities(data.activities);
-        if (data.purchases) setPurchases(data.purchases);
-        if (data.transitions) setTransitions(data.transitions);
+        if (data.deals?.length > 0) setDeals(data.deals);
+        if (data.organizations?.length > 0) setOrganizations(data.organizations);
+        if (data.contacts?.length > 0) setContacts(data.contacts);
+        if (data.activities?.length > 0) setActivities(data.activities);
+        if (data.purchases?.length > 0) setPurchases(data.purchases);
+        if (data.transitions?.length > 0) setTransitions(data.transitions);
       }
     } catch (err) {
       console.info("Backend unreachable:", err);
@@ -213,6 +245,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       .then((data) => {
         setIsBackendConnected(true);
         if (!data) return;
+        if (data.customers && data.customers.length > 0) setCustomers(data.customers);
         if (data.salesStages?.length > 0) setSalesStages(data.salesStages);
         if (data.customerStages?.length > 0) setCustomerStages(data.customerStages);
         if (data.deals) setDeals(data.deals);
@@ -228,18 +261,98 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // Quick lookups
-  const getOrgById = useCallback(
-    (id?: string) => organizations.find((o) => o.id === id),
-    [organizations]
+  const getCustomerById = useCallback(
+    (id?: string) => customers.find((c) => c.id === id),
+    [customers]
   );
+
+  const getOrgById = useCallback(
+    (id?: string) => {
+      if (!id) return undefined;
+      const org = organizations.find((o) => o.id === id);
+      if (org) return org;
+      const customer = customers.find((c) => c.id === id);
+      if (customer) {
+        return {
+          id: customer.id,
+          name: customer.companyName || customer.name,
+          companyName: customer.companyName,
+          email: customer.email,
+          phone: customer.phone,
+          memo: customer.memo,
+          lifecycleStage: "customer" as const,
+          ownerId: "user-1",
+          ownerName: "김민우 (대표)",
+          totalRevenue: 0,
+          purchaseCount: 0,
+          createdAt: customer.createdAt,
+          updatedAt: customer.updatedAt,
+        };
+      }
+      return undefined;
+    },
+    [organizations, customers]
+  );
+
   const getContactById = useCallback(
-    (id?: string) => contacts.find((c) => c.id === id),
-    [contacts]
+    (id?: string) => {
+      if (!id) return undefined;
+      const contact = contacts.find((c) => c.id === id);
+      if (contact) return contact;
+      const customer = customers.find((c) => c.id === id);
+      if (customer) {
+        return {
+          id: customer.id,
+          name: customer.name,
+          email: customer.email,
+          phone: customer.phone,
+          jobTitle: "담당자",
+          currentOrganizationId: customer.id,
+          createdAt: customer.createdAt,
+          updatedAt: customer.updatedAt,
+        };
+      }
+      return undefined;
+    },
+    [contacts, customers]
   );
 
   // Common mutation actions for modals and drawers
   const createDeal = useCallback(
     (payload: CreateDealPayload) => {
+      const cName = payload.customerName || payload.contactName || payload.name || "담당자";
+      const compName = payload.companyName || payload.orgName || "(주)신규고객사";
+      const custId = `cust-${Date.now()}`;
+
+      const newCustomer: CustomerResponse = {
+        id: custId,
+        name: cName,
+        companyName: compName,
+        email: payload.email,
+        phone: payload.phone,
+        memo: payload.memo,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      setCustomers((prev) => [newCustomer, ...prev]);
+
+      createCustomerApi({
+        name: cName,
+        companyName: compName,
+        email: payload.email,
+        phone: payload.phone,
+        memo: payload.memo,
+      })
+        .then((saved) => {
+          setIsBackendConnected(true);
+          if (saved) {
+            setCustomers((prev) => prev.map((c) => (c.id === custId ? saved : c)));
+          }
+        })
+        .catch((err) => {
+          console.warn("Failed to create customer in backend:", err);
+        });
+
       createDealApi(payload)
         .then(() => {
           setIsBackendConnected(true);
@@ -248,9 +361,53 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         .catch((err) => {
           console.warn("Failed to create deal:", err);
         });
+
       setIsNewDealModalOpen(false);
     },
     [refreshFromBackend]
+  );
+
+  const updateCustomer = useCallback(
+    async (id: string, payload: CustomerUpdateRequest) => {
+      setCustomers((prev) =>
+        prev.map((c) =>
+          c.id === id
+            ? {
+                ...c,
+                name: payload.name,
+                companyName: payload.companyName,
+                email: payload.email,
+                phone: payload.phone,
+                memo: payload.memo,
+                updatedAt: new Date().toISOString(),
+              }
+            : c
+        )
+      );
+      try {
+        const updated = await updateCustomerApi(id, payload);
+        if (updated) {
+          setCustomers((prev) => prev.map((c) => (c.id === id ? updated : c)));
+          setIsBackendConnected(true);
+        }
+      } catch (err) {
+        console.warn("Failed to update customer via API:", err);
+      }
+    },
+    []
+  );
+
+  const deleteCustomer = useCallback(
+    async (id: string) => {
+      setCustomers((prev) => prev.filter((c) => c.id !== id));
+      try {
+        await deleteCustomerApi(id);
+        setIsBackendConnected(true);
+      } catch (err) {
+        console.warn("Failed to delete customer via API:", err);
+      }
+    },
+    []
   );
 
   const updateDeal = useCallback((dealId: string, updates: Partial<Deal>) => {
@@ -409,6 +566,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   return (
     <CRMContext.Provider
       value={{
+        customers,
+        setCustomers,
         deals,
         setDeals,
         organizations,
@@ -461,10 +620,13 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         refreshFromBackend,
         resetData,
 
+        getCustomerById,
         getOrgById,
         getContactById,
         createDeal,
         updateDeal,
+        updateCustomer,
+        deleteCustomer,
         updateOrganization,
         addActivity,
         requestDealTransition,
