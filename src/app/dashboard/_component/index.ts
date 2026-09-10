@@ -6,3 +6,5 @@ export { UndoToast } from "./UndoToast";
 export { CSVModal } from "./CSVModal";
 export { NewDealModal } from "./NewDealModal";
 export { StageTransitionModal } from "./StageTransitionModal";
+export { CustomerCreateModal } from "./CustomerCreateModal";
+export { CustomerEditModal } from "./CustomerEditModal";

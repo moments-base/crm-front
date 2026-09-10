@@ -5,19 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
 import {
+  Users,
   Kanban,
-  Plus,
-  FileSpreadsheet,
   PanelLeftClose,
   PanelLeft,
 } from "lucide-react";
 
 export function Sidebar() {
-  const {
-    setActiveFilter,
-    setIsNewDealModalOpen,
-    setIsCSVModalOpen,
-  } = useCRM();
+  const { setActiveFilter } = useCRM();
 
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -25,6 +20,10 @@ export function Sidebar() {
   const handleNavClick = () => {
     setActiveFilter("all");
   };
+
+  const isCustomersActive =
+    pathname === "/dashboard/customers" || pathname === "/dashboard";
+  const isSalesActive = pathname === "/dashboard/sales";
 
   return (
     <aside
@@ -36,10 +35,10 @@ export function Sidebar() {
       <div>
         <div className="h-18 flex items-center justify-between px-6 border-b border-neutral-100">
           <Link
-            href="/"
+            href="/dashboard/customers"
             onClick={handleNavClick}
             className="flex items-center gap-3 overflow-hidden group"
-            title="랜딩 페이지로 이동"
+            title="고객 관리로 이동"
           >
             <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white font-normal flex items-center justify-center text-sm shrink-0 group-hover:bg-neutral-800 transition-colors">
               M
@@ -50,7 +49,7 @@ export function Sidebar() {
                   NextCRM
                 </span>
                 <span className="text-[11px] text-neutral-400 font-normal">
-                  B2B Scaleup
+                  고객 관계 관리
                 </span>
               </div>
             )}
@@ -80,46 +79,41 @@ export function Sidebar() {
             )}
 
             <nav className="space-y-1">
+              {/* Customer Management */}
+              <Link
+                href="/dashboard/customers"
+                onClick={handleNavClick}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
+                  isCustomersActive
+                    ? "bg-neutral-100 text-neutral-900 font-medium"
+                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
+                }`}
+              >
+                <Users
+                  className={`w-4 h-4 shrink-0 ${
+                    isCustomersActive ? "text-neutral-900" : "text-neutral-400"
+                  }`}
+                />
+                {!isCollapsed && <span>고객 관리 (Customers)</span>}
+              </Link>
+
               {/* Sales Funnel */}
               <Link
                 href="/dashboard/sales"
                 onClick={handleNavClick}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all ${
-                  pathname === "/dashboard/sales" || pathname === "/dashboard"
+                  isSalesActive
                     ? "bg-neutral-100 text-neutral-900 font-medium"
                     : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 font-normal"
                 }`}
               >
-                <Kanban className="w-4 h-4 shrink-0 text-neutral-400" />
+                <Kanban
+                  className={`w-4 h-4 shrink-0 ${
+                    isSalesActive ? "text-neutral-900" : "text-neutral-400"
+                  }`}
+                />
                 {!isCollapsed && <span>영업 퍼널 (Sales)</span>}
               </Link>
-            </nav>
-          </div>
-
-          {/* Section: SETTINGS & TOOLS */}
-          <div>
-            {!isCollapsed && (
-              <div className="px-3 mb-2 text-[10px] font-normal text-neutral-400 uppercase tracking-wider">
-                TOOLS & ACTIONS
-              </div>
-            )}
-
-            <nav className="space-y-0.5">
-              <button
-                onClick={() => setIsNewDealModalOpen(true)}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-normal text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
-              >
-                <Plus className="w-4 h-4 shrink-0 text-neutral-400" />
-                {!isCollapsed && <span>새 딜 / 리드 등록</span>}
-              </button>
-
-              <button
-                onClick={() => setIsCSVModalOpen(true)}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-normal text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
-              >
-                <FileSpreadsheet className="w-4 h-4 shrink-0 text-neutral-400" />
-                {!isCollapsed && <span>CSV 백업 / 가져오기</span>}
-              </button>
             </nav>
           </div>
         </div>
@@ -134,10 +128,10 @@ export function Sidebar() {
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
               <div className="text-xs font-normal text-neutral-900 truncate">
-                김민우 대표
+                관리자
               </div>
               <div className="text-[11px] text-neutral-400 truncate font-normal">
-                ceo@scaleup.kr
+                admin@crm.com
               </div>
             </div>
           )}

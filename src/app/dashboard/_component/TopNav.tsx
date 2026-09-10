@@ -2,15 +2,19 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
-import { Search, Calendar, Plus, X, Home } from "lucide-react";
+import { Search, Calendar, UserPlus, X, Home } from "lucide-react";
 
 export function TopNav() {
   const {
     searchQuery,
     setSearchQuery,
-    setIsNewDealModalOpen,
+    setIsCustomerCreateModalOpen,
   } = useCRM();
+
+  const pathname = usePathname();
+  const isSalesPage = pathname === "/dashboard/sales";
 
   return (
     <header className="h-18 border-b border-neutral-200/80 bg-white sticky top-0 z-20 px-8 sm:px-12 lg:px-16 flex items-center justify-between gap-6">
@@ -24,11 +28,23 @@ export function TopNav() {
           <Home className="w-3.5 h-3.5" />
         </Link>
         <span className="text-neutral-300">/</span>
-        <span className="text-neutral-400 font-normal">Pipelines</span>
-        <span className="text-neutral-300">/</span>
-        <div className="font-normal text-neutral-900 text-xs">
-          <span>영업 퍼널 칸반</span>
-        </div>
+        {isSalesPage ? (
+          <>
+            <span className="text-neutral-400 font-normal">Pipelines</span>
+            <span className="text-neutral-300">/</span>
+            <div className="font-medium text-neutral-900 text-xs">
+              <span>영업 퍼널 칸반</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <span className="text-neutral-400 font-normal">고객 관리</span>
+            <span className="text-neutral-300">/</span>
+            <div className="font-medium text-neutral-900 text-xs">
+              <span>고객 목록 및 등록</span>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Right Controls */}
@@ -62,13 +78,14 @@ export function TopNav() {
           </span>
         </div>
 
-        {/* New Deal Primary Button */}
+        {/* Customer Register Primary Button */}
         <button
-          onClick={() => setIsNewDealModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all"
+          id="topnav-btn-customer-register"
+          onClick={() => setIsCustomerCreateModalOpen(true)}
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-white bg-neutral-900 hover:bg-neutral-800 transition-all shadow-sm active:scale-95"
         >
-          <Plus className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">새 딜 추가</span>
+          <UserPlus className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">고객 등록</span>
         </button>
       </div>
     </header>

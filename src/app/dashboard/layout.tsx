@@ -6,10 +6,8 @@ import {
   Sidebar,
   TopNav,
   UndoToast,
-  CompanyDetailDrawer,
-  StageTransitionModal,
-  NewDealModal,
-  CSVModal,
+  CustomerCreateModal,
+  CustomerEditModal,
 } from "./_component";
 
 export default function DashboardLayout({
@@ -23,19 +21,17 @@ export default function DashboardLayout({
         {/* Left Sidebar */}
         <Sidebar />
 
-        {/* Right Content Area with Pure White Canvas */}
+        {/* Right Content Area */}
         <div className="flex-1 flex flex-col min-w-0 bg-white">
           <TopNav />
-          <main className="flex-1 w-full max-w-[1600px] mx-auto px-8 sm:px-12 lg:px-16 py-10 lg:py-14 bg-white">
+          <main className="flex-1 w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 py-8 lg:py-10 bg-white">
             {children}
           </main>
         </div>
 
-        {/* Drawers and Modals */}
-        <CompanyDetailDrawer />
-        <StageTransitionModal />
-        <NewDealModal />
-        <CSVModal />
+        {/* Modals & Toasts */}
+        <CustomerCreateModal />
+        <CustomerEditModal />
         <UndoToast />
       </div>
     </CRMProvider>

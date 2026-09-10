@@ -119,6 +119,12 @@ interface CRMContextType {
   isCSVModalOpen: boolean;
   setIsCSVModalOpen: (open: boolean) => void;
 
+  isCustomerCreateModalOpen: boolean;
+  setIsCustomerCreateModalOpen: (open: boolean) => void;
+
+  editingCustomer: CustomerResponse | null;
+  setEditingCustomer: (customer: CustomerResponse | null) => void;
+
   loyalRecommendationOrg: Organization | null;
   setLoyalRecommendationOrg: (org: Organization | null) => void;
 
@@ -126,12 +132,14 @@ interface CRMContextType {
   isBackendConnected: boolean | null;
   setIsBackendConnected: (connected: boolean) => void;
   refreshFromBackend: () => Promise<void>;
+  fetchCustomers: (companyName?: string) => Promise<void>;
   resetData: () => void;
 
   // 6. Common Action Handlers (For modals and drawers)
   getCustomerById: (id?: string) => CustomerResponse | undefined;
   getOrgById: (id?: string) => Organization | undefined;
   getContactById: (id?: string) => Contact | undefined;
+  createCustomer: (payload: CustomerCreateRequest) => Promise<CustomerResponse>;
   createDeal: (payload: CreateDealPayload) => void;
   updateDeal: (dealId: string, updates: Partial<Deal>) => void;
   updateCustomer: (id: string, payload: CustomerUpdateRequest) => Promise<void>;
@@ -181,6 +189,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   const [pendingTransition, setPendingTransition] = useState<PendingTransition | null>(null);
   const [isNewDealModalOpen, setIsNewDealModalOpen] = useState(false);
   const [isCSVModalOpen, setIsCSVModalOpen] = useState(false);
+  const [isCustomerCreateModalOpen, setIsCustomerCreateModalOpen] = useState(false);
+  const [editingCustomer, setEditingCustomer] = useState<CustomerResponse | null>(null);
   const [loyalRecommendationOrg, setLoyalRecommendationOrg] = useState<Organization | null>(null);
 
   const [isBackendConnected, setIsBackendConnected] = useState<boolean | null>(null);
@@ -201,7 +211,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       // 1. Spring Boot Customer Controller (/api/customers) 연결
       try {
         const backendCustomers = await getAllCustomersApi();
-        if (backendCustomers && backendCustomers.length > 0) {
+        if (backendCustomers) {
           setCustomers(backendCustomers);
           setIsBackendConnected(true);
         }
@@ -365,6 +375,29 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       setIsNewDealModalOpen(false);
     },
     [refreshFromBackend]
+  );
+
+  const fetchCustomers = useCallback(async (companyName?: string) => {
+    try {
+      setIsLoading(true);
+      const data = await getAllCustomersApi(companyName);
+      setCustomers(data || []);
+      setIsBackendConnected(true);
+    } catch (err) {
+      console.warn("Failed to fetch customers:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const createCustomer = useCallback(
+    async (payload: CustomerCreateRequest): Promise<CustomerResponse> => {
+      const created = await createCustomerApi(payload);
+      setCustomers((prev) => [created, ...prev.filter((c) => c.id !== created.id)]);
+      setIsBackendConnected(true);
+      return created;
+    },
+    []
   );
 
   const updateCustomer = useCallback(
@@ -612,17 +645,25 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         isCSVModalOpen,
         setIsCSVModalOpen,
 
+        isCustomerCreateModalOpen,
+        setIsCustomerCreateModalOpen,
+
+        editingCustomer,
+        setEditingCustomer,
+
         loyalRecommendationOrg,
         setLoyalRecommendationOrg,
 
         isBackendConnected,
         setIsBackendConnected,
         refreshFromBackend,
+        fetchCustomers,
         resetData,
 
         getCustomerById,
         getOrgById,
         getContactById,
+        createCustomer,
         createDeal,
         updateDeal,
         updateCustomer,
