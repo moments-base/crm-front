@@ -2,9 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LogIn, LogOut, User } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export function SiteHeader() {
+  const { isAuthenticated, user, logout } = useAuth();
+
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
       <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between">
@@ -44,13 +47,59 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/dashboard/sales"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all shadow-xs"
-          >
-            <span>영업 퍼널 바로가기</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          {isAuthenticated ? (
+            <div className="flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs">
+                {user?.picture ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={user.picture}
+                    alt={user.name}
+                    className="w-5 h-5 rounded-full object-cover"
+                  />
+                ) : (
+                  <User className="w-3.5 h-3.5 text-neutral-500" />
+                )}
+                <span className="font-medium text-neutral-800 max-w-[120px] truncate">
+                  {user?.name || user?.email}
+                </span>
+              </div>
+
+              <Link
+                href="/dashboard/sales"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-white bg-neutral-900 hover:bg-neutral-800 transition-all shadow-xs"
+              >
+                <span>대시보드</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <button
+                onClick={logout}
+                title="로그아웃"
+                className="p-2 rounded-xl text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>로그인</span>
+              </Link>
+
+              <Link
+                href="/dashboard/sales"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-normal text-white bg-neutral-900 hover:bg-neutral-800 transition-all shadow-xs"
+              >
+                <span>영업 퍼널 바로가기</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

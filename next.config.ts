@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         source: "/api/customers/:path*",
         destination: "http://localhost:8080/api/customers/:path*",
       },
+      {
+        source: "/api/auth/:path*",
+        destination: "http://localhost:8080/api/auth/:path*",
+      },
     ];
   },
 };

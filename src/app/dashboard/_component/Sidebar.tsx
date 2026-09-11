@@ -4,15 +4,19 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCRM } from "@/context/CRMContext";
+import { useAuth } from "@/context/AuthContext";
 import {
   Users,
   Kanban,
   PanelLeftClose,
   PanelLeft,
+  LogOut,
+  User,
 } from "lucide-react";
 
 export function Sidebar() {
   const { setActiveFilter } = useCRM();
+  const { user, logout } = useAuth();
 
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -121,19 +125,41 @@ export function Sidebar() {
 
       {/* Bottom Profile Row */}
       <div className="p-4 border-t border-neutral-100">
-        <div className="flex items-center gap-3 p-2 rounded-xl bg-white border border-neutral-200">
-          <div className="w-7 h-7 rounded-lg bg-neutral-900 text-white font-normal flex items-center justify-center text-xs shrink-0">
-            KM
+        <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-neutral-200">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {user?.picture ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.picture}
+                alt={user.name}
+                className="w-7 h-7 rounded-lg object-cover shrink-0"
+              />
+            ) : (
+              <div className="w-7 h-7 rounded-lg bg-neutral-900 text-white font-normal flex items-center justify-center text-xs shrink-0">
+                {user?.name ? user.name.slice(0, 2).toUpperCase() : "KM"}
+              </div>
+            )}
+            {!isCollapsed && (
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-normal text-neutral-900 truncate">
+                  {user?.name || "관리자"}
+                </div>
+                <div className="text-[11px] text-neutral-400 truncate font-normal">
+                  {user?.email || "admin@crm.com"}
+                </div>
+              </div>
+            )}
           </div>
+
           {!isCollapsed && (
-            <div className="flex-1 min-w-0">
-              <div className="text-xs font-normal text-neutral-900 truncate">
-                관리자
-              </div>
-              <div className="text-[11px] text-neutral-400 truncate font-normal">
-                admin@crm.com
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={logout}
+              title="로그아웃"
+              className="p-1 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-50 transition-colors shrink-0"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
           )}
         </div>
       </div>

@@ -14,6 +14,14 @@ export const axiosClient: AxiosInstance = axios.create({
 // Request Interceptor
 axiosClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    // 클라이언트 브라우저 환경에서 토큰이 있으면 Authorization 헤더 부착
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("auth_token");
+      if (token && !config.headers.Authorization) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
+
     if (process.env.NODE_ENV !== "production") {
       // Helpful development log
       console.debug(`[Axios Request] ${config.method?.toUpperCase()} ${config.url}`, config.data || "");
