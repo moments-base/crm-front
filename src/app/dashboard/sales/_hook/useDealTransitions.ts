@@ -11,7 +11,7 @@ import {
   StageTransitionExtraData,
   CustomerResponse,
 } from "@/types/crm";
-import { transitionDealApi } from "@/lib/api";
+import { apiCaller } from "@/lib/apiCaller";
 
 export interface UndoState {
   dealId: string;
@@ -201,7 +201,11 @@ export function useDealTransitions({
       setPendingTransition(null);
 
       // Sync with Spring Boot Backend API
-      transitionDealApi(dealId, targetStageId, extraData, reason)
+      apiCaller
+        .post<Deal>(
+          { url: `/api/deals/${dealId}/transition` },
+          { data: { targetStageId, reason, extraData } }
+        )
         .then(() => setIsBackendConnected?.(true))
         .catch((err) => {
           console.warn("Failed to sync transition with backend:", err);

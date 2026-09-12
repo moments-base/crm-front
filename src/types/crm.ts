@@ -32,6 +32,18 @@ export type ActivityType =
 
 export type PurchaseType = "first_purchase" | "repeat_purchase" | "renewal";
 
+export interface CrmBootstrapData {
+  salesStages: PipelineStage[];
+  customerStages: PipelineStage[];
+  deals: Deal[];
+  organizations: Organization[];
+  contacts: Contact[];
+  activities: Activity[];
+  purchases: Purchase[];
+  transitions: StageTransition[];
+  customers?: CustomerResponse[];
+}
+
 // ==========================================
 // Backend Customer DTOs (com.crm.back.core.customer.dto)
 // ==========================================

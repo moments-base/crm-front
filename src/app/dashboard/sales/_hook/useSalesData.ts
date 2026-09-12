@@ -13,16 +13,55 @@ import {
   CustomerCreateRequest,
   CustomerUpdateRequest,
 } from "@/types/crm";
-import { SALES_STAGES, INITIAL_CUSTOMERS } from "@/lib/mockData";
-import {
-  fetchCrmBootstrap,
-  createDealApi,
-  updateDealApi,
-  getAllCustomersApi,
-  createCustomerApi,
-  updateCustomerApi,
-  deleteCustomerApi,
-} from "@/lib/api";
+import { INITIAL_CUSTOMERS } from "@/lib/mockData";
+import { apiCaller } from "@/lib/apiCaller";
+import { CrmBootstrapData } from "@/types/crm";
+
+export const SALES_STAGES: PipelineStage[] = [
+  {
+    id: "lead",
+    pipelineId: "sales",
+    name: "신규 리드",
+    position: 0,
+    defaultProbability: 0.1,
+    color: "#64748b", // slate
+    isWonStage: false,
+    isLostStage: false,
+    maxDaysWarning: 7,
+  },
+  {
+    id: "proposal",
+    pipelineId: "sales",
+    name: "제안",
+    position: 1,
+    defaultProbability: 0.4,
+    color: "#f59e0b", // amber
+    isWonStage: false,
+    isLostStage: false,
+    maxDaysWarning: 10,
+  },
+  {
+    id: "negotiation",
+    pipelineId: "sales",
+    name: "협상",
+    position: 2,
+    defaultProbability: 0.7,
+    color: "#06b6d4", // cyan
+    isWonStage: false,
+    isLostStage: false,
+    maxDaysWarning: 7,
+  },
+  {
+    id: "won",
+    pipelineId: "sales",
+    name: "첫 구매",
+    position: 3,
+    defaultProbability: 1.0,
+    color: "#10b981", // emerald
+    isWonStage: true,
+    isLostStage: false,
+  },
+];
 
 export interface CreateDealInput {
   name: string; // 딜/계약 이름
@@ -144,7 +183,7 @@ export function useSalesData() {
 
       // 백엔드 Customer API (/api/customers) 우선 조회
       try {
-        const backendCustomers = await getAllCustomersApi();
+        const backendCustomers = await apiCaller.get<CustomerResponse[]>({ url: "/api/customers" });
         if (backendCustomers && backendCustomers.length > 0) {
           setCustomers(backendCustomers);
           setIsBackendConnected(true);
@@ -153,7 +192,7 @@ export function useSalesData() {
         // Customer API 통신 실패 시 아래 bootstrap 시도
       }
 
-      const data = await fetchCrmBootstrap();
+      const data = await apiCaller.get<CrmBootstrapData>({ url: "/api/crm/bootstrap" });
       if (data) {
         setIsBackendConnected(true);
         if (data.customers && data.customers.length > 0) {
@@ -309,7 +348,10 @@ export function useSalesData() {
           phone: payload.phone,
           memo: payload.memo,
         };
-        const savedCustomer = await createCustomerApi(createReq);
+        const savedCustomer = await apiCaller.post<CustomerResponse>(
+          { url: "/api/customers" },
+          { data: createReq }
+        );
         if (savedCustomer) {
           setIsBackendConnected(true);
           // 서버에서 발급된 UUID로 교체
@@ -328,19 +370,26 @@ export function useSalesData() {
         console.warn("백엔드 Customer 등록 비동기 동기화 실패 (로컬 상태 유지):", err);
       }
 
-      createDealApi({
-        name: payload.name,
-        orgName: companyName,
-        companyName,
-        customerName,
-        email: payload.email,
-        phone: payload.phone,
-        memo: payload.memo,
-        stageId: payload.stageId,
-        expectedAmount: payload.expectedAmount,
-        nextAction: payload.nextAction,
-        nextActionAt: payload.nextActionAt,
-      }).catch((e) => console.debug("Legacy deal sync ignored:", e));
+      apiCaller
+        .post<Deal>(
+          { url: "/api/deals" },
+          {
+            data: {
+              name: payload.name,
+              orgName: companyName,
+              companyName,
+              customerName,
+              email: payload.email,
+              phone: payload.phone,
+              memo: payload.memo,
+              stageId: payload.stageId,
+              expectedAmount: payload.expectedAmount,
+              nextAction: payload.nextAction,
+              nextActionAt: payload.nextActionAt,
+            },
+          }
+        )
+        .catch((e) => console.debug("Legacy deal sync ignored:", e));
     },
     [salesStages]
   );
@@ -355,7 +404,11 @@ export function useSalesData() {
             : d
         )
       );
-      updateDealApi(dealId, updates)
+      apiCaller
+        .patch<Deal>(
+          { url: `/api/deals/${dealId}` },
+          { data: updates }
+        )
         .then(() => setIsBackendConnected(true))
         .catch((err) => {
           console.warn("Failed to sync deal update with backend:", err);
@@ -406,7 +459,10 @@ export function useSalesData() {
       );
 
       try {
-        const updated = await updateCustomerApi(id, payload);
+        const updated = await apiCaller.put<CustomerResponse>(
+          { url: `/api/customers/${id}` },
+          { data: payload }
+        );
         if (updated) {
           setCustomers((prev) => prev.map((c) => (c.id === id ? updated : c)));
           setIsBackendConnected(true);
@@ -423,7 +479,7 @@ export function useSalesData() {
     async (id: string) => {
       setCustomers((prev) => prev.filter((c) => c.id !== id));
       try {
-        await deleteCustomerApi(id);
+        await apiCaller.delete({ url: `/api/customers/${id}` });
         setIsBackendConnected(true);
       } catch (err) {
         console.warn("Customer delete API call failed:", err);

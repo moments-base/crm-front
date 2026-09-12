@@ -1,35 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@/context/AuthContext";
-import { getGoogleClientId } from "@/lib/auth";
-import { checkBackendHealth } from "@/lib/api";
 import { ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
+import GoogleSignInButton from "./_component/GoogleSignInButton";
+import useGoogleSignIn from "./_hook/useGoogleSignIn";
 
 export default function LoginPage() {
-  const { isAuthenticated, loginWithGoogle, user } = useAuth();
-  const [clientIdConfigured] = useState<boolean>(() => {
-    const cid = getGoogleClientId();
-    return Boolean(cid && cid.trim() !== "");
-  });
-  const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
 
-  useEffect(() => {
-    checkBackendHealth().then((isOnline) => {
-      setBackendOnline(isOnline);
-    });
-  }, []);
-
-  const handleGoogleLogin = () => {
-    if (!clientIdConfigured) {
-      alert(
-        "Google Client ID가 설정되지 않았습니다.\n.env.local 파일에 NEXT_PUBLIC_GOOGLE_CLIENT_ID를 입력해주세요."
-      );
-      return;
-    }
-    loginWithGoogle();
-  };
+  const {
+    handleGoogleLogin,
+    isAuthenticated,
+    user,
+    backendOnline,
+    clientIdConfigured
+  } = useGoogleSignIn();
 
   return (
     <div className="min-h-screen bg-neutral-50 flex flex-col justify-between selection:bg-neutral-900 selection:text-white font-sans">
@@ -88,7 +72,7 @@ export default function LoginPage() {
                 <span>이미 로그인되어 있습니다</span>
               </div>
               <p className="text-neutral-500 mb-3">
-                현재 <strong className="text-neutral-900">{user?.email || "사용자"}</strong> 계정으로 로그인 중입니다.
+                현재 <strong className="text-neutral-900">{user?.name || "사용자"}</strong>님으로 로그인 중입니다.
               </p>
               <Link
                 href="/dashboard/sales"
@@ -118,46 +102,7 @@ export default function LoginPage() {
 
           {/* Google Sign-in Button */}
           <div className="space-y-4">
-            <button
-              id="google-login-button"
-              type="button"
-              onClick={handleGoogleLogin}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-sm font-medium transition-all shadow-xs hover:border-neutral-400 active:scale-[0.99] cursor-pointer"
-            >
-              {/* Google Official 4-color "G" SVG */}
-              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                <path
-                  fill="#4285F4"
-                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24Z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"
-                />
-              </svg>
-              <span>Google 계정으로 계속하기</span>
-            </button>
-
-            {/* Test Callback Button (개발/테스트 편의용) */}
-            <div className="pt-4 border-t border-neutral-100 text-center">
-              <p className="text-[11px] text-neutral-400 mb-2">
-                리다이랙트 및 백엔드 code 전송 플로우 수동 테스트:
-              </p>
-              <Link
-                href="/auth/callback/google?code=DEMO_TEST_AUTH_CODE"
-                className="text-[11px] text-neutral-600 hover:text-neutral-900 underline underline-offset-2"
-              >
-                콜백 페이지 및 백엔드 전송 시뮬레이션
-              </Link>
-            </div>
+            <GoogleSignInButton handleGoogleLogin={handleGoogleLogin} />
           </div>
 
           {/* Security Note */}

@@ -1,7 +1,7 @@
 export interface AuthUser {
   id?: string;
-  email: string;
   name: string;
+  email?: string;
   picture?: string;
   role?: string;
 }

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Deal, PipelineStage, Organization, Contact, CustomerResponse } from "@/types/crm";
-import { SALES_STAGES } from "@/lib/mockData";
+import { SALES_STAGES } from "../_hook/useSalesData";
 import { formatCurrencyKR, getDaysSince } from "@/lib/analytics";
 import {
   Calendar,

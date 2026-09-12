@@ -3,8 +3,13 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AuthUser, AuthResponse } from "@/types/auth";
-import { getGoogleOAuthUrl, validateOAuthState } from "@/lib/auth";
-import { sendGoogleAuthCodeToBackend, logoutBackendApi } from "@/lib/authApi";
+import { getGoogleOAuthUrl, getGoogleRedirectUri, validateOAuthState } from "@/lib/auth";
+import {
+  apiCaller,
+  getAuthToken,
+  setAuthToken,
+  removeAuthToken,
+} from "@/lib/apiCaller";
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -19,7 +24,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const STORAGE_KEY_TOKEN = "auth_token";
 const STORAGE_KEY_USER = "auth_user";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -33,7 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     queueMicrotask(() => {
       try {
         if (typeof window !== "undefined") {
-          const storedToken = localStorage.getItem(STORAGE_KEY_TOKEN);
+          const storedToken = getAuthToken();
           const storedUser = localStorage.getItem(STORAGE_KEY_USER);
 
           if (storedToken) {
@@ -55,13 +59,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // 2. 구글 로그인 시작 (Google OAuth 인증 페이지로 이동)
+  // 2. apiCaller의 토큰 갱신(403 refresh, 헤더 갱신) 및 자동 로그아웃 이벤트 구독
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleTokenChange = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (customEvent.detail) {
+        setToken(customEvent.detail);
+      }
+    };
+
+    const handleAutoLogout = () => {
+      setUser(null);
+      setToken(null);
+      if (typeof window !== "undefined") {
+        localStorage.removeItem(STORAGE_KEY_USER);
+      }
+      router.push("/login");
+    };
+
+    window.addEventListener("auth:token-changed", handleTokenChange);
+    window.addEventListener("auth:logout", handleAutoLogout);
+
+    return () => {
+      window.removeEventListener("auth:token-changed", handleTokenChange);
+      window.removeEventListener("auth:logout", handleAutoLogout);
+    };
+  }, [router]);
+
+  // 3. 구글 로그인 시작 (Google OAuth 인증 페이지로 이동)
   const loginWithGoogle = useCallback(() => {
     const oauthUrl = getGoogleOAuthUrl();
     window.location.href = oauthUrl;
   }, []);
 
-  // 3. 구글 콜백 처리: 구글 인가 코드(code)를 백엔드로 전달하여 세션 생성
+  // 4. 구글 콜백 처리: 구글 인가 코드(code)를 백엔드로 전달하여 세션 생성
   const handleGoogleCallback = useCallback(
     async (code: string, state?: string | null): Promise<AuthResponse> => {
       setIsLoading(true);
@@ -73,26 +106,53 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
-        // 백엔드 API 호출: code -> 토큰 & 유저 프로필 교환
-        const authData = await sendGoogleAuthCodeToBackend(code);
+        const redirectUri = getGoogleRedirectUri();
+        const endpoint = process.env.NEXT_PUBLIC_AUTH_API_ENDPOINT || "/api/auth/google";
 
-        const authToken = authData.accessToken || authData.token || "";
-        const authUser = authData.user || {
-          email: "",
-          name: "사용자",
-        };
+        const resData = await apiCaller.post<Record<string, unknown>>(
+          { url: endpoint },
+          { data: { code, redirectUri } }
+        );
+
+        const data = (resData?.data as Record<string, unknown>) || resData;
+        const authToken =
+          getAuthToken() ||
+          (data?.accessToken as string) ||
+          (data?.token as string) ||
+          (data?.jwt as string) ||
+          "";
+
+        const userObj = data?.user as Record<string, unknown> | undefined;
+
+        const authUser: AuthUser = userObj
+          ? {
+              id: (userObj.id as string) || (userObj.userId as string),
+              name: (userObj.name as string) || (userObj.userName as string) || "사용자",
+              email: (userObj.email as string) || "",
+              picture: (userObj.picture as string) || (userObj.avatarUrl as string),
+              role: (userObj.role as string) || "USER",
+            }
+          : {
+              id: (data?.userId as string) || (data?.id as string),
+              name: (data?.name as string) || (data?.userName as string) || "사용자",
+              email: (data?.email as string) || "",
+              picture: (data?.picture as string) || (data?.avatarUrl as string),
+              role: (data?.role as string) || "USER",
+            };
 
         if (authToken) {
           setToken(authToken);
-          localStorage.setItem(STORAGE_KEY_TOKEN, authToken);
+          setAuthToken(authToken);
         }
 
-        if (authUser) {
-          setUser(authUser);
-          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(authUser));
-        }
+        setUser(authUser);
+        localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(authUser));
 
-        return authData;
+        return {
+          accessToken: authToken,
+          token: authToken,
+          user: authUser,
+        };
       } catch (error) {
         console.error("[AuthContext] 구글 인증 처리 실패:", error);
         throw error;
@@ -103,17 +163,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  // 4. 로그아웃 처리
+  // 5. 로그아웃 처리
   const logout = useCallback(async () => {
     try {
-      await logoutBackendApi();
+      await apiCaller.post({ url: "/api/auth/logout" });
     } catch {
       // ignore
     } finally {
       setUser(null);
       setToken(null);
+      removeAuthToken();
       if (typeof window !== "undefined") {
-        localStorage.removeItem(STORAGE_KEY_TOKEN);
         localStorage.removeItem(STORAGE_KEY_USER);
         sessionStorage.removeItem("google_oauth_state");
       }

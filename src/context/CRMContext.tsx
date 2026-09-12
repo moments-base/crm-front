@@ -17,22 +17,50 @@ import {
   CustomerResponse,
   CustomerCreateRequest,
   CustomerUpdateRequest,
+  CrmBootstrapData,
 } from "@/types/crm";
-import { SALES_STAGES, CUSTOMER_STAGES, INITIAL_CUSTOMERS } from "@/lib/mockData";
-import {
-  fetchCrmBootstrap,
-  transitionDealApi,
-  updateCustomerStageApi,
-  createDealApi,
-  createActivityApi,
-  updateDealApi,
-  updateOrganizationApi,
-  resetCrmDataApi,
-  getAllCustomersApi,
-  createCustomerApi,
-  updateCustomerApi,
-  deleteCustomerApi,
-} from "@/lib/api";
+import { INITIAL_CUSTOMERS } from "@/lib/mockData";
+import { SALES_STAGES } from "@/app/dashboard/sales/_hook/useSalesData";
+import { apiCaller } from "@/lib/apiCaller";
+
+export const CUSTOMER_STAGES: PipelineStage[] = [
+  {
+    id: "new",
+    pipelineId: "customer",
+    name: "신규 고객",
+    position: 0,
+    color: "#38bdf8", // light blue
+    isWonStage: false,
+    isLostStage: false,
+  },
+  {
+    id: "active",
+    pipelineId: "customer",
+    name: "이용 중",
+    position: 1,
+    color: "#10b981", // emerald
+    isWonStage: false,
+    isLostStage: false,
+  },
+  {
+    id: "repeat",
+    pipelineId: "customer",
+    name: "반복 고객",
+    position: 2,
+    color: "#8b5cf6", // purple
+    isWonStage: false,
+    isLostStage: false,
+  },
+  {
+    id: "loyal",
+    pipelineId: "customer",
+    name: "충성 고객",
+    position: 3,
+    color: "#ec4899", // pink
+    isWonStage: false,
+    isLostStage: false,
+  },
+];
 
 export interface UndoState {
   dealId: string;
@@ -210,7 +238,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
       // 1. Spring Boot Customer Controller (/api/customers) 연결
       try {
-        const backendCustomers = await getAllCustomersApi();
+        const backendCustomers = await apiCaller.get<CustomerResponse[]>({ url: "/api/customers" });
         if (backendCustomers) {
           setCustomers(backendCustomers);
           setIsBackendConnected(true);
@@ -220,7 +248,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       }
 
       // 2. 전체 CRM bootstrap 데이터 조회
-      const data = await fetchCrmBootstrap();
+      const data = await apiCaller.get<CrmBootstrapData>({ url: "/api/crm/bootstrap" });
       if (data) {
         setIsBackendConnected(true);
         if (data.customers && data.customers.length > 0) setCustomers(data.customers);
@@ -251,7 +279,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     setSearchQuery("");
     setUndoState(null);
 
-    resetCrmDataApi()
+    apiCaller
+      .post<CrmBootstrapData>({ url: "/api/crm/reset" })
       .then((data) => {
         setIsBackendConnected(true);
         if (!data) return;
@@ -346,13 +375,19 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       };
       setCustomers((prev) => [newCustomer, ...prev]);
 
-      createCustomerApi({
-        name: cName,
-        companyName: compName,
-        email: payload.email,
-        phone: payload.phone,
-        memo: payload.memo,
-      })
+      apiCaller
+        .post<CustomerResponse>(
+          { url: "/api/customers" },
+          {
+            data: {
+              name: cName,
+              companyName: compName,
+              email: payload.email,
+              phone: payload.phone,
+              memo: payload.memo,
+            },
+          }
+        )
         .then((saved) => {
           setIsBackendConnected(true);
           if (saved) {
@@ -363,7 +398,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           console.warn("Failed to create customer in backend:", err);
         });
 
-      createDealApi(payload)
+      apiCaller
+        .post<Deal>({ url: "/api/deals" }, { data: payload })
         .then(() => {
           setIsBackendConnected(true);
           refreshFromBackend();
@@ -380,7 +416,10 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   const fetchCustomers = useCallback(async (companyName?: string) => {
     try {
       setIsLoading(true);
-      const data = await getAllCustomersApi(companyName);
+      const data = await apiCaller.get<CustomerResponse[]>({
+        url: "/api/customers",
+        params: companyName ? { companyName } : undefined,
+      });
       setCustomers(data || []);
       setIsBackendConnected(true);
     } catch (err) {
@@ -392,7 +431,10 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
   const createCustomer = useCallback(
     async (payload: CustomerCreateRequest): Promise<CustomerResponse> => {
-      const created = await createCustomerApi(payload);
+      const created = await apiCaller.post<CustomerResponse>(
+        { url: "/api/customers" },
+        { data: payload }
+      );
       setCustomers((prev) => [created, ...prev.filter((c) => c.id !== created.id)]);
       setIsBackendConnected(true);
       return created;
@@ -418,7 +460,10 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         )
       );
       try {
-        const updated = await updateCustomerApi(id, payload);
+        const updated = await apiCaller.put<CustomerResponse>(
+          { url: `/api/customers/${id}` },
+          { data: payload }
+        );
         if (updated) {
           setCustomers((prev) => prev.map((c) => (c.id === id ? updated : c)));
           setIsBackendConnected(true);
@@ -434,7 +479,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     async (id: string) => {
       setCustomers((prev) => prev.filter((c) => c.id !== id));
       try {
-        await deleteCustomerApi(id);
+        await apiCaller.delete({ url: `/api/customers/${id}` });
         setIsBackendConnected(true);
       } catch (err) {
         console.warn("Failed to delete customer via API:", err);
@@ -451,7 +496,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           : d
       )
     );
-    updateDealApi(dealId, updates)
+    apiCaller
+      .patch<Deal>({ url: `/api/deals/${dealId}` }, { data: updates })
       .then(() => setIsBackendConnected(true))
       .catch((err) => {
         console.warn("Failed to sync deal update:", err);
@@ -467,7 +513,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
             : o
         )
       );
-      updateOrganizationApi(orgId, updates)
+      apiCaller
+        .patch<Organization>(
+          { url: `/api/organizations/${orgId}` },
+          { data: updates }
+        )
         .then(() => setIsBackendConnected(true))
         .catch((err) => {
           console.warn("Failed to sync organization update:", err);
@@ -490,7 +540,8 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       };
       setActivities((prev) => [newAct, ...prev]);
 
-      createActivityApi(newAct)
+      apiCaller
+        .post<Activity>({ url: "/api/activities" }, { data: newAct })
         .then(() => setIsBackendConnected(true))
         .catch((err) => {
           console.warn("Failed to sync activity:", err);
@@ -529,7 +580,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           fromStage,
         });
       } else {
-        transitionDealApi(dealId, targetStageId)
+        apiCaller
+          .post<Deal>(
+            { url: `/api/deals/${dealId}/transition` },
+            { data: { targetStageId } }
+          )
           .then(() => refreshFromBackend())
           .catch((err) => console.warn("Failed transition:", err));
       }
@@ -544,7 +599,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       extraData?: StageTransitionExtraData,
       reason?: string
     ) => {
-      transitionDealApi(dealId, targetStageId, extraData, reason)
+      apiCaller
+        .post<Deal>(
+          { url: `/api/deals/${dealId}/transition` },
+          { data: { targetStageId, reason, extraData } }
+        )
         .then(() => {
           setIsBackendConnected(true);
           refreshFromBackend();
@@ -565,7 +624,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
             : o
         )
       );
-      updateCustomerStageApi(orgId, targetStageId)
+      apiCaller
+        .patch<Organization>(
+          { url: `/api/organizations/${orgId}/stage` },
+          { data: { targetCustomerStage: targetStageId } }
+        )
         .then(() => setIsBackendConnected(true))
         .catch((err) => console.warn("Failed stage move:", err));
     },
@@ -573,7 +636,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
   );
 
   const promoteToLoyal = useCallback((orgId: string) => {
-    updateCustomerStageApi(orgId, "loyal")
+    apiCaller
+      .patch<Organization>(
+        { url: `/api/organizations/${orgId}/stage` },
+        { data: { targetCustomerStage: "loyal" } }
+      )
       .then(() => {
         setIsBackendConnected(true);
         setOrganizations((prev) =>
@@ -588,7 +655,11 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
   const undoLastTransition = useCallback(() => {
     if (!undoState) return;
-    transitionDealApi(undoState.dealId, undoState.fromStageId)
+    apiCaller
+      .post<Deal>(
+        { url: `/api/deals/${undoState.dealId}/transition` },
+        { data: { targetStageId: undoState.fromStageId } }
+      )
       .then(() => refreshFromBackend())
       .catch((err) => console.warn("Failed undo:", err));
     setUndoState(null);
