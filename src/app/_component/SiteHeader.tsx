@@ -66,7 +66,7 @@ export function SiteHeader() {
               </div>
 
               <Link
-                href="/dashboard/sales"
+                href="/dashboard"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-white bg-neutral-900 hover:bg-neutral-800 transition-all shadow-xs"
               >
                 <span>대시보드</span>
