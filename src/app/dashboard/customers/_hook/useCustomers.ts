@@ -3,32 +3,29 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
 import { INITIAL_CUSTOMERS } from "@/lib/mockData";
-import type { CustomerResponse } from "@/types/crm";
+import type { CustomerListResponse } from "@/types/crm";
 
 type CustomerApiResponse =
-  | CustomerResponse[]
-  | { data?: CustomerResponse[]; content?: CustomerResponse[] };
+  | CustomerListResponse[]
+  | { data?: CustomerListResponse[]; content?: CustomerListResponse[] };
 
-function normalizeCustomers(response: CustomerApiResponse): CustomerResponse[] {
+function normalizeCustomers(response: CustomerApiResponse): CustomerListResponse[] {
   if (Array.isArray(response)) return response;
   return response.data ?? response.content ?? [];
 }
 
 export function useCustomers() {
-  const [customers, setCustomers] = useState<CustomerResponse[]>(INITIAL_CUSTOMERS);
+  const [customers, setCustomers] = useState<CustomerListResponse[]>(INITIAL_CUSTOMERS);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
-  const [isOffline, setIsOffline] = useState(false);
 
   const loadCustomers = useCallback(async () => {
     setIsLoading(true);
     try {
       const response = await apiCaller.get<CustomerApiResponse>("/api/customers");
       setCustomers(normalizeCustomers(response));
-      setIsOffline(false);
     } catch {
       setCustomers(INITIAL_CUSTOMERS);
-      setIsOffline(true);
     } finally {
       setIsLoading(false);
     }
@@ -43,7 +40,7 @@ export function useCustomers() {
     if (!keyword) return customers;
 
     return customers.filter((customer) =>
-      [customer.name, customer.companyName, customer.email, customer.phone]
+      [customer.name, customer.affiliation, customer.email, customer.phoneNumber]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(keyword)),
     );
@@ -54,7 +51,6 @@ export function useCustomers() {
     setQuery,
     filteredCustomers,
     isLoading,
-    isOffline,
-    loadCustomers
+    loadCustomers,
   };
 }

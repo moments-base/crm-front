@@ -1,5 +1,7 @@
 export type LifecycleStage = "lead" | "customer" | "former_customer";
 
+export type SalesStatus = "lead" | "qualified" | "proposal" | "negotiation" | "won" | "lost";
+
 export type CustomerStage = "new" | "active" | "repeat" | "loyal";
 
 export type HealthStatus = "normal" | "attention" | "risk" | "churned";
@@ -47,6 +49,15 @@ export interface CrmBootstrapData {
 // ==========================================
 // Backend Customer DTOs (com.crm.back.core.customer.dto)
 // ==========================================
+export interface CustomerListResponse {
+  id: string; // UUID
+  name: string;
+  affiliation?: string;
+  email?: string;
+  phoneNumber?: string;
+  createdAt: string; // LocalDateTime ISO 문자열
+}
+
 export interface CustomerResponse {
   id: string; // UUID
   companyName?: string; // 회사명 (예: "넥스트소프트")
@@ -54,6 +65,7 @@ export interface CustomerResponse {
   email?: string; // 이메일 주소 (예: "gildong@nextsoft.com")
   phone?: string; // 휴대전화 번호 (예: "010-1234-5678")
   memo?: string; // 고객 특이사항 및 메모 (예: "제품 데모 시연 후 긍정적인 반응 보임")
+  salesStatus?: SalesStatus; // 영업 상태
   teamId?: string; // 소속 팀 ID (UUID) (선택 사항)
   createdAt: string; // 생성일시 (ISO 8601)
   updatedAt: string; // 수정일시 (ISO 8601)
@@ -65,6 +77,7 @@ export interface CustomerCreateRequest {
   email?: string; // 이메일 주소
   phone?: string; // 휴대전화 번호
   memo?: string; // 고객 특이사항 및 메모
+  salesStatus?: SalesStatus; // 영업 상태
   teamId?: string; // 소속 팀 ID (선택 사항)
 }
 
@@ -74,6 +87,7 @@ export interface CustomerUpdateRequest {
   email?: string; // 수정할 이메일
   phone?: string; // 수정할 휴대전화 번호
   memo?: string; // 수정할 메모
+  salesStatus?: SalesStatus; // 수정할 영업 상태
   teamId?: string; // 수정할 소속 팀 ID (선택 사항)
 }
 

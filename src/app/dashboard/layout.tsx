@@ -2,6 +2,7 @@
 
 import React from "react";
 import Sidebar from "./_components/Sidebar";
+import { DashboardProvider } from "./_context/DashboardContext";
 
 export default function DashboardLayout({
   children,
@@ -9,9 +10,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-neutral-50 lg:flex">
-      <Sidebar />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
+    <DashboardProvider>
+      <div className="min-h-screen bg-neutral-50 lg:flex">
+        <Sidebar />
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
+    </DashboardProvider>
   );
 }

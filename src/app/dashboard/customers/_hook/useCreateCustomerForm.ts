@@ -10,6 +10,7 @@ const EMPTY_FORM: CustomerCreateRequest = {
   email: "",
   phone: "",
   memo: "",
+  salesStatus: undefined,
 };
 
 interface UseCreateCustomerFormOptions {
@@ -20,7 +21,6 @@ interface UseCreateCustomerFormOptions {
 export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreateCustomerFormOptions) {
   const [form, setForm] = useState<CustomerCreateRequest>(EMPTY_FORM);
   const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const updateForm = useCallback(
     <K extends keyof CustomerCreateRequest>(
@@ -37,7 +37,6 @@ export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreate
     if (!name) return;
 
     setIsSaving(true);
-    setError(null);
 
     try {
       await apiCaller.post<CustomerResponse, CustomerCreateRequest>(
@@ -48,7 +47,7 @@ export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreate
       setOpenCreateForm(false);
       callback();
     } catch {
-      setError("고객을 저장하지 못했습니다. 백엔드 연결 상태를 확인해 주세요.");
+      // 오류 표시는 추후 공통 처리에서 연결합니다.
     } finally {
       setIsSaving(false);
     }
@@ -57,7 +56,6 @@ export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreate
   return {
     form,
     isSaving,
-    error,
     updateForm,
     createCustomer,
   };
