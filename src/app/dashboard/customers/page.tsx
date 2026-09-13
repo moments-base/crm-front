@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Building2,
   Mail,
@@ -11,86 +11,29 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import apiCaller from "@/lib/apiCaller";
-import { INITIAL_CUSTOMERS } from "@/lib/mockData";
-import type { CustomerCreateRequest, CustomerResponse } from "@/types/crm";
-
-type CustomerApiResponse =
-  | CustomerResponse[]
-  | { data?: CustomerResponse[]; content?: CustomerResponse[] };
-
-const emptyForm: CustomerCreateRequest = {
-  name: "",
-  companyName: "",
-  email: "",
-  phone: "",
-  memo: "",
-};
-
-function getCustomers(response: CustomerApiResponse): CustomerResponse[] {
-  if (Array.isArray(response)) return response;
-  return response.data ?? response.content ?? [];
-}
+import { useCustomers } from "./_hook/useCustomers";
 
 export default function CustomersPage() {
-  const [customers, setCustomers] = useState<CustomerResponse[]>(INITIAL_CUSTOMERS);
-  const [query, setQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-  const [isOffline, setIsOffline] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState<CustomerCreateRequest>(emptyForm);
+  const {
+    query,
+    setQuery,
+    filteredCustomers,
+    isLoading,
+    isCreateOpen,
+    isSaving,
+    isOffline,
+    error,
+    form,
+    loadCustomers,
+    createCustomer,
+    updateForm,
+    openCreateForm,
+    closeCreateForm,
+  } = useCustomers();
 
-  const loadCustomers = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await apiCaller.get<CustomerApiResponse>("/api/customers");
-      setCustomers(getCustomers(response));
-      setIsOffline(false);
-    } catch {
-      setCustomers(INITIAL_CUSTOMERS);
-      setIsOffline(true);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    queueMicrotask(() => void loadCustomers());
-  }, []);
-
-  const filteredCustomers = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
-    if (!keyword) return customers;
-    return customers.filter((customer) =>
-      [customer.name, customer.companyName, customer.email, customer.phone]
-        .filter(Boolean)
-        .some((value) => value!.toLowerCase().includes(keyword)),
-    );
-  }, [customers, query]);
-
-  const createCustomer = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!form.name.trim()) return;
-
-    setIsSaving(true);
-    setError(null);
-    try {
-      const created = await apiCaller.post<CustomerResponse, CustomerCreateRequest>(
-        "/api/customers",
-        { ...form, name: form.name.trim() },
-      );
-      setCustomers((current) => [created, ...current]);
-      setForm(emptyForm);
-      setIsCreateOpen(false);
-      setIsOffline(false);
-    } catch {
-      setError("고객을 저장하지 못했습니다. 백엔드 연결 상태를 확인해 주세요.");
-    } finally {
-      setIsSaving(false);
-    }
+    void createCustomer();
   };
 
   return (
@@ -119,7 +62,7 @@ export default function CustomersPage() {
             </button>
             <button
               type="button"
-              onClick={() => setIsCreateOpen(true)}
+              onClick={openCreateForm}
               className="inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800"
             >
               <Plus className="h-4 w-4" /> 신규 고객
@@ -190,23 +133,23 @@ export default function CustomersPage() {
       </main>
 
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4" onMouseDown={() => setIsCreateOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4" onMouseDown={closeCreateForm}>
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl" onMouseDown={(event) => event.stopPropagation()}>
             <div className="mb-6 flex items-start justify-between">
               <div><h2 className="text-xl font-bold">신규 고객 등록</h2><p className="mt-1 text-sm text-neutral-500">고객의 기본 정보를 입력해 주세요.</p></div>
-              <button type="button" onClick={() => setIsCreateOpen(false)} className="rounded-lg p-2 text-neutral-400 hover:bg-neutral-100"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={closeCreateForm} className="rounded-lg p-2 text-neutral-400 hover:bg-neutral-100"><X className="h-5 w-5" /></button>
             </div>
-            <form onSubmit={createCustomer} className="space-y-4">
-              <Field label="이름 *" value={form.name} onChange={(value) => setForm({ ...form, name: value })} required />
-              <Field label="회사명" value={form.companyName || ""} onChange={(value) => setForm({ ...form, companyName: value })} />
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Field label="이름 *" value={form.name} onChange={(value) => updateForm("name", value)} required />
+              <Field label="회사명" value={form.companyName || ""} onChange={(value) => updateForm("companyName", value)} />
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="이메일" type="email" value={form.email || ""} onChange={(value) => setForm({ ...form, email: value })} />
-                <Field label="전화번호" type="tel" value={form.phone || ""} onChange={(value) => setForm({ ...form, phone: value })} />
+                <Field label="이메일" type="email" value={form.email || ""} onChange={(value) => updateForm("email", value)} />
+                <Field label="전화번호" type="tel" value={form.phone || ""} onChange={(value) => updateForm("phone", value)} />
               </div>
-              <label className="block text-sm font-medium">메모<textarea value={form.memo || ""} onChange={(event) => setForm({ ...form, memo: event.target.value })} rows={3} className="mt-2 w-full resize-none rounded-xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-950" /></label>
+              <label className="block text-sm font-medium">메모<textarea value={form.memo || ""} onChange={(event) => updateForm("memo", event.target.value)} rows={3} className="mt-2 w-full resize-none rounded-xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-950" /></label>
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setIsCreateOpen(false)} className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold">취소</button>
+                <button type="button" onClick={closeCreateForm} className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold">취소</button>
                 <button disabled={isSaving || !form.name.trim()} className="rounded-xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40">{isSaving ? "저장 중..." : "고객 저장"}</button>
               </div>
             </form>

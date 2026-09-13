@@ -1,38 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import {
   Menu,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import CollapsedSidebar from "./CollapsedSidebar";
-import ExpandedSidebar from "./ExpandedSidebar";
+import CloseSidebar from "./CloseSidebar";
+import OpenSidebar from "./OpenSidebar";
 
 
 export default function Sidebar() {
-  const pathname = usePathname();
   const { logout } = useAuth();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const closeMobileSidebar = () => setIsMobileOpen(false);
 
   const sidebar = (
-    <div className="bg-sidebar text-sidebar-text flex h-full">
-      {isCollapsed && (
-        <CollapsedSidebar
+    <div className="bg-background text-foreground flex h-full">
+      {isOpen && (
+        <CloseSidebar
           closeMobileSidebar={closeMobileSidebar}
-          setIsCollapsed={setIsCollapsed}
+          setIsOpen={setIsOpen}
           logout={logout}
         />
       )}
 
-      {!isCollapsed && (
-        <ExpandedSidebar
+      {!isOpen && (
+        <OpenSidebar
           closeMobileSidebar={closeMobileSidebar}
-          setIsCollapsed={setIsCollapsed}
-          pathname={pathname}
+          setIsCollapsed={setIsOpen}
         />
       )}
     </div>
@@ -40,11 +37,11 @@ export default function Sidebar() {
 
   return (
     <>
-      <div className="border-sidebar-border bg-sidebar sticky top-0 z-30 flex h-14 items-center border-b px-4 lg:hidden">
+      <div className="border-primary/10 bg-background sticky top-0 z-30 flex h-14 items-center border-b px-4 lg:hidden">
         <button
           type="button"
           onClick={() => {
-            setIsCollapsed(false);
+            setIsOpen(false);
             setIsMobileOpen(true);
           }}
           className="text-primary rounded-md p-2"
@@ -55,7 +52,7 @@ export default function Sidebar() {
         <span className="text-primary ml-2 text-sm font-bold">NextCRM</span>
       </div>
 
-      <aside className={`border-sidebar-border sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block ${isCollapsed ? "w-11" : "w-[196px]"}`}>
+      <aside className={`border-primary/10 sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block ${isOpen ? "w-11" : "w-[196px]"}`}>
         {sidebar}
       </aside>
 
@@ -63,11 +60,11 @@ export default function Sidebar() {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
-            className="bg-sidebar-overlay absolute inset-0 backdrop-blur-[1px]"
+            className="bg-primary/40 absolute inset-0 backdrop-blur-[1px]"
             onClick={closeMobileSidebar}
             aria-label="사이드바 닫기"
           />
-          <aside className="border-sidebar-border relative h-full w-[250px] border-r shadow-2xl">
+          <aside className="border-primary/10 relative h-full w-[250px] border-r shadow-2xl">
             {sidebar}
           </aside>
         </div>

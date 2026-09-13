@@ -4,18 +4,9 @@
 :root {
   --background: #ffffff;
   --foreground: #111827;
-  --primary: #414141;
+
+  --primary: #131313;
   --primary-foreground: #ffffff;
-  --sidebar: #eeeeec;
-  --sidebar-surface: #f8f8f7;
-  --sidebar-text: #343432;
-  --sidebar-muted: #666664;
-  --sidebar-subtle: #858582;
-  --sidebar-border: #d7d7d3;
-  --sidebar-overlay: rgb(0 0 0 / 25%);
-  --sidebar-active: #e9eef1;
-  --sidebar-badge: #edf0f2;
-  --sidebar-success: #22a06b;
 }
 
 @theme inline {
@@ -23,16 +14,6 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-surface: var(--sidebar-surface);
-  --color-sidebar-text: var(--sidebar-text);
-  --color-sidebar-muted: var(--sidebar-muted);
-  --color-sidebar-subtle: var(--sidebar-subtle);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-overlay: var(--sidebar-overlay);
-  --color-sidebar-active: var(--sidebar-active);
-  --color-sidebar-badge: var(--sidebar-badge);
-  --color-sidebar-success: var(--sidebar-success);
 }
 
 /* Minimalist Pretendard typography */
@@ -42,8 +23,8 @@
 
 html,
 body {
-  background-color: #ffffff !important;
-  color: #111827 !important;
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

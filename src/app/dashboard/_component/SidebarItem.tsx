@@ -19,32 +19,22 @@ export type SidebarItemType = {
 export type SubItemType = {
   label: string;
   icon: Icon;
-  href?: string;
+  href: string;
 };
 
 export const SidebarItems: Array<SidebarItemType> = [
   {
     label: "",
     items: [
-      { label: "My inbox", icon: Inbox },
-      { label: "My tasks", icon: ClipboardCheck },
+      { label: "Overview", icon: LayoutDashboard, href: "/dashboard/home" },
+      { label: "Customers", icon: Users, href: "/dashboard/customers" },
     ],
   },
   {
     label: "Dashboard",
     items: [
-      { label: "Overview", icon: LayoutDashboard },
-      { label: "Products", icon: Boxes },
-      { label: "Customers", icon: Users, href: "/dashboard/customers" },
-      { label: "Analytics", icon: BarChart3 },
-    ],
-  },
-  {
-    label: "Payments",
-    items: [
-      { label: "Overview", icon: LayoutDashboard },
-      { label: "Payments", icon: CircleDollarSign },
-      { label: "Invoices", icon: FileText },
+      { label: "Sales", icon: Boxes, href: "/dashboard/sales" },
+      { label: "Products", icon: BarChart3, href: "/dashboard/products" },
     ],
   },
 ];
