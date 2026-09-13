@@ -9,7 +9,7 @@ import {
   LandingMetrics,
   LandingCta,
   LandingFooter,
-} from "./_component";
+} from "./_components";
 
 export default function LandingPage() {
   return (

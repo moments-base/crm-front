@@ -1,54 +1,42 @@
 "use client";
 
-import type { FormEvent } from "react";
 import {
-  Building2,
-  Mail,
-  Phone,
+  ArrowUpDown,
+  Filter,
+  MoreHorizontal,
   Plus,
   RefreshCw,
   Search,
   UserRound,
-  X,
 } from "lucide-react";
 import { useCustomers } from "./_hook/useCustomers";
+import CreateCustomerForm from "./_components/CreateCustomerForm";
+import { useState } from "react";
 
 export default function CustomersPage() {
+
+  const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
   const {
     query,
     setQuery,
     filteredCustomers,
     isLoading,
-    isCreateOpen,
-    isSaving,
     isOffline,
-    error,
-    form,
     loadCustomers,
-    createCustomer,
-    updateForm,
-    openCreateForm,
-    closeCreateForm,
   } = useCustomers();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    void createCustomer();
-  };
-
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-950">
-      <main className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
-        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="mx-auto max-w-[1440px] px-5 py-6 lg:px-8">
+        <header className="mb-7 flex items-center justify-between">
           <div>
-            <p className="mb-2 text-sm font-medium text-neutral-500">Customers</p>
-            <h1 className="text-3xl font-bold tracking-tight">고객</h1>
-            <p className="mt-2 text-sm text-neutral-500">고객 정보와 연락처를 한곳에서 관리하세요.</p>
+            <h1 className="text-xl font-semibold tracking-tight">Customers</h1>
+            <p className="mt-1 text-xs text-foreground/50">고객 정보와 연락처를 관리하세요.</p>
           </div>
           <div className="flex items-center gap-2">
             {isOffline && (
-              <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700">
-                샘플 데이터 표시 중
+              <span className="hidden rounded-md bg-primary/5 px-2.5 py-1.5 text-[11px] text-foreground/55 sm:inline-flex">
+                샘플 데이터
               </span>
             )}
             <button
@@ -56,73 +44,98 @@ export default function CustomersPage() {
               onClick={() => void loadCustomers()}
               disabled={isLoading}
               aria-label="고객 목록 새로고침"
-              className="rounded-xl border border-neutral-200 bg-white p-2.5 text-neutral-500 hover:text-neutral-950 disabled:opacity-50"
+              className="grid h-8 w-8 place-items-center rounded-md border border-primary/10 text-foreground/50 transition-colors hover:bg-primary/5 hover:text-foreground disabled:opacity-40"
             >
-              <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
-              onClick={openCreateForm}
-              className="inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800"
+              onClick={() => setOpenCreateForm(true)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-85"
             >
-              <Plus className="h-4 w-4" /> 신규 고객
+              <Plus className="h-3.5 w-3.5" /> Add customer
+            </button>
+          </div>
+        </header>
+
+        <div className="mb-4 flex flex-col justify-between gap-3 md:flex-row md:items-center">
+          <div className="flex items-center gap-2">
+            <div className="inline-flex h-8 rounded-md bg-primary/5 p-0.5 text-[11px]">
+              <button className="rounded-[5px] bg-background px-5 font-medium shadow-sm" type="button">All</button>
+              <button className="px-5 text-foreground/45" type="button">Active</button>
+              <button className="px-5 text-foreground/45" type="button">Complete</button>
+            </div>
+            <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-primary/10 px-2.5 text-[11px] text-foreground/55 hover:bg-primary/5">
+              <Filter className="h-3 w-3" /> Filters
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label className="relative block min-w-0 flex-1 md:w-64 md:flex-none">
+              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/35" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search"
+                className="h-8 w-full rounded-md border border-primary/10 bg-background pl-8 pr-3 text-[11px] outline-none placeholder:text-foreground/35 focus:border-primary/30"
+              />
+            </label>
+            <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-primary/10 px-2.5 text-[11px] text-foreground/55 hover:bg-primary/5">
+              <ArrowUpDown className="h-3 w-3" /> Sort order
             </button>
           </div>
         </div>
 
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <label className="relative block w-full max-w-md">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="이름, 회사, 이메일, 전화번호 검색"
-              className="w-full rounded-xl border border-neutral-200 bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-neutral-950"
-            />
-          </label>
-          <p className="shrink-0 text-sm text-neutral-500">총 {filteredCustomers.length}명</p>
-        </div>
-
-        <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+        <section className="overflow-hidden border-y border-primary/10 bg-background">
           {filteredCustomers.length === 0 && !isLoading ? (
             <div className="px-6 py-20 text-center">
-              <UserRound className="mx-auto mb-4 h-9 w-9 text-neutral-300" />
-              <h2 className="font-semibold">고객이 없습니다</h2>
-              <p className="mt-1 text-sm text-neutral-500">첫 고객을 등록해 보세요.</p>
+              <UserRound className="mx-auto mb-3 h-7 w-7 text-foreground/20" />
+              <h2 className="text-sm font-medium">고객이 없습니다</h2>
+              <p className="mt-1 text-xs text-foreground/45">첫 고객을 등록해 보세요.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left text-sm">
-                <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-500">
+              <table className="w-full min-w-[900px] table-fixed text-left text-xs">
+                <thead className="border-b border-primary/10 text-[10px] text-foreground/45">
                   <tr>
-                    <th className="px-6 py-4 font-semibold">고객</th>
-                    <th className="px-6 py-4 font-semibold">회사</th>
-                    <th className="px-6 py-4 font-semibold">연락처</th>
-                    <th className="px-6 py-4 font-semibold">메모</th>
-                    <th className="px-6 py-4 font-semibold">등록일</th>
+                    <th className="w-10 px-3 py-3"><input type="checkbox" aria-label="전체 고객 선택" className="h-3.5 w-3.5 accent-primary" /></th>
+                    <th className="w-[20%] py-3 font-medium">Customer</th>
+                    <th className="w-[11%] py-3 font-medium">Status</th>
+                    <th className="w-[18%] py-3 font-medium">Company</th>
+                    <th className="w-[22%] py-3 font-medium">Contact</th>
+                    <th className="py-3 font-medium">Memo</th>
+                    <th className="w-24 py-3 font-medium">Created</th>
+                    <th className="w-10 py-3" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100">
+                <tbody className="divide-y divide-primary/10">
                   {filteredCustomers.map((customer) => (
-                    <tr key={customer.id} className="hover:bg-neutral-50/70">
-                      <td className="px-6 py-5">
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-950 font-semibold text-white">
+                    <tr key={customer.id} className="group h-12 transition-colors hover:bg-primary/[0.025]">
+                      <td className="px-3"><input type="checkbox" aria-label={`${customer.name} 선택`} className="h-3.5 w-3.5 accent-primary" /></td>
+                      <td className="pr-4">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
                             {customer.name.slice(0, 1)}
                           </span>
-                          <span className="font-semibold">{customer.name}</span>
+                          <span className="truncate font-medium">{customer.name}</span>
                         </div>
                       </td>
-                      <td className="px-6 py-5 text-neutral-600">
-                        <span className="inline-flex items-center gap-2"><Building2 className="h-4 w-4 text-neutral-400" />{customer.companyName || "-"}</span>
+                      <td>
+                        <span className="inline-flex items-center gap-1.5 rounded border border-cyan-100 bg-cyan-50 px-2 py-1 text-[10px] font-medium text-cyan-700">
+                          <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" /> Active
+                        </span>
                       </td>
-                      <td className="space-y-1 px-6 py-5 text-neutral-600">
-                        {customer.email && <div className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" />{customer.email}</div>}
-                        {customer.phone && <div className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" />{customer.phone}</div>}
-                        {!customer.email && !customer.phone && "-"}
+                      <td className="truncate pr-4 text-foreground/65">{customer.companyName || "-"}</td>
+                      <td className="pr-4 text-foreground/65">
+                        <div className="truncate">{customer.email || customer.phone || "-"}</div>
                       </td>
-                      <td className="max-w-xs truncate px-6 py-5 text-neutral-500">{customer.memo || "-"}</td>
-                      <td className="px-6 py-5 text-neutral-500">{new Date(customer.createdAt).toLocaleDateString("ko-KR")}</td>
+                      <td className="truncate pr-4 text-foreground/50">{customer.memo || "-"}</td>
+                      <td className="whitespace-nowrap text-[11px] text-foreground/55">{new Date(customer.createdAt).toLocaleDateString("ko-KR")}</td>
+                      <td>
+                        <button type="button" aria-label={`${customer.name} 메뉴`} className="grid h-7 w-7 place-items-center rounded text-foreground/40 opacity-0 hover:bg-primary/5 hover:text-foreground group-hover:opacity-100">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -130,41 +143,15 @@ export default function CustomersPage() {
             </div>
           )}
         </section>
+        <p className="mt-3 text-right text-[11px] text-foreground/40">{filteredCustomers.length} customers</p>
       </main>
 
-      {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4" onMouseDown={closeCreateForm}>
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl" onMouseDown={(event) => event.stopPropagation()}>
-            <div className="mb-6 flex items-start justify-between">
-              <div><h2 className="text-xl font-bold">신규 고객 등록</h2><p className="mt-1 text-sm text-neutral-500">고객의 기본 정보를 입력해 주세요.</p></div>
-              <button type="button" onClick={closeCreateForm} className="rounded-lg p-2 text-neutral-400 hover:bg-neutral-100"><X className="h-5 w-5" /></button>
-            </div>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <Field label="이름 *" value={form.name} onChange={(value) => updateForm("name", value)} required />
-              <Field label="회사명" value={form.companyName || ""} onChange={(value) => updateForm("companyName", value)} />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="이메일" type="email" value={form.email || ""} onChange={(value) => updateForm("email", value)} />
-                <Field label="전화번호" type="tel" value={form.phone || ""} onChange={(value) => updateForm("phone", value)} />
-              </div>
-              <label className="block text-sm font-medium">메모<textarea value={form.memo || ""} onChange={(event) => updateForm("memo", event.target.value)} rows={3} className="mt-2 w-full resize-none rounded-xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-950" /></label>
-              {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={closeCreateForm} className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold">취소</button>
-                <button disabled={isSaving || !form.name.trim()} className="rounded-xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40">{isSaving ? "저장 중..." : "고객 저장"}</button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {openCreateForm && (
+        <CreateCustomerForm
+          setOpenCreateForm={setOpenCreateForm}
+          reload={loadCustomers}
+        />
       )}
     </div>
-  );
-}
-
-function Field({ label, value, onChange, type = "text", required = false }: { label: string; value: string; onChange: (value: string) => void; type?: string; required?: boolean }) {
-  return (
-    <label className="block text-sm font-medium">
-      {label}
-      <input type={type} required={required} value={value} onChange={(event) => onChange(event.target.value)} className="mt-2 w-full rounded-xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-950" />
-    </label>
   );
 }

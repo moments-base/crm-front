@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
-import GoogleSignInButton from "./_component/GoogleSignInButton";
+import GoogleSignInButton from "./_components/GoogleSignInButton";
 import useGoogleSignIn from "./_hook/useGoogleSignIn";
 
 export default function LoginPage() {
