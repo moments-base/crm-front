@@ -27,9 +27,6 @@ export default function CreateCustomerForm({
         const isSelected = !panelSelection[panel];
         setPanelSelection((current) => ({ ...current, [panel]: isSelected }));
 
-        if (panel === "sales" && !isSelected) {
-            updateForm("salesStatus", undefined);
-        }
     };
 
 
@@ -89,14 +86,14 @@ export default function CreateCustomerForm({
                         </div>
                     </fieldset>
                     <Field label="이름 *" value={form.name} onChange={(value) => updateForm("name", value)} required />
-                    <Field label="소속" value={form.companyName || ""} onChange={(value) => updateForm("companyName", value)} />
+                    <Field label="소속" value={form.affiliation || ""} onChange={(value) => updateForm("affiliation", value)} />
                     <div className="grid gap-4 sm:grid-cols-2">
                         <Field label="이메일" type="email" value={form.email || ""} onChange={(value) => updateForm("email", value)} />
-                        <Field label="전화번호" type="tel" value={form.phone || ""} onChange={(value) => updateForm("phone", value)} />
+                        <Field label="전화번호" type="tel" value={form.phoneNumber || ""} onChange={(value) => updateForm("phoneNumber", value)} />
                     </div>
                     <label className="block text-[11px] font-medium text-foreground/70">
                         요약
-                        <textarea value={form.memo || ""} onChange={(event) => updateForm("memo", event.target.value)} rows={3} placeholder="고객에 대한 요약 메모를 입력하세요" className="mt-1.5 w-full resize-none rounded-md border border-primary/10 bg-background px-3 py-2 text-xs text-foreground outline-none transition-colors placeholder:text-foreground/30 focus:border-primary/35" />
+                        <textarea value={form.summary || ""} onChange={(event) => updateForm("summary", event.target.value)} rows={3} placeholder="고객에 대한 요약 메모를 입력하세요" className="mt-1.5 w-full resize-none rounded-md border border-primary/10 bg-background px-3 py-2 text-xs text-foreground outline-none transition-colors placeholder:text-foreground/30 focus:border-primary/35" />
                     </label>
                     <div className="flex justify-end gap-2 border-t border-primary/10 pt-4">
                         <button type="button" onClick={() => setOpenCreateForm(false)} className="h-8 rounded-md border border-primary/10 px-3 text-xs font-medium text-foreground/65 transition-colors hover:bg-primary/5 hover:text-foreground">취소</button>

@@ -2,61 +2,64 @@
 
 import { useCallback, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
-import type { CustomerCreateRequest, CustomerResponse } from "@/types/crm";
+import type { CustomerCreateRequest, CustomerResponse } from "@/types/customer";
+import { useDashboard } from "../../_context/DashboardContext";
 
 const EMPTY_FORM: CustomerCreateRequest = {
-  name: "",
-  companyName: "",
-  email: "",
-  phone: "",
-  memo: "",
-  salesStatus: undefined,
+    name: "",
+    affiliation: "",
+    email: "",
+    phoneNumber: "",
+    summary: "",
 };
 
 interface UseCreateCustomerFormOptions {
-  callback: () => void;
-  setOpenCreateForm: (value: boolean) => void;
+    callback: () => void;
+    setOpenCreateForm: (value: boolean) => void;
 }
 
 export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreateCustomerFormOptions) {
-  const [form, setForm] = useState<CustomerCreateRequest>(EMPTY_FORM);
-  const [isSaving, setIsSaving] = useState(false);
+    const [form, setForm] = useState<CustomerCreateRequest>(EMPTY_FORM);
+    const [isSaving, setIsSaving] = useState(false);
+    const { team } = useDashboard();
 
-  const updateForm = useCallback(
-    <K extends keyof CustomerCreateRequest>(
-      field: K,
-      value: CustomerCreateRequest[K],
-    ) => {
-      setForm((current) => ({ ...current, [field]: value }));
-    },
-    [],
-  );
+    const updateForm = useCallback(
+        <K extends keyof CustomerCreateRequest>(
+            field: K,
+            value: CustomerCreateRequest[K],
+        ) => {
+            setForm((current) => ({ ...current, [field]: value }));
+        },
+        [],
+    );
 
-  const createCustomer = useCallback(async () => {
-    const name = form.name.trim();
-    if (!name) return;
+    const createCustomer = useCallback(async () => {
+        if (!team) return;
 
-    setIsSaving(true);
+        const name = form.name.trim();
+        if (!name) return;
 
-    try {
-      await apiCaller.post<CustomerResponse, CustomerCreateRequest>(
-        "/api/customers",
-        { ...form, name },
-      );
-      setForm(EMPTY_FORM);
-      setOpenCreateForm(false);
-      callback();
-    } catch {
-      // 오류 표시는 추후 공통 처리에서 연결합니다.
-    } finally {
-      setIsSaving(false);
-    }
-  }, [form, callback, setOpenCreateForm]);
+        setIsSaving(true);
 
-  return {
-    form,
-    isSaving,
-    updateForm,
-    createCustomer,
-  };
+        try {
+            await apiCaller.post<CustomerResponse, CustomerCreateRequest>(
+                `/api/customers?teamId=${team.id}`,
+                { ...form, name },
+            );
+            setForm(EMPTY_FORM);
+            setOpenCreateForm(false);
+            callback();
+        } catch {
+            // 오류 표시는 추후 공통 처리에서 연결합니다.
+        } finally {
+            setIsSaving(false);
+        }
+    }, [form, callback, setOpenCreateForm, team]);
+
+    return {
+        form,
+        isSaving,
+        updateForm,
+        createCustomer,
+    };
 }

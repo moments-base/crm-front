@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
-import { INITIAL_CUSTOMERS } from "@/lib/mockData";
-import type { CustomerListResponse } from "@/types/crm";
+import type { CustomerListResponse } from "@/types/customer";
+import { useDashboard } from "../../_context/DashboardContext";
 
 type CustomerApiResponse =
   | CustomerListResponse[]
@@ -15,21 +15,28 @@ function normalizeCustomers(response: CustomerApiResponse): CustomerListResponse
 }
 
 export function useCustomers() {
-  const [customers, setCustomers] = useState<CustomerListResponse[]>(INITIAL_CUSTOMERS);
+  const [customers, setCustomers] = useState<CustomerListResponse[]>([]);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const { team } = useDashboard();
 
   const loadCustomers = useCallback(async () => {
+    if (!team) {
+      setCustomers([]);
+      setIsLoading(false);
+      return;
+    }
     setIsLoading(true);
+
     try {
-      const response = await apiCaller.get<CustomerApiResponse>("/api/customers");
+      const response = await apiCaller.get<CustomerApiResponse>(`/api/customers?teamId=${team.id}`);
       setCustomers(normalizeCustomers(response));
     } catch {
-      setCustomers(INITIAL_CUSTOMERS);
+      setCustomers([]);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [team]);
 
   useEffect(() => {
     queueMicrotask(() => void loadCustomers());
