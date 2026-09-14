@@ -22,7 +22,7 @@ export default function CloseSidebar({
       <Link
         href="/dashboard/customers"
         onClick={closeMobileSidebar}
-        aria-label="NextCRM 홈"
+        aria-label="MomentBase 홈"
         className="bg-primary text-primary-foreground grid h-8 w-8 place-items-center rounded-sm shadow-sm"
       >
         <span className="border-primary-foreground h-4 w-4 rounded-full border-2 border-dashed" />

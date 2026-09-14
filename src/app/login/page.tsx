@@ -30,20 +30,19 @@ export default function LoginPage() {
         {/* Backend Status Indicator */}
         <div className="flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] bg-white border border-neutral-200 shadow-2xs">
           <span
-            className={`w-2 h-2 rounded-full ${
-              backendOnline === null
+            className={`w-2 h-2 rounded-full ${backendOnline === null
                 ? "bg-neutral-300 animate-pulse"
                 : backendOnline
-                ? "bg-emerald-500"
-                : "bg-amber-500"
-            }`}
+                  ? "bg-emerald-500"
+                  : "bg-amber-500"
+              }`}
           />
           <span className="text-neutral-600">
             {backendOnline === null
               ? "백엔드 상태 확인 중..."
               : backendOnline
-              ? "백엔드 서버 연결됨"
-              : "백엔드 연결 대기 (localhost:8080)"}
+                ? "백엔드 서버 연결됨"
+                : "백엔드 연결 대기 (localhost:8080)"}
           </span>
         </div>
       </header>
@@ -57,7 +56,7 @@ export default function LoginPage() {
               M
             </div>
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
-              NextCRM 로그인
+              MomentBase 로그인
             </h1>
             <p className="text-xs text-neutral-500 mt-1.5 max-w-xs">
               Google 소셜 계정으로 빠르고 안전하게 시작하세요.
@@ -115,7 +114,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="py-6 text-center text-xs text-neutral-400">
-        &copy; {new Date().getFullYear()} NextCRM. All rights reserved.
+        &copy; {new Date().getFullYear()} MomentBase. All rights reserved.
       </footer>
     </div>
   );

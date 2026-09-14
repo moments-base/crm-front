@@ -17,7 +17,7 @@ export function SiteHeader() {
           </div>
           <div className="flex flex-col">
             <span className="font-medium text-sm text-neutral-900 tracking-tight">
-              NextCRM
+              MomentBase
             </span>
             <span className="text-[11px] text-neutral-400 font-normal">
               B2B Scaleup MVP

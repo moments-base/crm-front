@@ -3,7 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
-  title: "NextCRM - B2B 파이프라인 & 퍼널 분석 시스템",
+  title: "MomentBase - B2B 파이프라인 & 퍼널 분석 시스템",
   description: "대표와 소규모 영업팀을 위한 B2B CRM MVP",
 };
 

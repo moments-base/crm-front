@@ -49,7 +49,7 @@ export default function Sidebar() {
         >
           <Menu className="h-5 w-5" />
         </button>
-        <span className="text-primary ml-2 text-sm font-bold">NextCRM</span>
+        <span className="text-primary ml-2 text-sm font-bold">MomentBase</span>
       </div>
 
       <aside className={`border-primary/10 sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block ${isOpen ? "w-11" : "w-[196px]"}`}>

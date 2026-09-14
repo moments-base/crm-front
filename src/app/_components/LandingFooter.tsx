@@ -8,7 +8,7 @@ export function LandingFooter() {
     <footer className="mt-auto border-t border-neutral-100 py-10 px-6 bg-white">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-normal text-neutral-400">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-neutral-900">NextCRM</span>
+          <span className="font-medium text-neutral-900">MomentBase</span>
           <span>·</span>
           <span>B2B 세일즈 & 고객 생애주기 관리 시스템</span>
         </div>

@@ -41,7 +41,7 @@ export default function GoogleCallbackPage() {
           href="/"
           className="text-xs text-neutral-500 hover:text-neutral-900 transition-colors"
         >
-          NextCRM 홈
+          MomentBase 홈
         </Link>
       </header>
 
@@ -59,7 +59,7 @@ export default function GoogleCallbackPage() {
       </main>
 
       <footer className="py-6 text-center text-xs text-neutral-400">
-        &copy; {new Date().getFullYear()} NextCRM
+        &copy; {new Date().getFullYear()} MomentBase
       </footer>
     </div>
   );
