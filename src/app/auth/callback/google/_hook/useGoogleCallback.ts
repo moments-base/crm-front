@@ -11,7 +11,6 @@ export interface UseGoogleCallbackResult {
   errorMessage: string;
   codeReceived: string;
   backendEndpoint: string;
-  handleBypassForDev: () => void;
 }
 
 /**
@@ -19,12 +18,11 @@ export interface UseGoogleCallbackResult {
  * - URL 파라미터 파싱 (code, state, error)
  * - 백엔드 API 연동을 통한 인가 코드 교환
  * - 세션 저장 및 대시보드 리다이렉트
- * - 에러 핸들링 및 개발용 우회 세션 제공
  */
 export function useGoogleCallback(): UseGoogleCallbackResult {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { handleGoogleCallback, setUser } = useAuth();
+  const { handleGoogleCallback } = useAuth();
 
   const [status, setStatus] = useState<CallbackStatus>("processing");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -99,27 +97,10 @@ export function useGoogleCallback(): UseGoogleCallbackResult {
     };
   }, [searchParams, handleGoogleCallback, router]);
 
-  // 개발 환경 편의용 바이패스 핸들러
-  const handleBypassForDev = useCallback(() => {
-    const mockUser = {
-      email: "google.user@example.com",
-      name: "구글 사용자",
-      picture: "",
-      role: "MEMBER",
-    };
-    if (typeof window !== "undefined") {
-      localStorage.setItem("auth_token", "demo_dev_jwt_token_12345");
-      localStorage.setItem("auth_user", JSON.stringify(mockUser));
-    }
-    setUser(mockUser);
-    router.push("/dashboard/sales");
-  }, [setUser, router]);
-
   return {
     status,
     errorMessage,
     codeReceived,
     backendEndpoint,
-    handleBypassForDev,
   };
 }

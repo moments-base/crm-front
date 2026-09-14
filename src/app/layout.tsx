@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { LandingFooter, SiteHeader } from "./_components";
 
 export const metadata: Metadata = {
   title: "MomentBase - B2B 파이프라인 & 퍼널 분석 시스템",
@@ -23,7 +24,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-black selection:bg-black selection:text-white">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <SiteHeader />
+          {children}
+          <LandingFooter />
+        </AuthProvider>
       </body>
     </html>
   );

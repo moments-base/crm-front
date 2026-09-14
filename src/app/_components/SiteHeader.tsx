@@ -1,12 +1,17 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, LogIn, LogOut, User } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const { isAuthenticated, user, logout } = useAuth();
+
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">

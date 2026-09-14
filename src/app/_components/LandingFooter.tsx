@@ -1,9 +1,13 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function LandingFooter() {
+  const pathname = usePathname();
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+    return null;
+  }
   return (
     <footer className="mt-auto border-t border-neutral-100 py-10 px-6 bg-white">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-normal text-neutral-400">
