@@ -132,6 +132,7 @@ export default function CustomersPage() {
           key={selectedCustomerId}
           customerId={selectedCustomerId}
           onClose={() => setSelectedCustomerId(null)}
+          onUpdated={loadCustomers}
         />
       )}
     </div>

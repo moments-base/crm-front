@@ -2,18 +2,22 @@
 
 import { Building2, CalendarDays, Mail, Phone, UserRound, X } from "lucide-react";
 import { useCustomersDetail } from "../_hook/useCustomerDetail";
+import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
 
 interface CustomerDetailPanelProps {
   customerId: string;
   onClose: () => void;
+  onUpdated: () => void;
 }
 
 export default function CustomerDetailPanel({
   customerId,
   onClose,
+  onUpdated,
 }: CustomerDetailPanelProps) {
 
   const { customer, isLoading } = useCustomersDetail({ customerId, onClose });
+  const { updateCustomer, isSaving, error } = useUpdateCustomer(customerId);
 
   return (
     <>
@@ -46,23 +50,43 @@ export default function CustomerDetailPanel({
           {isLoading && <CustomerDetailSkeleton />}
 
           {!isLoading && customer && (
-            <div className="space-y-6">
+            <form
+              className="space-y-6"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+                const saved = await updateCustomer({
+                  name: String(data.get("name") || "").trim(),
+                  affiliation: String(data.get("affiliation") || "").trim(),
+                  email: String(data.get("email") || "").trim(),
+                  phoneNumber: String(data.get("phoneNumber") || "").trim(),
+                  summary: String(data.get("summary") || "").trim(),
+                });
+                if (saved) onUpdated();
+              }}
+            >
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-base font-semibold text-primary-foreground">
                   {customer.name.slice(0, 1)}
                 </span>
-                <div className="min-w-0">
-                  <h3 className="truncate text-base font-semibold">{customer.name}</h3>
+                <div className="min-w-0 flex-1">
+                  <input
+                    name="name"
+                    required
+                    defaultValue={customer.name}
+                    aria-label="이름"
+                    className="h-8 w-full rounded-md border border-transparent bg-transparent px-2 text-base font-semibold outline-none hover:border-primary/10 focus:border-primary/30"
+                  />
                   <p className="mt-0.5 truncate text-xs text-foreground/45">
-                    {customer.companyName || "소속 없음"}
+                    고객 정보를 수정한 뒤 저장하세요.
                   </p>
                 </div>
               </div>
 
               <section className="rounded-lg border border-primary/10">
-                <DetailRow icon={Building2} label="소속" value={customer.companyName} />
-                <DetailRow icon={Mail} label="이메일" value={customer.email} />
-                <DetailRow icon={Phone} label="전화번호" value={customer.phone} />
+                <FieldRow icon={Building2} label="소속" name="affiliation" defaultValue={customer.affiliation} />
+                <FieldRow icon={Mail} label="이메일" name="email" type="email" defaultValue={customer.email} />
+                <FieldRow icon={Phone} label="전화번호" name="phoneNumber" type="tel" defaultValue={customer.phoneNumber} />
                 <DetailRow
                   icon={CalendarDays}
                   label="등록일"
@@ -72,17 +96,53 @@ export default function CustomerDetailPanel({
 
               <section>
                 <h4 className="mb-2 text-xs font-semibold">메모</h4>
-                <div className="min-h-28 rounded-lg border border-primary/10 bg-primary/[0.02] p-4 text-[13px] leading-6 text-foreground/65">
-                  {customer.memo || "등록된 메모가 없습니다."}
-                </div>
+                <textarea
+                  name="summary"
+                  defaultValue={customer.summary}
+                  placeholder="등록된 메모가 없습니다."
+                  className="min-h-28 w-full resize-y rounded-lg border border-primary/10 bg-primary/[0.02] p-4 text-[13px] leading-6 text-foreground outline-none focus:border-primary/30"
+                />
               </section>
 
+              {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="h-9 w-full rounded-md bg-primary text-xs font-medium text-primary-foreground disabled:opacity-40"
+              >
+                {isSaving ? "저장 중..." : "변경사항 저장"}
+              </button>
+
               <p className="break-all text-[10px] text-foreground/30">고객 ID: {customer.id}</p>
-            </div>
+            </form>
           )}
         </div>
       </aside>
     </>
+  );
+}
+
+interface FieldRowProps {
+  icon: typeof UserRound;
+  label: string;
+  name: string;
+  defaultValue?: string;
+  type?: "text" | "email" | "tel";
+}
+
+function FieldRow({ icon: Icon, label, name, defaultValue, type = "text" }: FieldRowProps) {
+  return (
+    <label className="flex min-h-12 items-center gap-3 border-b border-primary/10 px-4 last:border-b-0">
+      <Icon className="h-4 w-4 shrink-0 text-foreground/35" />
+      <span className="w-16 shrink-0 text-xs text-foreground/45">{label}</span>
+      <input
+        name={name}
+        type={type}
+        defaultValue={defaultValue}
+        className="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 text-[13px] outline-none hover:border-primary/10 focus:border-primary/30"
+      />
+    </label>
   );
 }
 

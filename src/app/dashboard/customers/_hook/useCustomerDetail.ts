@@ -33,7 +33,7 @@ export function useCustomersDetail({ customerId, onClose }: Prop) {
         return () => {
             active = false;
         };
-    }, [customerId]);
+    }, [customerId, team]);
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {

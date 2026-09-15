@@ -16,13 +16,11 @@ export interface CustomerListResponse {
 
 export interface CustomerResponse {
   id: string; // UUID
-  companyName?: string; // 회사명 (예: "넥스트소프트")
   name: string; // 고객/담당자 이름 (예: "홍길동")
+  affiliation?: string; // 소속
   email?: string; // 이메일 주소 (예: "gildong@nextsoft.com")
-  phone?: string; // 휴대전화 번호 (예: "010-1234-5678")
-  memo?: string; // 고객 특이사항 및 메모 (예: "제품 데모 시연 후 긍정적인 반응 보임")
-  salesStatus?: SalesStatus; // 영업 상태
-  teamId?: string; // 소속 팀 ID (UUID) (선택 사항)
+  phoneNumber?: string; // 휴대전화 번호 (예: "010-1234-5678")
+  summary?: string; // 고객 요약
   createdAt: string; // 생성일시 (ISO 8601)
   updatedAt: string; // 수정일시 (ISO 8601)
 }
