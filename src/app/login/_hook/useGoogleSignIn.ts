@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { apiCaller } from "@/lib/apiCaller";
 import { getGoogleClientId } from "@/lib/auth";
 
 export default function useGoogleSignIn() {
@@ -11,14 +10,6 @@ export default function useGoogleSignIn() {
     const cid = getGoogleClientId();
     return Boolean(cid && cid.trim() !== "");
   });
-  const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    apiCaller
-      .get({ url: "/api/customers", timeout: 3000 })
-      .then(() => setBackendOnline(true))
-      .catch(() => setBackendOnline(false));
-  }, []);
 
   const handleGoogleLogin = () => {
     if (!clientIdConfigured) {
@@ -34,7 +25,6 @@ export default function useGoogleSignIn() {
     handleGoogleLogin,
     isAuthenticated,
     user,
-    backendOnline,
     clientIdConfigured,
   };
 }

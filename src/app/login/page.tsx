@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
+import { ShieldCheck, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
 import GoogleSignInButton from "./_components/GoogleSignInButton";
 import useGoogleSignIn from "./_hook/useGoogleSignIn";
 
@@ -11,7 +11,6 @@ export default function LoginPage() {
     handleGoogleLogin,
     isAuthenticated,
     user,
-    backendOnline,
     clientIdConfigured
   } = useGoogleSignIn();
 
@@ -45,7 +44,7 @@ export default function LoginPage() {
                 현재 <strong className="text-neutral-900">{user?.name || "사용자"}</strong>님으로 로그인 중입니다.
               </p>
               <Link
-                href="/dashboard/sales"
+                href="/dashboard"
                 className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-neutral-900 text-white hover:bg-neutral-800 transition-colors font-medium"
               >
                 <span>대시보드로 이동</span>
