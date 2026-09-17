@@ -4,7 +4,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { LandingFooter, SiteHeader } from "./_components";
 
 export const metadata: Metadata = {
-  title: "MomentBase - B2B 파이프라인 & 퍼널 분석 시스템",
+  title: "momentsBase - B2B 파이프라인 & 퍼널 분석 시스템",
   description: "대표와 소규모 영업팀을 위한 B2B CRM MVP",
 };
 

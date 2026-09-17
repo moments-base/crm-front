@@ -26,7 +26,7 @@ export default function LoginPage() {
               M
             </div>
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
-              MomentBase 로그인
+              momentsBase 로그인
             </h1>
             <p className="text-xs text-neutral-500 mt-1.5 max-w-xs">
               영업 파이프라인과 고객 생애주기를 한곳에서 관리하세요.

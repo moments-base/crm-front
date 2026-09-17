@@ -1,10 +1,6 @@
 import {
-  BarChart3,
   Boxes,
-  CircleDollarSign,
-  ClipboardCheck,
-  FileText,
-  Inbox,
+  Filter,
   LayoutDashboard,
   Users,
 } from "lucide-react";
@@ -24,17 +20,16 @@ export type SubItemType = {
 
 export const SidebarItems: Array<SidebarItemType> = [
   {
-    label: "",
+    label: "고객 관리",
     items: [
-      { label: "Overview", icon: LayoutDashboard, href: "/dashboard/home" },
-      { label: "Customers", icon: Users, href: "/dashboard/customers" },
+      { label: "고객 목록", icon: Users, href: "/dashboard/customers" },
+      { label: "고객 퍼널", icon: Filter, href: "/dashboard/funnels" },
     ],
   },
   {
-    label: "Dashboard",
+    label: "영업 및 비즈니스",
     items: [
-      { label: "Sales", icon: Boxes, href: "/dashboard/sales" },
-      { label: "Products", icon: BarChart3, href: "/dashboard/products" },
+      { label: "영업 기회", icon: Boxes, href: "/dashboard/sales" },
     ],
   },
 ];

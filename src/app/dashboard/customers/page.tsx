@@ -1,16 +1,36 @@
 "use client";
 
+import { useState } from "react";
 import {
-  MoreHorizontal,
+  ChevronRight,
+  Mail,
+  Phone,
   Plus,
   RefreshCw,
   Search,
   UserRound,
+  Users,
 } from "lucide-react";
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
-import { useState } from "react";
+
+const AVATAR_COLORS = [
+  "bg-[#224248] text-white",
+  "bg-[#325E6A] text-white",
+  "bg-[#44A1A4] text-white",
+  "bg-[#FF9A00] text-white",
+  "bg-[#1b5e60] text-white",
+  "bg-[#b45309] text-white",
+];
+
+function getAvatarColor(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+}
 
 export default function CustomersPage() {
   const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
@@ -24,12 +44,17 @@ export default function CustomersPage() {
   } = useCustomers();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen">
       <main className="mx-auto max-w-[1440px]">
-        <header className="mb-7 flex items-center justify-between">
+        {/* Top Header */}
+        <header className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="text-[25px] font-semibold tracking-tight">고객</h1>
-            <p className="mt-1 text-[13px] text-foreground/50">고객 정보와 연락처를 관리하세요.</p>
+            <h1 className="text-[24px] font-extrabold tracking-tight text-[#224248]">
+              고객
+            </h1>
+            <p className="mt-1 text-[13px] text-slate-500">
+              고객 정보와 연락처 및 상담 내역을 관리하세요.
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -37,80 +62,141 @@ export default function CustomersPage() {
               onClick={() => void loadCustomers()}
               disabled={isLoading}
               aria-label="고객 목록 새로고침"
-              className="grid h-8 w-8 place-items-center rounded-md border border-primary/10 text-foreground/50 transition-colors hover:bg-primary/5 hover:text-foreground disabled:opacity-40"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-[#224248] shadow-2xs transition-colors hover:border-[#224248]/30 hover:bg-slate-50 disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
               onClick={() => setOpenCreateForm(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-85"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#224248] px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338] active:scale-95"
             >
-              <Plus className="h-3.5 w-3.5" /> 고객 추가
+              <Plus className="h-3.5 w-3.5" />
+              고객 추가
             </button>
           </div>
         </header>
 
-        <div className="mb-4 flex justify-end">
+        {/* Search Filter Bar */}
+        <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <label className="relative block min-w-0 flex-1 md:w-64 md:flex-none">
-              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/35" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="고객 검색"
-                className="h-8 w-full rounded-md border border-primary/10 bg-background pl-8 pr-3 text-[13px] outline-none placeholder:text-foreground/35 focus:border-primary/30"
-              />
-            </label>
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#224248] shadow-2xs">
+              <Users className="h-3.5 w-3.5 text-[#325E6A]" />
+              전체 고객 <span className="font-extrabold text-[#44A1A4]">{filteredCustomers.length}</span>명
+            </span>
           </div>
+
+          <label className="relative block w-full sm:w-64">
+            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="고객 이름, 소속, 이메일 검색"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+            />
+          </label>
         </div>
 
-        <section className="overflow-hidden border-y border-primary/10 bg-background">
+        {/* Customer Table Card Container */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
           {filteredCustomers.length === 0 && !isLoading ? (
             <div className="px-6 py-20 text-center">
-              <UserRound className="mx-auto mb-3 h-7 w-7 text-foreground/20" />
-              <h2 className="text-sm font-medium">고객이 없습니다</h2>
-              <p className="mt-1 text-xs text-foreground/45">첫 고객을 등록해 보세요.</p>
+              <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-[#325E6A]/10 text-[#325E6A] shadow-2xs">
+                <UserRound className="h-6 w-6" />
+              </div>
+              <h2 className="text-sm font-bold text-[#224248]">등록된 고객이 없습니다</h2>
+              <p className="mt-1 text-xs text-slate-400">새로운 고객을 등록하여 관리를 시작해 보세요.</p>
+              <button
+                type="button"
+                onClick={() => setOpenCreateForm(true)}
+                className="mt-4 inline-flex h-8 items-center gap-1 rounded-xl bg-[#224248] px-3 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338]"
+              >
+                <Plus className="h-3 w-3" /> 첫 고객 등록하기
+              </button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1000px] table-fixed text-left text-[13px]">
-                <thead className="border-b border-primary/10 text-[13px] text-foreground/45">
+              <table className="w-full min-w-[900px] table-fixed text-left text-[13px]">
+                <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-[#325E6A]">
                   <tr>
-                    <th className="w-[18%] px-3 py-3 font-medium">고객</th>
-                    <th className="w-[18%] py-3 font-medium">소속</th>
-                    <th className="w-[25%] py-3 font-medium">이메일</th>
-                    <th className="w-[18%] py-3 font-medium">전화번호</th>
-                    <th className="w-24 py-3 font-medium">등록일</th>
+                    <th className="w-[24%] px-5 py-3.5">고객명</th>
+                    <th className="w-[20%] py-3.5">소속 / 회사</th>
+                    <th className="w-[26%] py-3.5">이메일</th>
+                    <th className="w-[18%] py-3.5">연락처</th>
+                    <th className="w-[12%] pr-5 text-right py-3.5">등록일</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-primary/10">
-                  {filteredCustomers.map((customer) => (
-                    <tr
-                      key={customer.id}
-                      onClick={() => setSelectedCustomerId(customer.id)}
-                      className="group h-12 cursor-pointer transition-colors hover:bg-primary/[0.04]"
-                    >
-                      <td className="px-3 pr-4">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                            {customer.name.slice(0, 1)}
-                          </span>
-                          <span className="truncate font-medium">{customer.name}</span>
-                        </div>
-                      </td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.affiliation || "-"}</td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.email || "-"}</td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.phoneNumber || "-"}</td>
-                      <td className="whitespace-nowrap text-xs text-foreground/55">{new Date(customer.createdAt).toLocaleDateString("ko-KR")}</td>
-                    </tr>
-                  ))}
+                <tbody className="divide-y divide-slate-100/80 text-slate-700">
+                  {filteredCustomers.map((customer) => {
+                    const avatarColor = getAvatarColor(customer.name || "고객");
+                    return (
+                      <tr
+                        key={customer.id}
+                        onClick={() => setSelectedCustomerId(customer.id)}
+                        className="group h-14 cursor-pointer transition-colors hover:bg-slate-50/80"
+                      >
+                        <td className="px-5 pr-4">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span
+                              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
+                            >
+                              {customer.name ? customer.name.slice(0, 1) : "고"}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <span className="truncate font-bold text-[#224248] group-hover:text-[#325E6A] transition-colors">
+                                {customer.name}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="pr-4">
+                          {customer.affiliation ? (
+                            <span className="inline-block truncate rounded-lg bg-[#325E6A]/10 px-2.5 py-1 text-[11px] font-semibold text-[#224248] border border-[#325E6A]/20 max-w-[180px]">
+                              {customer.affiliation}
+                            </span>
+                          ) : (
+                            <span className="text-slate-300">-</span>
+                          )}
+                        </td>
+                        <td className="pr-4">
+                          {customer.email ? (
+                            <span className="inline-flex items-center gap-1.5 text-[12px] text-slate-600">
+                              <Mail className="h-3.5 w-3.5 text-slate-400" />
+                              <span className="truncate">{customer.email}</span>
+                            </span>
+                          ) : (
+                            <span className="text-slate-300">-</span>
+                          )}
+                        </td>
+                        <td className="pr-4">
+                          {customer.phoneNumber ? (
+                            <span className="inline-flex items-center gap-1.5 text-[12px] text-slate-600">
+                              <Phone className="h-3.5 w-3.5 text-slate-400" />
+                              <span>{customer.phoneNumber}</span>
+                            </span>
+                          ) : (
+                            <span className="text-slate-300">-</span>
+                          )}
+                        </td>
+                        <td className="pr-5 text-right">
+                          <div className="flex items-center justify-end gap-1.5 text-xs text-slate-400">
+                            <span>
+                              {new Intl.DateTimeFormat("ko-KR", {
+                                month: "short",
+                                day: "numeric",
+                              }).format(new Date(customer.createdAt))}
+                            </span>
+                            <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-[#224248] group-hover:translate-x-0.5 transition-all" />
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           )}
         </section>
-        <p className="mt-3 text-right text-xs text-foreground/40">총 {filteredCustomers.length}명</p>
       </main>
 
       {openCreateForm && (

@@ -24,7 +24,7 @@ export function LandingShowcase() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-100">
           <div>
             <div className="text-xs font-normal text-neutral-400">Live Preview</div>
-            <div className="text-base font-medium text-neutral-900">MomentBase 실시간 파이프라인 뷰</div>
+            <div className="text-base font-medium text-neutral-900">momentsBase 실시간 파이프라인 뷰</div>
           </div>
           <div className="flex items-center gap-2">
             <Link

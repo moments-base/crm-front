@@ -14,7 +14,7 @@ export interface SaleResponse {
   title: string;
   amount: number;
   currency: string;
-  deadline: string;
+  deadline?: string | null;
   priority: SalePriority;
   status: SaleStatus;
   summary?: string;
@@ -27,7 +27,7 @@ export interface SaleRequest {
   title: string;
   amount: number;
   currency: string;
-  deadline: string;
+  deadline?: string | null;
   priority: SalePriority;
   status: SaleStatus;
   summary?: string;

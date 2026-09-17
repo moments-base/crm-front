@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, PanelLeftOpen } from "lucide-react";
@@ -6,85 +8,81 @@ import { SidebarItems } from "./SidebarItem";
 interface CloseSidebarProps {
   closeMobileSidebar: () => void;
   setIsOpen: (isOpen: boolean) => void;
-  logout: () => void;
+  logout?: () => void;
 }
 
 export default function CloseSidebar({
   closeMobileSidebar,
   setIsOpen,
-  logout,
 }: CloseSidebarProps) {
-
   const pathname = usePathname();
 
   return (
-    <div className="border-primary/10 bg-background flex w-11 shrink-0 flex-col items-center border-r py-2 text-foreground">
+    <div className="flex h-full w-[60px] shrink-0 flex-col items-center bg-white py-4 text-slate-800 border-r border-[#224248]/10">
       <Link
         href="/dashboard/customers"
         onClick={closeMobileSidebar}
-        aria-label="MomentBase 홈"
-        className="bg-primary text-primary-foreground grid h-8 w-8 place-items-center rounded-sm shadow-sm"
+        aria-label="momentsBase 홈"
+        className="grid h-9 w-9 place-items-center rounded-xl bg-[#224248] text-white shadow-xs hover:bg-[#1a3338] transition-colors"
       >
-        <span className="border-primary-foreground h-4 w-4 rounded-full border-2 border-dashed" />
+        <span className="text-sm font-black">M</span>
       </Link>
-
-      <nav className="mt-4 flex flex-col gap-1.5">
-        <button
-          type="button"
-          onClick={() => setIsOpen(false)}
-          aria-label="사이드바 펼치기"
-          title="사이드바 펼치기"
-          className="text-foreground/60 hover:bg-primary/10 hover:text-primary grid h-8 w-8 place-items-center rounded-md transition-colors"
-        >
-          <PanelLeftOpen className="h-4 w-4" strokeWidth={1.8} />
-        </button>
-
-        {SidebarItems.map((group) => (
-          <section key={group.label || "personal"} className="mb-5">
-            <nav className="space-y-0.5">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const active = Boolean(
-                  (pathname === item.href || pathname.startsWith(`${item.href}/`)),
-                );
-                const className = `flex h-9 w-full items-center justify-between rounded-md px-2 text-[12px] font-semibold transition-colors ${active
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground/70 hover:bg-primary/10 hover:text-primary"
-                  }`;
-                const content = (
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <Icon
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.8}
-                    />
-                  </span>
-                );
-
-                return (
-                  <Link
-                    key={`${group.label}-${item.label}`}
-                    href={item.href}
-                    onClick={closeMobileSidebar}
-                    className={className}
-                  >
-                    {content}
-                  </Link>
-                )
-              })}
-            </nav>
-          </section>
-        ))}
-      </nav>
 
       <button
         type="button"
-        onClick={logout}
-        aria-label="로그아웃"
-        title="로그아웃"
-        className="text-foreground/60 hover:bg-primary/10 hover:text-primary mt-auto grid h-8 w-8 place-items-center rounded-md transition-colors"
+        onClick={() => setIsOpen(false)}
+        aria-label="사이드바 펼치기"
+        title="사이드바 펼치기"
+        className="mt-4 grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors"
       >
-        <LogOut className="h-4 w-4" />
+        <PanelLeftOpen className="h-4 w-4" strokeWidth={1.8} />
       </button>
+
+      <nav className="mt-5 flex flex-1 flex-col gap-1.5 px-2">
+        {SidebarItems.map((group) => (
+          <div key={group.label || "personal"} className="space-y-1.5">
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const active = Boolean(
+                item.href &&
+                  (pathname === item.href || pathname.startsWith(`${item.href}/`))
+              );
+
+              return (
+                <Link
+                  key={`${group.label}-${item.label}`}
+                  href={item.href}
+                  onClick={closeMobileSidebar}
+                  title={item.label}
+                  aria-label={item.label}
+                  className={`grid h-9 w-9 place-items-center rounded-xl transition-all ${
+                    active
+                      ? "bg-[#224248] text-white shadow-xs"
+                      : "text-slate-400 hover:bg-slate-100 hover:text-[#224248]"
+                  }`}
+                >
+                  <Icon
+                    className={`h-4 w-4 ${
+                      active ? "text-white" : "text-slate-400"
+                    }`}
+                    strokeWidth={active ? 2.2 : 1.8}
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      <Link
+        href="/"
+        onClick={closeMobileSidebar}
+        aria-label="나가기"
+        title="나가기"
+        className="mt-auto grid h-9 w-9 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors"
+      >
+        <LogOut className="h-4 w-4" strokeWidth={1.8} />
+      </Link>
     </div>
-  )
+  );
 }

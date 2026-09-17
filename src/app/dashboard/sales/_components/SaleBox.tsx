@@ -5,18 +5,18 @@ import { MoreHorizontal, Plus } from "lucide-react";
 import type { SaleResponse, SaleStatus } from "@/types/sale";
 import SaleCard from "./SaleCard";
 
-export interface StageConfig {
+interface StageDisplayConfig {
   id: SaleStatus;
   label: string;
-  color: string;
-  badge: string;
+  lineClass: string;
+  pillClass: string;
 }
 
-export const STAGES: StageConfig[] = [
-  { id: "LEAD", label: "신규 리드", color: "bg-slate-400/70", badge: "bg-white/70 text-slate-500" },
-  { id: "REVIEW", label: "검토 중", color: "bg-violet-400/70", badge: "bg-white/70 text-violet-500" },
-  { id: "PROPOSAL_NEGOTIATION", label: "제안 · 협상", color: "bg-blue-400/70", badge: "bg-white/70 text-blue-500" },
-  { id: "WON", label: "계약 완료", color: "bg-emerald-400/70", badge: "bg-white/70 text-emerald-600" },
+export const STAGES: StageDisplayConfig[] = [
+  { id: "LEAD", label: "신규 리드", lineClass: "bg-[#224248]", pillClass: "bg-[#224248]/10 text-[#224248]" },
+  { id: "REVIEW", label: "검토 중", lineClass: "bg-[#325E6A]", pillClass: "bg-[#325E6A]/10 text-[#325E6A]" },
+  { id: "PROPOSAL_NEGOTIATION", label: "제안 · 협상", lineClass: "bg-[#44A1A4]", pillClass: "bg-[#44A1A4]/15 text-[#224248]" },
+  { id: "WON", label: "계약 완료", lineClass: "bg-[#FF9A00]", pillClass: "bg-[#FF9A00]/15 text-[#b45309]" },
 ];
 
 interface SaleBoxProps {
@@ -46,10 +46,9 @@ export default function SaleBox({
   };
 
   return (
-    <section className="mt-5 grid min-h-[620px] grid-cols-1 gap-3 pb-5 md:grid-cols-2 xl:grid-cols-4">
+    <section className="mt-5 grid min-h-[640px] grid-cols-1 items-start gap-5 pb-8 md:grid-cols-2 xl:grid-cols-4">
       {STAGES.map((stage) => {
-        const items = sales.filter((sale) => sale.status === stage.id);
-        const total = items.reduce((sum, sale) => sum + Number(sale.amount), 0);
+        const items = sales.filter((item) => item.status === stage.id);
 
         return (
           <div
@@ -64,35 +63,38 @@ export default function SaleBox({
               }
             }}
             onDrop={() => void handleDrop(stage.id)}
-            className={`min-w-0 rounded-lg border p-2.5 transition-colors ${
+            className={`flex min-w-0 flex-col rounded-2xl p-2 transition-all duration-200 ${
               dropStage === stage.id
-                ? "border-blue-200 bg-blue-50/30"
-                : "border-black/[0.055] bg-[#f3f4f5]"
+                ? "bg-[#44A1A4]/10 ring-2 ring-[#44A1A4]/60 ring-dashed"
+                : "bg-transparent"
             }`}
           >
-            <div className="mb-2.5 flex items-center justify-between px-1 py-0.5">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${stage.color}`} />
-                <h2 className="truncate text-xs font-semibold">{stage.label}</h2>
-                <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${stage.badge}`}>
-                  {items.length}
-                </span>
+            {/* Column Header */}
+            <div className="mb-3 px-1">
+              <div className="flex items-center justify-between pb-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#224248]">
+                    {stage.label}
+                  </h2>
+                  <span className={`grid h-5 min-w-[20px] place-items-center rounded-full px-1.5 text-[11px] font-bold ${stage.pillClass}`}>
+                    {items.length}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`${stage.label} 메뉴`}
+                  className="grid h-6 w-6 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-[#224248]"
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label={`${stage.label} 메뉴`}
-                className="grid h-6 w-6 place-items-center rounded text-foreground/35 hover:bg-white"
-              >
-                <MoreHorizontal className="h-3.5 w-3.5" />
-              </button>
+
+              {/* Colored Line Bar */}
+              <div className={`h-[3px] w-full rounded-full ${stage.lineClass}`} />
             </div>
 
-            <div className="mb-2.5 flex items-center justify-between rounded-md bg-white/60 px-2.5 py-2 text-[10px] text-foreground/40">
-              <span>단계 합계</span>
-              <strong className="font-semibold text-foreground/60">{formatCurrency(total)}</strong>
-            </div>
-
-            <div className="space-y-2">
+            {/* Card List */}
+            <div className="space-y-3.5">
               {items.map((sale) => (
                 <SaleCard
                   key={sale.id}
@@ -109,31 +111,29 @@ export default function SaleBox({
                   }}
                 />
               ))}
-              {isLoading && <div className="h-24 animate-pulse rounded-md bg-white/70" />}
+
+              {isLoading && (
+                <div className="h-32 animate-pulse rounded-2xl border border-slate-200/80 bg-white/70 shadow-xs" />
+              )}
+
               {!isLoading && items.length === 0 && (
-                <div className="rounded-md border border-dashed border-black/10 px-3 py-10 text-center text-[11px] text-foreground/35">
-                  영업 기회가 없습니다.
+                <div className="rounded-2xl border border-dashed border-slate-200/90 bg-white/50 px-3 py-14 text-center text-xs font-medium text-slate-400">
+                  영업 기회가 없습니다
                 </div>
               )}
             </div>
 
+            {/* Bottom Quick Add Button */}
             <button
               type="button"
               onClick={() => onOpenCreate(stage.id)}
-              className="mt-2.5 flex h-8 w-full items-center justify-center gap-1 rounded-md text-[11px] font-medium text-foreground/40 hover:bg-white hover:text-foreground/65"
+              className="mt-3 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300/80 bg-white/70 text-xs font-medium text-slate-500 shadow-2xs transition-all hover:border-[#224248]/40 hover:bg-white hover:text-[#224248] hover:shadow-xs"
             >
-              <Plus className="h-3 w-3" />
-              새 영업 기회
+              <Plus className="h-3.5 w-3.5" />
             </button>
           </div>
         );
       })}
     </section>
   );
-}
-
-function formatCurrency(amount: number): string {
-  return amount
-    ? `₩${Math.round(amount / 10000).toLocaleString("ko-KR")}만`
-    : "₩0";
 }
