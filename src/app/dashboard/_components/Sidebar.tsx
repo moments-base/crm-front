@@ -52,7 +52,7 @@ export default function Sidebar() {
         <span className="text-primary ml-2 text-sm font-bold">MomentBase</span>
       </div>
 
-      <aside className={`border-primary/10 sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block ${isOpen ? "w-11" : "w-[196px]"}`}>
+      <aside className={`border-primary/10 sticky top-0 hidden h-screen shrink-0 border-r transition-[width] duration-200 lg:block ${isOpen ? "w-11" : "w-[232px]"}`}>
         {sidebar}
       </aside>
 
@@ -64,7 +64,7 @@ export default function Sidebar() {
             onClick={closeMobileSidebar}
             aria-label="사이드바 닫기"
           />
-          <aside className="border-primary/10 relative h-full w-[250px] border-r shadow-2xl">
+          <aside className="border-primary/10 relative h-full w-[280px] border-r shadow-2xl">
             {sidebar}
           </aside>
         </div>

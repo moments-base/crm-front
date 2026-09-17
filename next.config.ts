@@ -1,19 +1,16 @@
 import type { NextConfig } from "next";
 
+const apiBaseUrl =
+  process.env.API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  "http://localhost:8080";
+
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/customers",
-        destination: "http://localhost:8080/api/customers",
-      },
-      {
-        source: "/api/customers/:path*",
-        destination: "http://localhost:8080/api/customers/:path*",
-      },
-      {
-        source: "/api/auth/:path*",
-        destination: "http://localhost:8080/api/auth/:path*",
+        source: "/api/:path*",
+        destination: `${apiBaseUrl}/api/:path*`,
       },
     ];
   },

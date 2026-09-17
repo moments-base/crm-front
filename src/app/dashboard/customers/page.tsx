@@ -1,15 +1,10 @@
 "use client";
 
-import {
-  MoreHorizontal,
-  Plus,
-  RefreshCw,
-  Search,
-  UserRound,
-} from "lucide-react";
+import { Plus, RefreshCw, Search, UserRound } from "lucide-react";
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
+import CustomerCard from "./_components/CustomerCard";
 import { useState } from "react";
 
 export default function CustomersPage() {
@@ -25,8 +20,8 @@ export default function CustomersPage() {
   } = useCustomers();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto max-w-[1440px] px-5 py-10 lg:px-8">
+    <div className="min-h-screen">
+      <main className="mx-auto max-w-[1440px]">
         <header className="mb-7 flex items-center justify-between">
           <div>
             <h1 className="text-[25px] font-semibold tracking-tight">고객</h1>
@@ -66,54 +61,39 @@ export default function CustomersPage() {
           </div>
         </div>
 
-        <section className="overflow-hidden border-y border-primary/10 bg-background">
+        <section className="min-h-[520px] rounded-lg border border-black/[0.055] bg-[#f3f4f5] p-3">
+          <div className="mb-3 flex items-center justify-between px-1">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-slate-400/70" />
+              <h2 className="text-xs font-semibold">전체 고객</h2>
+              <span className="rounded bg-white/70 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+                {filteredCustomers.length}
+              </span>
+            </div>
+            <span className="text-[10px] text-foreground/35">최근 등록순</span>
+          </div>
+
           {filteredCustomers.length === 0 && !isLoading ? (
-            <div className="px-6 py-20 text-center">
+            <div className="rounded-md border border-dashed border-black/10 bg-white/30 px-6 py-20 text-center">
               <UserRound className="mx-auto mb-3 h-7 w-7 text-foreground/20" />
               <h2 className="text-sm font-medium">고객이 없습니다</h2>
               <p className="mt-1 text-xs text-foreground/45">첫 고객을 등록해 보세요.</p>
             </div>
+          ) : isLoading ? (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <div key={index} className="h-44 animate-pulse rounded-md bg-white/70" />
+              ))}
+            </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[1000px] table-fixed text-left text-[13px]">
-                <thead className="border-b border-primary/10 text-[13px] text-foreground/45">
-                  <tr>
-                    <th className="w-[18%] px-3 py-3 font-medium">고객</th>
-                    <th className="w-[18%] py-3 font-medium">소속</th>
-                    <th className="w-[25%] py-3 font-medium">이메일</th>
-                    <th className="w-[18%] py-3 font-medium">전화번호</th>
-                    <th className="w-24 py-3 font-medium">등록일</th>
-                    <th className="w-10 py-3" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-primary/10">
-                  {filteredCustomers.map((customer) => (
-                    <tr
-                      key={customer.id}
-                      onClick={() => setSelectedCustomerId(customer.id)}
-                      className="group h-12 cursor-pointer transition-colors hover:bg-primary/[0.04]"
-                    >
-                      <td className="px-3 pr-4">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                            {customer.name.slice(0, 1)}
-                          </span>
-                          <span className="truncate font-medium">{customer.name}</span>
-                        </div>
-                      </td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.affiliation || "-"}</td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.email || "-"}</td>
-                      <td className="truncate pr-4 text-foreground/65">{customer.phoneNumber || "-"}</td>
-                      <td className="whitespace-nowrap text-xs text-foreground/55">{new Date(customer.createdAt).toLocaleDateString("ko-KR")}</td>
-                      <td>
-                        <button type="button" aria-label={`${customer.name} 메뉴`} onClick={(event) => event.stopPropagation()} className="grid h-7 w-7 place-items-center rounded text-foreground/40 opacity-0 hover:bg-primary/5 hover:text-foreground group-hover:opacity-100">
-                          <MoreHorizontal className="h-4 w-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {filteredCustomers.map((customer) => (
+                <CustomerCard
+                  key={customer.id}
+                  customer={customer}
+                  onOpen={() => setSelectedCustomerId(customer.id)}
+                />
+              ))}
             </div>
           )}
         </section>

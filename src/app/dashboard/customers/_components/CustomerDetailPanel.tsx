@@ -1,8 +1,10 @@
 "use client";
 
-import { Building2, CalendarDays, Mail, Phone, UserRound, X } from "lucide-react";
+import { Building2, CalendarDays, Mail, Phone, Trash2, UserRound, X } from "lucide-react";
+import CustomerMemoSection from "./CustomerMemoSection";
 import { useCustomersDetail } from "../_hook/useCustomerDetail";
 import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
+import { useDeleteCustomer } from "../_hook/useDeleteCustomer";
 
 interface CustomerDetailPanelProps {
   customerId: string;
@@ -18,18 +20,31 @@ export default function CustomerDetailPanel({
 
   const { customer, isLoading } = useCustomersDetail({ customerId, onClose });
   const { updateCustomer, isSaving, error } = useUpdateCustomer(customerId);
+  const { deleteCustomer, isDeleting, deleteError } =
+    useDeleteCustomer(customerId);
+
+  const handleDelete = async () => {
+    if (!window.confirm("이 고객을 삭제하시겠습니까? 삭제한 고객은 복구할 수 없습니다.")) {
+      return;
+    }
+
+    if (await deleteCustomer()) {
+      await onUpdated();
+      onClose();
+    }
+  };
 
   return (
     <>
       <button
         type="button"
         aria-label="고객 상세 정보 닫기"
-        className="fixed inset-0 z-40 bg-primary/10"
+        className="animate-fadeIn fixed inset-0 z-40 bg-primary/10"
         onClick={onClose}
       />
       <aside
         aria-label="고객 상세 정보"
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-primary/10 bg-background text-foreground shadow-2xl"
+        className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-primary/10 bg-background text-foreground shadow-2xl"
       >
         <header className="flex items-start justify-between border-b border-primary/10 px-6 py-5">
           <div>
@@ -50,22 +65,23 @@ export default function CustomerDetailPanel({
           {isLoading && <CustomerDetailSkeleton />}
 
           {!isLoading && customer && (
-            <form
-              className="space-y-6"
-              onSubmit={async (event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                const saved = await updateCustomer({
-                  name: String(data.get("name") || "").trim(),
-                  affiliation: String(data.get("affiliation") || "").trim(),
-                  email: String(data.get("email") || "").trim(),
-                  phoneNumber: String(data.get("phoneNumber") || "").trim(),
-                  summary: String(data.get("summary") || "").trim(),
-                });
-                if (saved) onUpdated();
-              }}
-            >
-              <div className="flex items-center gap-3">
+            <div className="space-y-6">
+              <form
+                className="space-y-6"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  const data = new FormData(event.currentTarget);
+                  const saved = await updateCustomer({
+                    name: String(data.get("name") || "").trim(),
+                    affiliation: String(data.get("affiliation") || "").trim(),
+                    email: String(data.get("email") || "").trim(),
+                    phoneNumber: String(data.get("phoneNumber") || "").trim(),
+                    summary: customer.summary,
+                  });
+                  if (saved) onUpdated();
+                }}
+              >
+                <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-base font-semibold text-primary-foreground">
                   {customer.name.slice(0, 1)}
                 </span>
@@ -81,41 +97,53 @@ export default function CustomerDetailPanel({
                     고객 정보를 수정한 뒤 저장하세요.
                   </p>
                 </div>
-              </div>
+                </div>
 
-              <section className="rounded-lg border border-primary/10">
-                <FieldRow icon={Building2} label="소속" name="affiliation" defaultValue={customer.affiliation} />
-                <FieldRow icon={Mail} label="이메일" name="email" type="email" defaultValue={customer.email} />
-                <FieldRow icon={Phone} label="전화번호" name="phoneNumber" type="tel" defaultValue={customer.phoneNumber} />
-                <DetailRow
-                  icon={CalendarDays}
-                  label="등록일"
-                  value={new Date(customer.createdAt).toLocaleDateString("ko-KR")}
-                />
-              </section>
+                <section className="rounded-lg border border-primary/10">
+                  <FieldRow icon={Building2} label="소속" name="affiliation" defaultValue={customer.affiliation} />
+                  <FieldRow icon={Mail} label="이메일" name="email" type="email" defaultValue={customer.email} />
+                  <FieldRow icon={Phone} label="전화번호" name="phoneNumber" type="tel" defaultValue={customer.phoneNumber} />
+                  <DetailRow
+                    icon={CalendarDays}
+                    label="등록일"
+                    value={new Date(customer.createdAt).toLocaleDateString("ko-KR")}
+                  />
+                </section>
 
-              <section>
-                <h4 className="mb-2 text-xs font-semibold">메모</h4>
-                <textarea
-                  name="summary"
-                  defaultValue={customer.summary}
-                  placeholder="등록된 메모가 없습니다."
-                  className="min-h-28 w-full resize-y rounded-lg border border-primary/10 bg-primary/[0.02] p-4 text-[13px] leading-6 text-foreground outline-none focus:border-primary/30"
-                />
-              </section>
+                {(error || deleteError) && (
+                  <p role="alert" className="text-xs text-red-600">
+                    {deleteError || error}
+                  </p>
+                )}
 
-              {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void handleDelete()}
+                    disabled={isSaving || isDeleting}
+                    aria-label="고객 삭제"
+                    title="고객 삭제"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-red-100 text-red-500 transition-colors hover:bg-red-50 disabled:opacity-40"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSaving || isDeleting}
+                    className="h-9 flex-1 rounded-md bg-primary text-xs font-medium text-primary-foreground disabled:opacity-40"
+                  >
+                    {isDeleting
+                      ? "삭제 중..."
+                      : isSaving
+                        ? "저장 중..."
+                        : "고객 정보 저장"}
+                  </button>
+                </div>
+              </form>
 
-              <button
-                type="submit"
-                disabled={isSaving}
-                className="h-9 w-full rounded-md bg-primary text-xs font-medium text-primary-foreground disabled:opacity-40"
-              >
-                {isSaving ? "저장 중..." : "변경사항 저장"}
-              </button>
-
+              <CustomerMemoSection customerId={customer.id} />
               <p className="break-all text-[10px] text-foreground/30">고객 ID: {customer.id}</p>
-            </form>
+            </div>
           )}
         </div>
       </aside>

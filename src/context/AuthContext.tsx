@@ -4,12 +4,12 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { useRouter } from "next/navigation";
 import { AuthUser, AuthResponse } from "@/types/auth";
 import { getGoogleOAuthUrl, getGoogleRedirectUri, validateOAuthState } from "@/lib/auth";
+import { apiCaller } from "@/lib/apiCaller";
 import {
-  apiCaller,
   getAuthToken,
-  setAuthToken,
   removeAuthToken,
-} from "@/lib/apiCaller";
+  setAuthToken,
+} from "@/lib/authToken";
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // 2. apiCaller의 토큰 갱신(403 refresh, 헤더 갱신) 및 자동 로그아웃 이벤트 구독
+  // 2. apiCaller의 토큰 갱신(401 refresh, 헤더 갱신) 및 403 자동 로그아웃 이벤트 구독
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -110,8 +110,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const endpoint = process.env.NEXT_PUBLIC_AUTH_API_ENDPOINT || "/api/auth/google";
 
         const resData = await apiCaller.post<Record<string, unknown>>(
-          { url: endpoint },
-          { data: { code, redirectUri } }
+          endpoint,
+          { code, redirectUri }
         );
 
         const data = (resData?.data as Record<string, unknown>) || resData;
@@ -166,7 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // 5. 로그아웃 처리
   const logout = useCallback(async () => {
     try {
-      await apiCaller.post({ url: "/api/auth/logout" });
+      await apiCaller.post("/api/auth/logout");
     } catch {
       // ignore
     } finally {

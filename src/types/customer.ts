@@ -41,6 +41,18 @@ export interface CustomerUpdateRequest {
   summary?: string; // 수정할 고객 요약
 }
 
+export interface CustomerMemoResponse {
+  id: string;
+  customerId: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomerMemoRequest {
+  content: string;
+}
+
 export interface CustomerFilterParams {
   companyName?: string; // 특정 회사명 필터링
   teamId?: string; // 특정 소속 팀 ID 필터링 (UUID)

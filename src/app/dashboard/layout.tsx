@@ -11,9 +11,9 @@ export default function DashboardLayout({
 }) {
   return (
     <DashboardProvider>
-      <div className="min-h-screen bg-neutral-50 lg:flex">
+      <div className="min-h-screen bg-background text-foreground lg:flex">
         <Sidebar />
-        <div className="min-w-0 flex-1">{children}</div>
+        <div className="min-w-0 flex-1 px-5 py-10 lg:px-8">{children}</div>
       </div>
     </DashboardProvider>
   );
