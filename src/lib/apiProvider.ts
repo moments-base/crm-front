@@ -2,7 +2,7 @@ import axios, { type CreateAxiosDefaults } from "axios";
 import { getAuthToken } from "./authToken";
 
 const axiosConfig: CreateAxiosDefaults = {
-  baseURL: "/",
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "/",
   timeout: 15000,
   withCredentials: true,
   headers: {

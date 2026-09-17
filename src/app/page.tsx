@@ -11,7 +11,7 @@ import {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8FAFB] text-slate-800 selection:bg-[#224248] selection:text-white flex flex-col font-sans">
       <LandingHero />
       <LandingShowcase />
       <LandingFeatures />
