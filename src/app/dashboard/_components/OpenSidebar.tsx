@@ -25,12 +25,9 @@ export default function OpenSidebar({
           onClick={closeMobileSidebar}
           className="flex items-center gap-2.5 group"
         >
-          <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#224248] text-white shadow-xs group-hover:bg-[#1a3338] transition-colors">
-            <span className="text-sm font-black">M</span>
-          </div>
           <div className="flex items-center gap-1.5">
             <h2 className="font-sans text-[18px] font-extrabold tracking-tight text-[#224248]">
-              momentsBase
+              Moments Base
             </h2>
           </div>
         </Link>
@@ -84,15 +81,14 @@ export default function OpenSidebar({
                     href={item.href}
                     onClick={closeMobileSidebar}
                     className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-[13px] font-semibold transition-all ${active
-                        ? "bg-[#224248] text-white shadow-xs font-bold"
-                        : "text-slate-600 hover:bg-slate-100/80 hover:text-[#224248]"
+                      ? "bg-[#224248] text-white shadow-xs font-bold"
+                      : "text-slate-600 hover:bg-slate-100/80 hover:text-[#224248]"
                       }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${
-                          active ? "text-white" : "text-slate-400"
-                        }`}
+                        className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-400"
+                          }`}
                         strokeWidth={active ? 2.2 : 1.8}
                       />
                       <span className="truncate">{item.label}</span>

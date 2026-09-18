@@ -5,12 +5,7 @@
       <stop offset="100%" stop-color="#192a2d"/>
     </linearGradient>
   </defs>
-  <!-- Background Container -->
   <rect width="32" height="32" rx="7.5" fill="url(#mb-grad)"/>
-  
-  <!-- Modern 'M' Shape -->
   <path d="M7 23V9h4.5l4.5 7 4.5-7H25v14h-3.5v-8.5L17.2 14.8a2 2 0 0 1-2.4 0L10.5 14.5V23H7z" fill="#FFFFFF"/>
-  
-  <!-- Vibrant Accent Dot (Moments & Funnels Point) -->
   <circle cx="23.5" cy="8.5" r="2.5" fill="#44A1A4"/>
 </svg>

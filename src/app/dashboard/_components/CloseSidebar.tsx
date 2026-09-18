@@ -22,7 +22,7 @@ export default function CloseSidebar({
       <Link
         href="/dashboard/customers"
         onClick={closeMobileSidebar}
-        aria-label="momentsBase 홈"
+        aria-label="Moments Base"
         className="grid h-9 w-9 place-items-center rounded-xl bg-[#224248] text-white shadow-xs hover:bg-[#1a3338] transition-colors"
       >
         <span className="text-sm font-black">M</span>
@@ -45,7 +45,7 @@ export default function CloseSidebar({
               const Icon = item.icon;
               const active = Boolean(
                 item.href &&
-                  (pathname === item.href || pathname.startsWith(`${item.href}/`))
+                (pathname === item.href || pathname.startsWith(`${item.href}/`))
               );
 
               return (
@@ -55,16 +55,14 @@ export default function CloseSidebar({
                   onClick={closeMobileSidebar}
                   title={item.label}
                   aria-label={item.label}
-                  className={`grid h-9 w-9 place-items-center rounded-xl transition-all ${
-                    active
-                      ? "bg-[#224248] text-white shadow-xs"
-                      : "text-slate-400 hover:bg-slate-100 hover:text-[#224248]"
-                  }`}
+                  className={`grid h-9 w-9 place-items-center rounded-xl transition-all ${active
+                    ? "bg-[#224248] text-white shadow-xs"
+                    : "text-slate-400 hover:bg-slate-100 hover:text-[#224248]"
+                    }`}
                 >
                   <Icon
-                    className={`h-4 w-4 ${
-                      active ? "text-white" : "text-slate-400"
-                    }`}
+                    className={`h-4 w-4 ${active ? "text-white" : "text-slate-400"
+                      }`}
                     strokeWidth={active ? 2.2 : 1.8}
                   />
                 </Link>
