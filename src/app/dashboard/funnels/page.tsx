@@ -69,16 +69,16 @@ export default function CustomerFunnelsPage() {
     <div className="min-h-screen">
       <main className="mx-auto max-w-[1440px]">
         {/* Top Header */}
-        <header className="mb-6 flex items-center justify-between">
+        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-[24px] font-extrabold tracking-tight text-[#224248]">
+            <h1 className="text-xl font-extrabold tracking-tight text-[#224248] sm:text-[24px]">
               고객 퍼널
             </h1>
-            <p className="mt-1 text-[13px] text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
               고객 라이프사이클과 퍼널 단계를 관리하세요.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 self-end sm:self-auto">
             <button
               type="button"
               onClick={() => void loadFunnels()}

@@ -192,7 +192,7 @@ function MemoItem({
               {formatMemoDate(memo.updatedAt)}
               {memo.updatedAt !== memo.createdAt && " · 수정됨"}
             </time>
-            <div className="flex gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+            <div className="flex gap-1 opacity-100 sm:opacity-80 sm:group-hover:opacity-100 transition-opacity">
               <IconButton label="메모 수정" onClick={onEdit} disabled={disabled}>
                 <Pencil className="h-3.5 w-3.5" />
               </IconButton>

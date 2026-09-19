@@ -1,6 +1,6 @@
 import type { DragEvent } from "react";
 import type { SalePriority, SaleResponse } from "@/types/sale";
-import { CalendarDays, Check, FileText, MoreHorizontal } from "lucide-react";
+import { CalendarDays, Check, FileText } from "lucide-react";
 
 const PRIORITY_TAGS: Record<SalePriority, { label: string; className: string }> = {
   HIGH: { label: "높음", className: "bg-[#FF9A00]/15 text-[#b45309] border border-[#FF9A00]/30" },
@@ -50,23 +50,15 @@ export default function SaleCard({
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onClick={onOpen}
-      className={`group relative cursor-grab rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_rgba(34,66,72,0.055)] transition-all duration-200 hover:-translate-y-1 hover:border-[#325E6A]/40 hover:shadow-[0_8px_30px_rgba(34,66,72,0.1)] active:cursor-grabbing ${
+      className={`group relative cursor-pointer rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_4px_20px_rgba(34,66,72,0.055)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#325E6A]/40 hover:shadow-[0_8px_30px_rgba(34,66,72,0.1)] active:scale-[0.99] md:cursor-grab md:p-4 md:active:cursor-grabbing ${
         isDragging ? "opacity-30 scale-95" : ""
       }`}
     >
-      {/* Top Title & More Icon */}
+      {/* Top Title */}
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[14px] font-bold text-[#224248] leading-snug tracking-tight group-hover:text-[#325E6A] transition-colors">
+        <h3 className="text-[13px] sm:text-[14px] font-bold text-[#224248] leading-snug tracking-tight group-hover:text-[#325E6A] transition-colors">
           {sale.title}
         </h3>
-        <button
-          type="button"
-          aria-label={`${sale.title} 메뉴`}
-          onClick={(event) => event.stopPropagation()}
-          className="grid h-6 w-6 shrink-0 place-items-center rounded-lg text-slate-300 opacity-0 transition-opacity hover:bg-slate-100 hover:text-[#224248] group-hover:opacity-100"
-        >
-          <MoreHorizontal className="h-4 w-4" />
-        </button>
       </div>
 
       {/* Description / Summary Note */}
@@ -81,32 +73,32 @@ export default function SaleCard({
       )}
 
       {/* Middle Tag Badge & Avatar Row */}
-      <div className="mt-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {sale.amount > 0 ? (
-            <span className="rounded-lg bg-[#44A1A4]/15 px-2.5 py-1 text-[11px] font-bold text-[#224248] border border-[#44A1A4]/30">
+            <span className="rounded-lg bg-[#44A1A4]/15 px-2 py-0.5 text-[10px] font-bold text-[#224248] border border-[#44A1A4]/30 sm:px-2.5 sm:py-1 sm:text-[11px]">
               {formatCurrency(Number(sale.amount))}
             </span>
           ) : (
-            <span className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${priority.className}`}>
+            <span className={`rounded-lg px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-[11px] ${priority.className}`}>
               {priority.label}
             </span>
           )}
           {sale.customerAffiliation && (
-            <span className="truncate rounded-lg bg-[#325E6A]/10 px-2 py-0.5 text-[10px] font-semibold text-[#224248] border border-[#325E6A]/20 max-w-[100px]">
+            <span className="truncate rounded-lg bg-[#325E6A]/10 px-2 py-0.5 text-[10px] font-semibold text-[#224248] border border-[#325E6A]/20 max-w-[120px]">
               {sale.customerAffiliation}
             </span>
           )}
         </div>
 
         {/* Right: Avatar Circle + Customer Name */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span
             className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[10px] font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
           >
             {sale.customerName ? sale.customerName.slice(0, 1) : "영"}
           </span>
-          <span className="truncate text-xs font-semibold text-slate-700 max-w-[80px]">
+          <span className="truncate text-xs font-semibold text-slate-700 max-w-[90px]">
             {sale.customerName}
           </span>
         </div>

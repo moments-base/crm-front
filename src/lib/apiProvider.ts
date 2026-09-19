@@ -1,5 +1,5 @@
-import axios, { type CreateAxiosDefaults } from "axios";
-import { getAuthToken } from "./authToken";
+import axios, { AxiosError, InternalAxiosRequestConfig, type CreateAxiosDefaults } from "axios";
+import { getAuthToken, removeAuthToken, setAuthToken } from "./authToken";
 
 const axiosConfig: CreateAxiosDefaults = {
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "/",
@@ -12,9 +12,6 @@ const axiosConfig: CreateAxiosDefaults = {
 
 export const apiInstance = axios.create(axiosConfig);
 
-// 갱신 요청에는 만료된 access token과 일반 API 인터셉터를 적용하지 않는다.
-export const refreshInstance = axios.create(axiosConfig);
-
 apiInstance.interceptors.request.use((config) => {
   const token = getAuthToken();
 
@@ -24,3 +21,94 @@ apiInstance.interceptors.request.use((config) => {
 
   return config;
 });
+
+type RetryableRequest = InternalAxiosRequestConfig & { _retry?: boolean };
+
+apiInstance.interceptors.response.use(
+  (response) => {
+    const authHeader = response.headers.authorization as string | undefined;
+
+    if (authHeader) {
+      setAuthToken(authHeader);
+    }
+
+    return response;
+  },
+
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryableRequest | undefined;
+    const status = error.response?.status ?? error.status;
+
+    if (status === 403) {
+      removeAuthToken();
+      if (typeof window !== "undefined") {
+        window.location.href = "/login";
+      }
+      return Promise.reject(error);
+    }
+
+    if (status === 401 && originalRequest && !originalRequest._retry) {
+      if (originalRequest.url?.includes("/api/auth/refresh")) {
+        removeAuthToken();
+        return Promise.reject(error);
+      }
+
+      originalRequest._retry = true;
+
+      try {
+        const newToken = await getNewToken();
+
+        if (originalRequest.headers) {
+          if (typeof originalRequest.headers.set === "function") {
+            originalRequest.headers.set("Authorization", `Bearer ${newToken}`);
+          } else {
+            originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          }
+        }
+
+        return apiInstance(originalRequest);
+      } catch (refreshError) {
+        removeAuthToken();
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+        return Promise.reject(refreshError);
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+let refreshPromise: Promise<string> | null = null;
+
+async function getNewToken(): Promise<string> {
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      const refreshInstance = axios.create(axiosConfig);
+      try {
+        const refreshResponse = await refreshInstance.post<Record<string, unknown>>(
+          "/api/auth/refresh",
+          {}
+        );
+        const rawToken = (refreshResponse.headers.authorization as string | undefined)
+          ?.replace(/^Bearer\s+/i, "")
+          .trim();
+
+        if (!rawToken) {
+          throw new Error("토큰 재발급 응답에 새 토큰이 존재하지 않습니다.");
+        }
+
+        setAuthToken(rawToken);
+        return rawToken;
+      } catch (err) {
+        removeAuthToken();
+        throw err;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+
+  return refreshPromise;
+}

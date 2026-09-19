@@ -105,12 +105,12 @@ export default function CustomerFunnelFormPanel({
         onClick={onClose}
         className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px]"
       />
-      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[#224248]/15 bg-white shadow-2xl">
+      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full sm:max-w-md flex-col border-l border-[#224248]/15 bg-white shadow-2xl">
         {/* Header */}
-        <header className="flex items-start justify-between border-b border-[#224248]/10 px-6 py-5">
+        <header className="flex items-start justify-between border-b border-[#224248]/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="text-[10px] font-bold tracking-wider text-[#325E6A]">CUSTOMER FUNNEL</p>
-            <h2 className="mt-1 text-lg font-bold text-[#224248]">
+            <h2 className="mt-0.5 text-base font-bold text-[#224248] sm:mt-1 sm:text-lg">
               {funnel ? "고객 퍼널 상세 및 수정" : "새 고객 퍼널 등록"}
             </h2>
           </div>
@@ -125,10 +125,10 @@ export default function CustomerFunnelFormPanel({
         </header>
 
         <form onSubmit={submit} className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
+          <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:space-y-5 sm:px-6 sm:py-6">
             {/* Customer Profile Banner Card */}
             {(funnel || selectedCustomer) && (
-              <div className="flex items-center gap-3 rounded-2xl border border-[#325E6A]/15 bg-[#325E6A]/5 p-3.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#325E6A]/15 bg-[#325E6A]/5 p-3 sm:p-3.5">
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
                 >
@@ -195,7 +195,7 @@ export default function CustomerFunnelFormPanel({
             </Field>
 
             {/* Status & Priority */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="퍼널 단계" required icon={Layers}>
                 <select
                   value={status}
@@ -244,7 +244,7 @@ export default function CustomerFunnelFormPanel({
           </div>
 
           {/* Footer */}
-          <footer className="flex items-center gap-2 border-t border-[#224248]/10 px-6 py-4">
+          <footer className="flex items-center gap-2 border-t border-[#224248]/10 px-5 py-3.5 sm:px-6 sm:py-4">
             {funnel && (
               <button
                 type="button"

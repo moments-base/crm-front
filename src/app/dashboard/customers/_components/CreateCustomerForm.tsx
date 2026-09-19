@@ -29,13 +29,13 @@ export default function CreateCustomerForm({
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-customer-title"
-        className="w-full max-w-md overflow-hidden rounded-2xl border border-[#224248]/15 bg-white text-slate-800 shadow-2xl transition-all"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#224248]/15 bg-white text-slate-800 shadow-2xl transition-all"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="flex items-start justify-between border-b border-[#224248]/10 px-6 py-5">
+        <header className="flex items-start justify-between border-b border-[#224248]/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="text-[10px] font-bold tracking-wider text-[#325E6A]">CUSTOMER REGISTRATION</p>
-            <h2 id="create-customer-title" className="mt-1 text-lg font-bold text-[#224248]">
+            <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-[#224248] sm:mt-1 sm:text-lg">
               새 고객 등록
             </h2>
           </div>
@@ -54,54 +54,56 @@ export default function CreateCustomerForm({
             event.preventDefault();
             void createCustomer();
           }}
-          className="space-y-4 px-6 py-6"
+          className="flex flex-1 flex-col overflow-hidden"
         >
-          <Field
-            label="고객명"
-            value={form.name}
-            onChange={(value) => updateForm("name", value)}
-            placeholder="예: 홍길동"
-            required
-          />
-
-          <Field
-            label="소속 / 회사"
-            value={form.affiliation || ""}
-            onChange={(value) => updateForm("affiliation", value)}
-            placeholder="예: 주식회사 모먼트"
-          />
-
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-5 sm:space-y-4 sm:px-6 sm:py-6">
             <Field
-              label="이메일"
-              type="email"
-              value={form.email || ""}
-              onChange={(value) => updateForm("email", value)}
-              placeholder="user@example.com"
+              label="고객명"
+              value={form.name}
+              onChange={(value) => updateForm("name", value)}
+              placeholder="예: 홍길동"
+              required
             />
+
             <Field
-              label="연락처"
-              type="tel"
-              value={form.phoneNumber || ""}
-              onChange={(value) => updateForm("phoneNumber", value)}
-              placeholder="010-1234-5678"
+              label="소속 / 회사"
+              value={form.affiliation || ""}
+              onChange={(value) => updateForm("affiliation", value)}
+              placeholder="예: 주식회사 모먼트"
             />
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field
+                label="이메일"
+                type="email"
+                value={form.email || ""}
+                onChange={(value) => updateForm("email", value)}
+                placeholder="user@example.com"
+              />
+              <Field
+                label="연락처"
+                type="tel"
+                value={form.phoneNumber || ""}
+                onChange={(value) => updateForm("phoneNumber", value)}
+                placeholder="010-1234-5678"
+              />
+            </div>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-[#224248]">
+                고객 메모 / 요약
+              </span>
+              <textarea
+                value={form.summary || ""}
+                onChange={(event) => updateForm("summary", event.target.value)}
+                rows={3}
+                placeholder="고객의 특징이나 첫 상담 메모를 입력하세요."
+                className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+              />
+            </label>
           </div>
 
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-[#224248]">
-              고객 메모 / 요약
-            </span>
-            <textarea
-              value={form.summary || ""}
-              onChange={(event) => updateForm("summary", event.target.value)}
-              rows={3}
-              placeholder="고객의 특징이나 첫 상담 메모를 입력하세요."
-              className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
-            />
-          </label>
-
-          <div className="flex items-center justify-end gap-2 border-t border-[#224248]/10 pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-[#224248]/10 px-5 py-3.5 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={() => setOpenCreateForm(false)}

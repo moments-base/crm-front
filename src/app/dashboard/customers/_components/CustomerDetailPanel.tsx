@@ -68,12 +68,12 @@ export default function CustomerDetailPanel({
       />
       <aside
         aria-label="고객 상세 정보"
-        className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[#224248]/15 bg-white shadow-2xl"
+        className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full sm:max-w-md flex-col border-l border-[#224248]/15 bg-white shadow-2xl"
       >
-        <header className="flex items-start justify-between border-b border-[#224248]/10 px-6 py-5">
+        <header className="flex items-start justify-between border-b border-[#224248]/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="text-[10px] font-bold tracking-wider text-[#325E6A]">CUSTOMER DETAILS</p>
-            <h2 className="mt-1 text-lg font-bold text-[#224248]">
+            <h2 className="mt-0.5 text-base font-bold text-[#224248] sm:mt-1 sm:text-lg">
               {customer?.name || "고객 정보"}
             </h2>
           </div>
@@ -87,11 +87,11 @@ export default function CustomerDetailPanel({
           </button>
         </header>
 
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
           {isLoading && <CustomerDetailSkeleton />}
 
           {!isLoading && customer && (
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               <form
                 className="space-y-5"
                 onSubmit={async (event) => {
