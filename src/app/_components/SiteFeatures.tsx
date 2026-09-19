@@ -11,10 +11,10 @@ export function SiteFeatures() {
             <Layers className="w-3 h-3" />
             Core Features
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#224248] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#224248] tracking-tight break-keep">
             B2B 세일즈 관리를 위한 3가지 핵심 기능
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
+          <p className="text-xs sm:text-sm text-slate-600 font-normal break-keep">
             영업 기회 추적부터 고객 상태 분류, 미팅 메모 기록까지 실제 업무에 필요한 기능만을 제공합니다.
           </p>
         </div>

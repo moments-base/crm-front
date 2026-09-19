@@ -11,16 +11,14 @@ export function LandingHero() {
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[300px] h-[200px] bg-[#224248]/10 blur-[90px] pointer-events-none -z-10 rounded-full" />
 
       {/* Main Headline */}
-      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-black leading-[1.18]">
-        리드가 충성 고객으로 성장하는<br className="hidden sm:inline" />
-        <span className="text-primary">
-          모든 세일즈 여정
-        </span>
-        을 한눈에.
+      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-black leading-[1.18] break-keep">
+        리드가 충성 고객으로 성장하는{' '}
+        <br className="hidden sm:inline" />
+        <span className="text-primary">모든 세일즈 여정</span>을 한눈에.
       </h1>
 
       {/* Description */}
-      <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
+      <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
         복잡하고 무거운 CRM은 이제 그만. 영업 파이프라인과 고객 생애주기를 관리하고, 전환율과 정체 병목을 실시간으로 진단하세요.
       </p>
 

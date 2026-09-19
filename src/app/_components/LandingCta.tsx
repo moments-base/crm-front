@@ -19,12 +19,13 @@ export function LandingCta() {
           지금 시작하여 세일즈 파이프라인을 체계화하세요
         </div>
 
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-          지금 바로 당신의 비즈니스 퍼널을<br className="hidden sm:inline" />
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight break-keep">
+          지금 바로 당신의 비즈니스 퍼널을{' '}
+          <br className="hidden sm:inline" />
           가장 직관적으로 관리해 보세요.
         </h2>
 
-        <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-xl mx-auto leading-relaxed break-keep">
           카드 이동, 고객 전환, 병목 진단까지 복잡한 설정 없이 브라우저에서 바로 경험할 수 있습니다.
         </p>
 
