@@ -39,6 +39,12 @@ export const metadata: Metadata = {
     telephone: false,
   },
   manifest: "/site.webmanifest",
+  alternates: {
+    canonical: siteUrl,
+    types: {
+      "application/rss+xml": `${siteUrl}/rss.xml`,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
