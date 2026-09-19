@@ -22,11 +22,8 @@ export default function LoginPage() {
         <div className="w-full max-w-md bg-white border border-neutral-200/80 rounded-2xl p-8 sm:p-10 shadow-sm relative overflow-hidden">
           {/* Header Brand */}
           <div className="flex flex-col items-center text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-lg font-semibold shadow-xs mb-4">
-              M
-            </div>
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
-              momentsBase 로그인
+              Moments Base
             </h1>
             <p className="text-xs text-neutral-500 mt-1.5 max-w-xs">
               영업 파이프라인과 고객 생애주기를 한곳에서 관리하세요.

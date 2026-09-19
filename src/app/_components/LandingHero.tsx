@@ -27,7 +27,7 @@ export function LandingHero() {
       {/* Call to Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
         <Link
-          href="/dashboard/sales"
+          href="/dashboard"
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
         >
           <span>시작하기</span>

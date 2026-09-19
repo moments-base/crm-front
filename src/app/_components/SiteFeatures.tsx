@@ -1,8 +1,8 @@
 "use client";
 
-import { Kanban, Users, Contact, Layers, ArrowUpRight } from "lucide-react";
+import { Kanban, Users, Contact, Layers } from "lucide-react";
 
-export function LandingFeatures() {
+export function SiteFeatures() {
   return (
     <section id="features" className="py-24 border-t border-[#224248]/10 bg-white">
       <div className="max-w-6xl mx-auto px-6 space-y-16">
