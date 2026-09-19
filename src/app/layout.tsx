@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "momentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
-    template: "%s | momentsBase",
+    default: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    template: "%s | MomentsBase",
   },
   description:
     "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     "세일즈 관리",
     "영업 기회",
     "고객 생애주기",
-    "momentsBase",
+    "MomentsBase",
     "파이프라인 관리",
   ],
-  authors: [{ name: "momentsBase Team" }],
-  creator: "momentsBase",
-  publisher: "momentsBase",
+  authors: [{ name: "MomentsBase Team" }],
+  creator: "MomentsBase",
+  publisher: "MomentsBase",
   formatDetection: {
     email: false,
     address: false,
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: siteUrl,
-    siteName: "momentsBase",
-    title: "momentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    siteName: "MomentsBase",
+    title: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
     description:
       "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
   },
@@ -63,6 +63,12 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: "iYcab9CU5V36YICWr2lz1qwPm4TrjaRlXHW1pi9JbVQ",
+    other: {
+      "naver-site-verification": "64ee4c8ecf7934c90e8d08d642e7c5c5e307e39e",
     },
   },
 };
