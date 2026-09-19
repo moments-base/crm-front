@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
-import { LandingFooter, SiteHeader } from "./_components";
+import { SiteFooter, SiteHeader } from "./_components";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
 
@@ -98,7 +98,7 @@ export default function RootLayout({
         <AuthProvider>
           <SiteHeader />
           {children}
-          <LandingFooter />
+          <SiteFooter />
         </AuthProvider>
       </body>
     </html>

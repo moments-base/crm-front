@@ -71,6 +71,25 @@ export default function LoginPage() {
             <GoogleSignInButton handleGoogleLogin={handleGoogleLogin} />
           </div>
 
+          {/* Terms & Privacy Note */}
+          <p className="mt-6 text-center text-xs text-neutral-400 leading-relaxed">
+            로그인 시 Moments Base의{" "}
+            <Link
+              href="/terms"
+              className="text-neutral-600 underline hover:text-neutral-900 transition-colors"
+            >
+              이용약관
+            </Link>{" "}
+            및{" "}
+            <Link
+              href="/privacy"
+              className="text-neutral-600 underline hover:text-neutral-900 transition-colors"
+            >
+              개인정보 처리방침
+            </Link>
+            에 동의하는 것으로 간주됩니다.
+          </p>
+
           {/* Security Note */}
           <div className="hidden">
             <ShieldCheck className="w-3.5 h-3.5" />

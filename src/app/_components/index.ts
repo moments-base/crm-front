@@ -1,5 +1,5 @@
 export { SiteHeader } from "./SiteHeader";
 export { LandingHero } from "./LandingHero";
-export { SiteFeatures as LandingFeatures } from "./SiteFeatures";
+export { LandingFeatures } from "./LandingFeatures";
 export { LandingCta } from "./LandingCta";
-export { LandingFooter } from "./LandingFooter";
+export { SiteFooter } from "./SiteFooter";
