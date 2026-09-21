@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export function LandingCta() {
+
+  const { isAuthenticated } = useAuth();
   return (
     <section id="cta" className="relative py-24 px-6 bg-[#F8FAFB] border-t border-[#224248]/10 overflow-hidden">
       {/* Background Ambient Glow (Hero와 동일) */}
@@ -31,7 +34,7 @@ export function LandingCta() {
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <Link
-            href="/dashboard/sales"
+            href={isAuthenticated ? "/dashboard/customers" : "/login"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-[#FF9A00] hover:bg-[#e68b00] transition-all shadow-md shadow-[#FF9A00]/25 group"
           >
             <span>지금 시작하기</span>

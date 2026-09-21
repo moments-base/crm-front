@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, TrendingUp } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export function LandingHero() {
+
+  const { isAuthenticated } = useAuth();
+
   return (
     <section className="relative min-h-[calc(100dvh-4.5rem)] flex flex-col justify-center items-center py-16 px-6 max-w-5xl mx-auto text-center space-y-8 overflow-hidden">
       {/* Background Ambient Glow */}
@@ -25,7 +29,7 @@ export function LandingHero() {
       {/* Call to Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
         <Link
-          href="/dashboard"
+          href={isAuthenticated ? "/dashboard/customers" : "/login"}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
         >
           <span>시작하기</span>

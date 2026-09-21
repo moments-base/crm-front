@@ -66,7 +66,7 @@ export function SiteHeader() {
               </div>
 
               <Link
-                href="/dashboard"
+                href="/dashboard/customers"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
               >
                 <span>대시보드</span>
@@ -84,7 +84,7 @@ export function SiteHeader() {
           ) : (
             <>
               <Link
-                href="/dashboard"
+                href="/login"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
               >
                 <span>시작하기</span>
