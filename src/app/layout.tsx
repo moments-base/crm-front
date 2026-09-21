@@ -53,12 +53,21 @@ export const metadata: Metadata = {
     title: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
     description:
       "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
+    images: [
+      {
+        url: "/service.png",
+        width: 1200,
+        height: 630,
+        alt: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "momentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    title: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
     description:
       "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
+    images: ["/service.png"],
   },
   robots: {
     index: true,
