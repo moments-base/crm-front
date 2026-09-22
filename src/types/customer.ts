@@ -14,6 +14,12 @@ export interface CustomerListResponse {
   createdAt: string; // LocalDateTime ISO 문자열
 }
 
+export interface CustomerDetailAiSummaryResponse {
+  aiSummaryKeyNeeds?: string;
+  aiSummaryProgress?: string;
+  aiSummaryNextAction?: string;
+}
+
 export interface CustomerResponse {
   id: string; // UUID
   name: string; // 고객/담당자 이름 (예: "홍길동")
@@ -21,6 +27,7 @@ export interface CustomerResponse {
   email?: string; // 이메일 주소 (예: "gildong@nextsoft.com")
   phoneNumber?: string; // 휴대전화 번호 (예: "010-1234-5678")
   summary?: string; // 고객 요약
+  aiSummary?: CustomerDetailAiSummaryResponse | null; // AI 요약 정보
   createdAt: string; // 생성일시 (ISO 8601)
   updatedAt: string; // 수정일시 (ISO 8601)
 }

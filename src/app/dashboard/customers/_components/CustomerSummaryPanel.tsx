@@ -11,12 +11,11 @@ import {
   Clock,
   ChevronLeft,
   ChevronRight,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 import type { CustomerResponse } from "@/types/customer";
 import { useCustomerAiSummary } from "../_hook/useCustomerAiSummary";
-
-
 
 interface CustomerSummaryPanelProps {
   customer: CustomerResponse;
@@ -38,12 +37,19 @@ export default function CustomerSummaryPanel({
   } = useCustomerAiSummary(customer.id);
 
   const [selectedHistoryIndex, setSelectedHistoryIndex] = useState<number>(0);
-  const currentSummary = summaries[selectedHistoryIndex] || latestSummary;
+  const fallbackSummary = customer.aiSummary
+    ? {
+      keyNeeds: customer.aiSummary.aiSummaryKeyNeeds,
+      progress: customer.aiSummary.aiSummaryProgress,
+      nextAction: customer.aiSummary.aiSummaryNextAction,
+    }
+    : null;
+  const currentSummary = summaries[selectedHistoryIndex] || latestSummary || fallbackSummary;
 
   return (
     <aside
       aria-label="AI 고객 요약"
-      className="animate-slideLeft flex w-80 sm:w-96 flex-col border-l border-primary/15 bg-background shadow-2xl"
+      className="fixed inset-0 z-[60] flex h-full w-full flex-col bg-background animate-fadeIn sm:static sm:z-auto sm:w-96 sm:animate-slideLeft sm:border-l sm:border-primary/15 sm:shadow-2xl"
     >
       {/* Header */}
       <header className="flex items-center justify-between border-b border-primary/10 bg-white px-5 py-4 sm:px-6 sm:py-5">
@@ -66,18 +72,28 @@ export default function CustomerSummaryPanel({
             </h2>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedHistoryIndex(0);
-            void generateSummary();
-          }}
-          disabled={isGenerating}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:opacity-50"
-        >
-          <RefreshCw className={`h-3 w-3 ${isGenerating ? "animate-spin" : ""}`} />
-          {isGenerating ? "분석 중..." : "AI 새로고침"}
-        </button>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedHistoryIndex(0);
+              void generateSummary();
+            }}
+            disabled={isGenerating}
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3 w-3 ${isGenerating ? "animate-spin" : ""}`} />
+            {isGenerating ? "분석 중..." : "AI 새로고침"}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="요약 닫기"
+            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </header>
 
       {/* Main Body */}
@@ -216,50 +232,50 @@ export default function CustomerSummaryPanel({
           )}
 
           {/* Bottom History Carousel / Controller */}
-        {summaries.length > 1 && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-sub/15 bg-sub/5 p-2 text-xs">
-            {/* Left Button: Newer / Latest */}
-            <button
-              type="button"
-              onClick={() =>
-                setSelectedHistoryIndex((prev) => Math.max(0, prev - 1))
-              }
-              disabled={selectedHistoryIndex <= 0}
-              aria-label="최신(이전) 요약"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-primary/15 bg-white px-2.5 text-[11px] font-semibold text-primary shadow-2xs hover:bg-slate-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
-            >
-              <ChevronLeft className="h-3.5 w-3.5 text-sub" />
-              <span>최신</span>
-            </button>
+          {summaries.length > 1 && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-sub/15 bg-sub/5 p-2 text-xs">
+              {/* Left Button: Newer / Latest */}
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedHistoryIndex((prev) => Math.max(0, prev - 1))
+                }
+                disabled={selectedHistoryIndex <= 0}
+                aria-label="최신(이전) 요약"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-primary/15 bg-white px-2.5 text-[11px] font-semibold text-primary shadow-2xs hover:bg-slate-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
+              >
+                <ChevronLeft className="h-3.5 w-3.5 text-sub" />
+                <span>최신</span>
+              </button>
 
-            <div className="flex flex-col items-center text-center">
-              <span className="font-bold text-primary text-xs">
-                {selectedHistoryIndex === 0
-                  ? "최신 요약"
-                  : `히스토리 #${summaries.length - selectedHistoryIndex}`}
-                <span className="ml-1 text-[11px] font-normal text-sub/70">
-                  ({selectedHistoryIndex + 1}/{summaries.length})
+              <div className="flex flex-col items-center text-center">
+                <span className="font-bold text-primary text-xs">
+                  {selectedHistoryIndex === 0
+                    ? "최신 요약"
+                    : `히스토리 #${summaries.length - selectedHistoryIndex}`}
+                  <span className="ml-1 text-[11px] font-normal text-sub/70">
+                    ({selectedHistoryIndex + 1}/{summaries.length})
+                  </span>
                 </span>
-              </span>
-            </div>
+              </div>
 
-            {/* Right Button: Older / Past */}
-            <button
-              type="button"
-              onClick={() =>
-                setSelectedHistoryIndex((prev) =>
-                  Math.min(summaries.length - 1, prev + 1)
-                )
-              }
-              disabled={selectedHistoryIndex >= summaries.length - 1}
-              aria-label="과거(다음) 요약"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-primary/15 bg-white px-2.5 text-[11px] font-semibold text-primary shadow-2xs hover:bg-slate-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
-            >
-              <span>과거</span>
-              <ChevronRight className="h-3.5 w-3.5 text-sub" />
-            </button>
-          </div>
-        )}
+              {/* Right Button: Older / Past */}
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedHistoryIndex((prev) =>
+                    Math.min(summaries.length - 1, prev + 1)
+                  )
+                }
+                disabled={selectedHistoryIndex >= summaries.length - 1}
+                aria-label="과거(다음) 요약"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-primary/15 bg-white px-2.5 text-[11px] font-semibold text-primary shadow-2xs hover:bg-slate-50 disabled:opacity-30 disabled:hover:bg-white transition-colors"
+              >
+                <span>과거</span>
+                <ChevronRight className="h-3.5 w-3.5 text-sub" />
+              </button>
+            </div>
+          )}
         </footer>
       )}
     </aside>

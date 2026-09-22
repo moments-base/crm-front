@@ -73,7 +73,7 @@ export default function SalesPage() {
             <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
               영업
             </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
+            <p className="mt-0.5 text-xs text-sub sm:mt-1 sm:text-[13px]">
               영업 기회와 진행 단계를 관리하세요.
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function SalesPage() {
               onClick={() => void loadSales()}
               disabled={isLoading}
               aria-label="영업 기회 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-primary/15 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             </button>
@@ -106,7 +106,7 @@ export default function SalesPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="영업 기회 검색"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+              className="h-9 w-full rounded-xl border border-primary/15 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
             />
           </label>
         </div>

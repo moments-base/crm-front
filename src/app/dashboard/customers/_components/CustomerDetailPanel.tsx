@@ -3,9 +3,10 @@
 import { useState } from "react";
 import {
   Building2,
-  CalendarDays,
+  ChevronRight,
   Mail,
   Phone,
+  Sparkles,
   Trash2,
   UserRound,
   X,
@@ -16,23 +17,6 @@ import { useCustomersDetail } from "../_hook/useCustomerDetail";
 import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
 import { useDeleteCustomer } from "../_hook/useDeleteCustomer";
 import CharactorButton from "@/app/_components/CharactorButton";
-
-const AVATAR_COLORS = [
-  "bg-primary text-white",
-  "bg-sub text-white",
-  "bg-accent text-white",
-  "bg-highlight text-white",
-  "bg-teal-700 text-white",
-  "bg-amber-700 text-white",
-];
-
-function getAvatarColor(name: string) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
 
 interface CustomerDetailPanelProps {
   customerId: string;
@@ -87,65 +71,55 @@ export default function CustomerDetailPanel({
           aria-label="고객 상세 정보"
           className="pointer-events-auto animate-slideLeft flex w-full sm:max-w-md flex-col border-l border-primary/15 bg-white shadow-2xl"
         >
-        <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
-          <div>
-            <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER DETAILS</p>
-            <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
-              {customer?.name || "고객 정보"}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="닫기"
-            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </header>
-
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
-          {isLoading && <CustomerDetailSkeleton />}
+          {isLoading && (
+            <div className="p-6">
+              <CustomerDetailSkeleton />
+            </div>
+          )}
 
           {!isLoading && customer && (
-            <div className="space-y-5 sm:space-y-6">
-              <form
-                className="space-y-5"
-                onSubmit={async (event) => {
-                  event.preventDefault();
-                  const data = new FormData(event.currentTarget);
-                  const saved = await updateCustomer({
-                    name: String(data.get("name") || "").trim(),
-                    affiliation: String(data.get("affiliation") || "").trim(),
-                    email: String(data.get("email") || "").trim(),
-                    phoneNumber: String(data.get("phoneNumber") || "").trim(),
-                    summary: customer.summary,
-                  });
-                  if (saved) onUpdated();
-                }}
-              >
-                {/* Profile Avatar Card */}
-                <div className="flex items-center gap-3.5 pt-3">
-                  <span
-                    className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-base font-bold shadow-xs ring-2 ring-white ${getAvatarColor(
-                      customer.name || "고객"
-                    )}`}
-                  >
-                    {customer.name ? customer.name.slice(0, 1) : "고"}
-                  </span>
-                  <div className="min-w-0 flex-1">
+            <form
+              className="flex h-full flex-col overflow-hidden"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+                const saved = await updateCustomer({
+                  name: String(data.get("name") || "").trim(),
+                  affiliation: String(data.get("affiliation") || "").trim(),
+                  email: String(data.get("email") || "").trim(),
+                  phoneNumber: String(data.get("phoneNumber") || "").trim(),
+                  summary: customer.summary,
+                });
+                if (saved) onUpdated();
+              }}
+            >
+              <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
+                <div className="flex-1 mr-2">
+                  <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER DETAILS</p>
+                  <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
                     <input
                       name="name"
                       required
                       defaultValue={customer.name}
-                      aria-label="이름"
-                      className="h-8 w-full rounded-lg border border-transparent bg-transparent px-1.5 text-base font-bold text-primary outline-none hover:border-slate-200 focus:border-accent focus:bg-white"
+                      aria-label="고객명"
+                      placeholder="고객명을 입력하세요"
+                      className="h-8 w-full rounded-lg border border-transparent bg-transparent px-1.5 text-base font-bold text-primary outline-none hover:border-slate-200 focus:border-accent focus:bg-white transition-colors"
                     />
-                    <p className="px-1.5 text-xs text-slate-500">
-                      고객명을 바로 수정할 수 있습니다.
-                    </p>
-                  </div>
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="닫기"
+                  className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors shrink-0"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </header>
 
+              <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6 space-y-5 sm:space-y-6">
+                {/* Profile Avatar Card */}
+                <div className="flex items-center gap-3.5 pt-1">
                   <CharactorButton
                     label={isSummaryOpen ? "요약 닫기" : "요약 확인하기"}
                     width={64}
@@ -175,15 +149,6 @@ export default function CustomerDetailPanel({
                     name="phoneNumber"
                     type="tel"
                     defaultValue={customer.phoneNumber}
-                  />
-                  <DetailRow
-                    icon={CalendarDays}
-                    label="등록일"
-                    value={new Date(customer.createdAt).toLocaleDateString("ko-KR", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
                   />
                 </div>
 
@@ -216,22 +181,17 @@ export default function CustomerDetailPanel({
                         : "고객 정보 저장"}
                   </button>
                 </div>
-              </form>
 
-              {/* Memo Section */}
-              <div className="border-t border-primary/10 pt-5">
-                <CustomerMemoSection customerId={customer.id} />
+                {/* Memo Section */}
+                <div className="border-t border-primary/10 pt-5">
+                  <CustomerMemoSection customerId={customer.id} />
+                </div>
               </div>
-
-              <p className="break-all text-[11px] font-mono text-sub/60">
-                고객 식별자: #{customer.id.slice(0, 8).toUpperCase()}
-              </p>
-            </div>
+            </form>
           )}
-        </div>
-      </aside>
-    </div>
-  </>
+        </aside>
+      </div>
+    </>
   );
 }
 
@@ -258,24 +218,6 @@ function FieldRow({ icon: Icon, label, name, defaultValue, type = "text" }: Fiel
         className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
       />
     </label>
-  );
-}
-
-interface DetailRowProps {
-  icon: typeof UserRound;
-  label: string;
-  value?: string;
-}
-
-function DetailRow({ icon: Icon, label, value }: DetailRowProps) {
-  return (
-    <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-xs">
-      <span className="flex items-center gap-1.5 font-semibold text-sub">
-        <Icon className="h-3.5 w-3.5 text-accent" />
-        {label}
-      </span>
-      <span className="font-bold text-primary">{value || "-"}</span>
-    </div>
   );
 }
 
