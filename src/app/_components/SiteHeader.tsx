@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, LogIn, LogOut, User } from "lucide-react";
+import { ArrowRight, LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 interface ItemsType {
@@ -50,16 +50,12 @@ export function SiteHeader() {
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/5 border border-primary/15 text-xs">
-                {user?.picture ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={user.picture}
-                    alt={user.name}
-                    className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
-                  />
-                ) : (
-                  <User className="w-3.5 h-3.5 text-[#325E6A]" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={"/charator.png"}
+                  alt={user?.name || "사용자"}
+                  className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
+                />
                 <span className="font-semibold text-primary max-w-[120px] truncate">
                   {user?.name || user?.email}
                 </span>
@@ -67,7 +63,7 @@ export function SiteHeader() {
 
               <Link
                 href="/dashboard/customers"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
                 <span>대시보드</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -85,7 +81,7 @@ export function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#224248] hover:bg-[#1a3338] transition-all shadow-md shadow-[#224248]/20 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
                 <span>시작하기</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

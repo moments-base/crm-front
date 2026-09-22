@@ -23,12 +23,12 @@ export default function Sidebar() {
           <button
             type="button"
             onClick={() => setIsMobileOpen(true)}
-            className="grid h-9 w-9 place-items-center rounded-xl text-slate-700 hover:bg-slate-100 hover:text-[#224248] transition-colors"
+            className="grid h-9 w-9 place-items-center rounded-xl text-slate-700 hover:bg-slate-100 hover:text-primary transition-colors"
             aria-label="사이드바 열기"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="text-base font-extrabold tracking-tight text-[#224248]">
+          <span className="text-base font-extrabold tracking-tight text-primary">
             Moments Base
           </span>
         </div>

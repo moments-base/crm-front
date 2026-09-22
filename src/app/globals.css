@@ -8,6 +8,15 @@
   --primary: #224248;
   --primary-foreground: #ffffff;
 
+  --sub: #325e6a;
+  --sub-foreground: #ffffff;
+
+  --accent: #44a1a4;
+  --accent-foreground: #ffffff;
+
+  --highlight: #ff9a00;
+  --highlight-foreground: #ffffff;
+
   --brand-deep: #224248;
   --brand-teal: #325e6a;
   --brand-cyan: #44a1a4;
@@ -17,8 +26,26 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
+  --color-sub: var(--sub);
+  --color-sub-foreground: var(--sub-foreground);
+
+  --color-secondary: var(--sub);
+  --color-secondary-foreground: var(--sub-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-amber: var(--brand-amber);
 }
 
 /* Minimalist Pretendard typography */
@@ -85,6 +112,15 @@ body {
   }
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out forwards;
 }
@@ -99,6 +135,10 @@ body {
 
 .animate-slideRight {
   animation: slideRight 0.2s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 2.4s ease-in-out infinite;
 }
 
 /* Minimalist scrollbars */

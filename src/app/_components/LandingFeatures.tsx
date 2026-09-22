@@ -4,14 +4,14 @@ import { Kanban, Users, Contact, Layers } from "lucide-react";
 
 export function LandingFeatures() {
   return (
-    <section id="features" className="py-24 border-t border-[#224248]/10 bg-white">
+    <section id="features" className="py-24 border-t border-primary/10 bg-white">
       <div className="max-w-6xl mx-auto px-6 space-y-16">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#224248]/5 text-[#325E6A] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-sub text-xs font-bold uppercase tracking-wider">
             <Layers className="w-3 h-3" />
             Core Features
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#224248] tracking-tight break-keep">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight break-keep">
             B2B 세일즈 관리를 위한 3가지 핵심 기능
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-normal break-keep">
@@ -21,12 +21,12 @@ export function LandingFeatures() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Feature 1 */}
-          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#224248]/30 hover:shadow-lg hover:shadow-[#224248]/5 transition-all space-y-5 group">
-            <div className="w-12 h-12 rounded-xl bg-[#224248] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all space-y-5 group">
+            <div className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
               <Kanban className="w-6 h-6" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-[#224248]">
+              <h3 className="text-lg font-bold text-primary">
                 영업 파이프라인 관리
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -36,12 +36,12 @@ export function LandingFeatures() {
           </div>
 
           {/* Feature 2 */}
-          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#224248]/30 hover:shadow-lg hover:shadow-[#224248]/5 transition-all space-y-5 group">
-            <div className="w-12 h-12 rounded-xl bg-[#325E6A] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all space-y-5 group">
+            <div className="w-12 h-12 rounded-xl bg-sub text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
               <Users className="w-6 h-6" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-[#224248]">
+              <h3 className="text-lg font-bold text-primary">
                 고객 퍼널 관리
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -51,12 +51,12 @@ export function LandingFeatures() {
           </div>
 
           {/* Feature 3 */}
-          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#224248]/30 hover:shadow-lg hover:shadow-[#224248]/5 transition-all space-y-5 group">
-            <div className="w-12 h-12 rounded-xl bg-[#44A1A4] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <div className="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all space-y-5 group">
+            <div className="w-12 h-12 rounded-xl bg-accent text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
               <Contact className="w-6 h-6" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-[#224248]">
+              <h3 className="text-lg font-bold text-primary">
                 고객 정보 및 메모 관리
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">

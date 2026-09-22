@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { Plus, RefreshCw, Search } from "lucide-react";
 import type {
-  SalePriority,
   SaleRequest,
   SaleResponse,
   SaleStatus,
@@ -71,7 +70,7 @@ export default function SalesPage() {
         {/* Top Header */}
         <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[#224248] sm:text-[24px]">
+            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
               영업
             </h1>
             <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
@@ -84,14 +83,14 @@ export default function SalesPage() {
               onClick={() => void loadSales()}
               disabled={isLoading}
               aria-label="영업 기회 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-[#224248] shadow-2xs transition-colors hover:border-[#224248]/30 hover:bg-slate-50 disabled:opacity-40"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
               onClick={() => openCreate()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#224248] px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338] active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               영업 기회 추가
@@ -107,7 +106,7 @@ export default function SalesPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="영업 기회 검색"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
             />
           </label>
         </div>

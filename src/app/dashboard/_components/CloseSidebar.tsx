@@ -18,12 +18,12 @@ export default function CloseSidebar({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full w-[60px] shrink-0 flex-col items-center bg-white py-4 text-slate-800 border-r border-[#224248]/10">
+    <div className="flex h-full w-[60px] shrink-0 flex-col items-center bg-white py-4 text-slate-800 border-r border-primary/10">
       <Link
         href="/dashboard/customers"
         onClick={closeMobileSidebar}
         aria-label="Moments Base"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-[#224248] text-white shadow-xs hover:bg-[#1a3338] transition-colors"
+        className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-colors"
       >
         <span className="text-sm font-black">M</span>
       </Link>
@@ -33,7 +33,7 @@ export default function CloseSidebar({
         onClick={() => setIsOpen(false)}
         aria-label="사이드바 펼치기"
         title="사이드바 펼치기"
-        className="mt-4 grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors"
+        className="mt-4 grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors"
       >
         <PanelLeftOpen className="h-4 w-4" strokeWidth={1.8} />
       </button>
@@ -56,8 +56,8 @@ export default function CloseSidebar({
                   title={item.label}
                   aria-label={item.label}
                   className={`grid h-9 w-9 place-items-center rounded-xl transition-all ${active
-                    ? "bg-[#224248] text-white shadow-xs"
-                    : "text-slate-400 hover:bg-slate-100 hover:text-[#224248]"
+                    ? "bg-primary text-white shadow-xs"
+                    : "text-slate-400 hover:bg-slate-100 hover:text-primary"
                     }`}
                 >
                   <Icon
@@ -77,7 +77,7 @@ export default function CloseSidebar({
         onClick={closeMobileSidebar}
         aria-label="나가기"
         title="나가기"
-        className="mt-auto grid h-9 w-9 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors"
+        className="mt-auto grid h-9 w-9 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors"
       >
         <LogOut className="h-4 w-4" strokeWidth={1.8} />
       </Link>

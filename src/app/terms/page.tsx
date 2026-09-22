@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <main className="min-h-screen bg-[#F8FAFB] text-slate-800 py-12 px-6 sm:px-8">
+    <main className="min-h-screen bg-background text-slate-800 py-12 px-6 sm:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Back Link */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#224248] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>메인으로 돌아가기</span>
@@ -24,11 +24,11 @@ export default function TermsOfServicePage() {
 
         {/* Document Header */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-8 sm:p-10 shadow-xs mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#224248]/5 text-[#224248] text-xs font-bold mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 text-primary text-xs font-bold mb-4">
             <FileText className="w-4 h-4" />
             <span>표준 전자상거래 이용약관</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#224248] tracking-tight mb-3">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-3">
             서비스 이용약관
           </h1>
           <p className="text-sm text-slate-500 leading-relaxed">
@@ -44,7 +44,7 @@ export default function TermsOfServicePage() {
         <div className="bg-white border border-slate-200/80 rounded-2xl p-8 sm:p-10 shadow-xs space-y-10 text-sm text-slate-700 leading-relaxed">
           {/* 제1조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제1조 (목적)
             </h2>
             <p>
@@ -54,7 +54,7 @@ export default function TermsOfServicePage() {
 
           {/* 제2조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제2조 (용어의 정의)
             </h2>
             <p>본 약관에서 사용하는 용어의 정의는 다음과 같습니다.</p>
@@ -73,7 +73,7 @@ export default function TermsOfServicePage() {
 
           {/* 제3조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제3조 (약관의 게시와 개정)
             </h2>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
@@ -88,7 +88,7 @@ export default function TermsOfServicePage() {
 
           {/* 제4조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제4조 (회원가입 및 계정 관리)
             </h2>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
@@ -103,7 +103,7 @@ export default function TermsOfServicePage() {
 
           {/* 제5조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제5조 (서비스의 제공 및 변경)
             </h2>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
@@ -121,7 +121,7 @@ export default function TermsOfServicePage() {
 
           {/* 제6조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제6조 (이용자 데이터의 권리 및 보안)
             </h2>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
@@ -136,7 +136,7 @@ export default function TermsOfServicePage() {
 
           {/* 제7조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제7조 (회원의 의무 및 금지행위)
             </h2>
             <p>회원은 서비스를 이용함에 있어 다음 각 호의 행위를 하여서는 안 됩니다.</p>
@@ -150,7 +150,7 @@ export default function TermsOfServicePage() {
 
           {/* 제8조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제8조 (면책 조항)
             </h2>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
@@ -165,7 +165,7 @@ export default function TermsOfServicePage() {
 
           {/* 제9조 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#224248]">
+            <h2 className="text-lg font-bold text-primary">
               제9조 (분쟁의 해결 및 관할법원)
             </h2>
             <p>
@@ -175,13 +175,13 @@ export default function TermsOfServicePage() {
 
           {/* 문의처 */}
           <section className="bg-slate-50 border border-slate-100 rounded-xl p-5 space-y-1.5 text-xs sm:text-sm">
-            <p className="font-bold text-[#224248] text-base mb-1">서비스 운영 및 고객지원</p>
+            <p className="font-bold text-primary text-base mb-1">서비스 운영 및 고객지원</p>
             <p><strong>상호명:</strong> 미니스튜디오(mini studio)</p>
             <p><strong>대표자:</strong> 박건우</p>
             <p className="flex items-center gap-1.5 pt-1">
-              <Mail className="w-4 h-4 text-[#224248]" />
+              <Mail className="w-4 h-4 text-primary" />
               <strong>문의 이메일:</strong>
-              <a href="mailto:ministudio1010@gmail.com" className="text-[#224248] underline font-medium">
+              <a href="mailto:ministudio1010@gmail.com" className="text-primary underline font-medium">
                 ministudio1010@gmail.com
               </a>
             </p>

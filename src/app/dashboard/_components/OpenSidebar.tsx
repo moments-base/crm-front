@@ -17,7 +17,7 @@ export default function OpenSidebar({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col bg-white text-slate-800 border-r border-[#224248]/10">
+    <div className="flex h-full min-w-0 flex-1 flex-col bg-white text-slate-800 border-r border-primary/10">
       {/* Brand Header */}
       <div className="flex items-center justify-between px-4 pt-6 pb-2">
         <Link
@@ -26,7 +26,7 @@ export default function OpenSidebar({
           className="flex items-center gap-2.5 group"
         >
           <div className="flex items-center gap-1.5">
-            <h2 className="font-sans text-[18px] font-extrabold tracking-tight text-[#224248]">
+            <h2 className="font-sans text-[18px] font-extrabold tracking-tight text-primary">
               Moments Base
             </h2>
           </div>
@@ -36,7 +36,7 @@ export default function OpenSidebar({
           <button
             type="button"
             onClick={() => setIsCollapsed(true)}
-            className="hidden h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors lg:grid"
+            className="hidden h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors lg:grid"
             aria-label="사이드바 접기"
             title="사이드바 접기"
           >
@@ -45,7 +45,7 @@ export default function OpenSidebar({
           <button
             type="button"
             onClick={closeMobileSidebar}
-            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors lg:hidden"
             aria-label="사이드바 닫기"
           >
             <X className="h-4 w-4" />
@@ -61,7 +61,7 @@ export default function OpenSidebar({
           <section key={group.label || "personal"}>
             {group.label && (
               <div className="mb-1.5 flex items-center justify-between px-2">
-                <p className="text-[11px] font-bold tracking-wider uppercase text-[#325E6A]">
+                <p className="text-[11px] font-bold tracking-wider uppercase text-sub">
                   {group.label}
                 </p>
                 <span className="text-[10px] text-slate-300">−</span>
@@ -81,8 +81,8 @@ export default function OpenSidebar({
                     href={item.href}
                     onClick={closeMobileSidebar}
                     className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-[13px] font-semibold transition-all ${active
-                      ? "bg-[#224248] text-white shadow-xs font-bold"
-                      : "text-slate-600 hover:bg-slate-100/80 hover:text-[#224248]"
+                      ? "bg-primary text-white shadow-xs font-bold"
+                      : "text-slate-600 hover:bg-slate-100/80 hover:text-primary"
                       }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
@@ -105,13 +105,13 @@ export default function OpenSidebar({
       </div>
 
       {/* 하단 나가기 버튼 */}
-      <div className="border-t border-[#224248]/10 p-3">
+      <div className="border-t border-primary/10 p-3">
         <Link
           href="/"
           onClick={closeMobileSidebar}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-[#224248]/30 hover:bg-slate-50 hover:text-[#224248]"
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-primary/30 hover:bg-slate-50 hover:text-primary"
         >
-          <LogOut className="h-4 w-4 shrink-0 text-[#325E6A]" strokeWidth={1.8} />
+          <LogOut className="h-4 w-4 shrink-0 text-sub" strokeWidth={1.8} />
           <span>나가기</span>
         </Link>
       </div>

@@ -49,19 +49,19 @@ export default function CustomerMemoSection({
     <section aria-labelledby="customer-memo-title" className="space-y-3.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquareText className="h-4 w-4 text-[#325E6A]" />
-          <h3 id="customer-memo-title" className="text-xs font-bold text-[#224248]">
+          <MessageSquareText className="h-4 w-4 text-sub" />
+          <h3 id="customer-memo-title" className="text-xs font-bold text-primary">
             고객 메모 및 상담 일지
           </h3>
         </div>
-        <span className="rounded-full bg-[#325E6A]/10 px-2 py-0.5 text-[11px] font-bold text-[#224248]">
+        <span className="rounded-full bg-sub/10 px-2 py-0.5 text-[11px] font-bold text-primary">
           {memos.length}
         </span>
       </div>
 
       <form
         onSubmit={handleCreate}
-        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition-all focus-within:border-[#44A1A4]"
+        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition-all focus-within:border-accent"
       >
         <textarea
           value={content}
@@ -78,7 +78,7 @@ export default function CustomerMemoSection({
           <button
             type="submit"
             disabled={isMutating || !content.trim()}
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-[#224248] px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isMutating ? (
               <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -158,7 +158,7 @@ function MemoItem({
   onDelete,
 }: MemoItemProps) {
   return (
-    <article className="group rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition-all hover:border-[#325E6A]/30 hover:bg-white hover:shadow-2xs">
+    <article className="group rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition-all hover:border-sub/30 hover:bg-white hover:shadow-2xs">
       {isEditing ? (
         <>
           <textarea
@@ -167,7 +167,7 @@ function MemoItem({
             maxLength={MAX_MEMO_LENGTH}
             onChange={(event) => onEditingContentChange(event.target.value)}
             aria-label="고객 메모 수정"
-            className="min-h-20 w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-[13px] leading-relaxed text-slate-800 outline-none focus:border-[#44A1A4]"
+            className="min-h-20 w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-[13px] leading-relaxed text-slate-800 outline-none focus:border-accent"
           />
           <div className="mt-2.5 flex justify-end gap-1.5">
             <IconButton label="수정 취소" onClick={onCancel} disabled={disabled}>
@@ -230,7 +230,7 @@ function IconButton({
       className={`grid h-7 w-7 place-items-center rounded-lg transition-colors disabled:opacity-30 ${
         danger
           ? "text-slate-400 hover:bg-red-50 hover:text-red-600"
-          : "text-slate-400 hover:bg-slate-200/60 hover:text-[#224248]"
+          : "text-slate-400 hover:bg-slate-200/60 hover:text-primary"
       }`}
     >
       {children}

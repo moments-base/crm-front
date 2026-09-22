@@ -25,17 +25,17 @@ export default function CreateCustomerForm({
       onMouseDown={() => setOpenCreateForm(false)}
       role="presentation"
     >
-      <div
+        <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-customer-title"
-        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#224248]/15 bg-white text-slate-800 shadow-2xl transition-all"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-primary/15 bg-white text-slate-800 shadow-2xl transition-all"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="flex items-start justify-between border-b border-[#224248]/10 px-5 py-4 sm:px-6 sm:py-5">
+        <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="text-[10px] font-bold tracking-wider text-[#325E6A]">CUSTOMER REGISTRATION</p>
-            <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-[#224248] sm:mt-1 sm:text-lg">
+            <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER REGISTRATION</p>
+            <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
               새 고객 등록
             </h2>
           </div>
@@ -43,7 +43,7 @@ export default function CreateCustomerForm({
             type="button"
             onClick={() => setOpenCreateForm(false)}
             aria-label="닫기"
-            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-[#224248] transition-colors"
+            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-primary transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -90,7 +90,7 @@ export default function CreateCustomerForm({
             </div>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-[#224248]">
+              <span className="mb-1.5 block text-xs font-semibold text-primary">
                 고객 메모 / 요약
               </span>
               <textarea
@@ -98,12 +98,12 @@ export default function CreateCustomerForm({
                 onChange={(event) => updateForm("summary", event.target.value)}
                 rows={3}
                 placeholder="고객의 특징이나 첫 상담 메모를 입력하세요."
-                className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+                className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
               />
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#224248]/10 px-5 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex items-center justify-end gap-2 border-t border-primary/10 px-5 py-3.5 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={() => setOpenCreateForm(false)}
@@ -114,7 +114,7 @@ export default function CreateCustomerForm({
             <button
               type="submit"
               disabled={isSaving || !form.name.trim()}
-              className="h-9 rounded-xl bg-[#224248] px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338] disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-9 rounded-xl bg-primary px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isSaving ? "등록 중..." : "고객 등록"}
             </button>
@@ -144,9 +144,9 @@ function Field({
 }: FieldProps) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold text-[#224248]">
+      <span className="mb-1.5 block text-xs font-semibold text-primary">
         {label}
-        {required && <span className="ml-0.5 font-bold text-[#FF9A00]">*</span>}
+        {required && <span className="ml-0.5 font-bold text-highlight">*</span>}
       </span>
       <input
         type={type}
@@ -154,7 +154,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
       />
     </label>
   );

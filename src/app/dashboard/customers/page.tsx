@@ -16,12 +16,12 @@ import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
 
 const AVATAR_COLORS = [
-  "bg-[#224248] text-white",
-  "bg-[#325E6A] text-white",
-  "bg-[#44A1A4] text-white",
-  "bg-[#FF9A00] text-white",
-  "bg-[#1b5e60] text-white",
-  "bg-[#b45309] text-white",
+  "bg-primary text-white",
+  "bg-sub text-white",
+  "bg-accent text-white",
+  "bg-highlight text-white",
+  "bg-teal-700 text-white",
+  "bg-amber-700 text-white",
 ];
 
 function getAvatarColor(name: string) {
@@ -49,7 +49,7 @@ export default function CustomersPage() {
         {/* Top Header */}
         <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[#224248] sm:text-[24px]">
+            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
               고객
             </h1>
             <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
@@ -62,14 +62,14 @@ export default function CustomersPage() {
               onClick={() => void loadCustomers()}
               disabled={isLoading}
               aria-label="고객 목록 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-[#224248] shadow-2xs transition-colors hover:border-[#224248]/30 hover:bg-slate-50 disabled:opacity-40"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             </button>
             <button
               type="button"
               onClick={() => setOpenCreateForm(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#224248] px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338] active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               고객 추가
@@ -80,9 +80,9 @@ export default function CustomersPage() {
         {/* Search Filter Bar */}
         <div className="mb-4 flex flex-col items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#224248] shadow-2xs">
-              <Users className="h-3.5 w-3.5 text-[#325E6A]" />
-              전체 고객 <span className="font-extrabold text-[#44A1A4]">{filteredCustomers.length}</span>명
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-primary shadow-2xs">
+              <Users className="h-3.5 w-3.5 text-sub" />
+              전체 고객 <span className="font-extrabold text-accent">{filteredCustomers.length}</span>명
             </span>
           </div>
 
@@ -92,7 +92,7 @@ export default function CustomersPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="고객 이름, 소속, 이메일 검색"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-[#44A1A4]"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
             />
           </label>
         </div>
@@ -101,15 +101,15 @@ export default function CustomersPage() {
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
           {filteredCustomers.length === 0 && !isLoading ? (
             <div className="px-6 py-14 text-center sm:py-20">
-              <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-[#325E6A]/10 text-[#325E6A] shadow-2xs">
+              <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-sub/10 text-sub shadow-2xs">
                 <UserRound className="h-6 w-6" />
               </div>
-              <h2 className="text-sm font-bold text-[#224248]">등록된 고객이 없습니다</h2>
+              <h2 className="text-sm font-bold text-primary">등록된 고객이 없습니다</h2>
               <p className="mt-1 text-xs text-slate-400">새로운 고객을 등록하여 관리를 시작해 보세요.</p>
               <button
                 type="button"
                 onClick={() => setOpenCreateForm(true)}
-                className="mt-4 inline-flex h-8 items-center gap-1 rounded-xl bg-[#224248] px-3 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#1a3338]"
+                className="mt-4 inline-flex h-8 items-center gap-1 rounded-xl bg-primary px-3 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90"
               >
                 <Plus className="h-3 w-3" /> 첫 고객 등록하기
               </button>
@@ -134,11 +134,11 @@ export default function CustomersPage() {
                             {customer.name ? customer.name.slice(0, 1) : "고"}
                           </span>
                           <div className="min-w-0">
-                            <h3 className="truncate text-sm font-bold text-[#224248]">
+                            <h3 className="truncate text-sm font-bold text-primary">
                               {customer.name}
                             </h3>
                             {customer.affiliation && (
-                              <span className="mt-0.5 inline-block truncate rounded-md bg-[#325E6A]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#224248] border border-[#325E6A]/20 max-w-[160px]">
+                              <span className="mt-0.5 inline-block truncate rounded-md bg-sub/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[160px]">
                                 {customer.affiliation}
                               </span>
                             )}
@@ -180,7 +180,7 @@ export default function CustomersPage() {
               {/* Desktop / Tablet View: Wide Data Table */}
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[760px] table-fixed text-left text-[13px]">
-                  <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-[#325E6A]">
+                  <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-sub">
                     <tr>
                       <th className="w-[24%] px-5 py-3.5">고객명</th>
                       <th className="w-[20%] py-3.5">소속 / 회사</th>
@@ -206,7 +206,7 @@ export default function CustomersPage() {
                                 {customer.name ? customer.name.slice(0, 1) : "고"}
                               </span>
                               <div className="min-w-0 flex-1">
-                                <span className="truncate font-bold text-[#224248] group-hover:text-[#325E6A] transition-colors">
+                                <span className="truncate font-bold text-primary group-hover:text-sub transition-colors">
                                   {customer.name}
                                 </span>
                               </div>
@@ -214,7 +214,7 @@ export default function CustomersPage() {
                           </td>
                           <td className="pr-4">
                             {customer.affiliation ? (
-                              <span className="inline-block truncate rounded-lg bg-[#325E6A]/10 px-2.5 py-1 text-[11px] font-semibold text-[#224248] border border-[#325E6A]/20 max-w-[180px]">
+                              <span className="inline-block truncate rounded-lg bg-sub/10 px-2.5 py-1 text-[11px] font-semibold text-primary border border-sub/20 max-w-[180px]">
                                 {customer.affiliation}
                               </span>
                             ) : (
@@ -249,7 +249,7 @@ export default function CustomersPage() {
                                   day: "numeric",
                                 }).format(new Date(customer.createdAt))}
                               </span>
-                              <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-[#224248] group-hover:translate-x-0.5 transition-all" />
+                              <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                             </div>
                           </td>
                         </tr>

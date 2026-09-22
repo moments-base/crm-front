@@ -58,4 +58,11 @@ export interface CustomerFilterParams {
   teamId?: string; // 특정 소속 팀 ID 필터링 (UUID)
 }
 
+export interface CustomerAiSummaryResponse {
+  keyNeeds?: string;
+  progress?: string;
+  nextAction?: string;
+  createdAt?: string; // ISO 8601 (LocalDateTime)
+}
+
 export type Customer = CustomerResponse;
