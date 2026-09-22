@@ -15,9 +15,14 @@ export interface CustomerListResponse {
 }
 
 export interface CustomerDetailAiSummaryResponse {
+  summary?: string;
+  aiSummary?: string;
   aiSummaryKeyNeeds?: string;
   aiSummaryProgress?: string;
   aiSummaryNextAction?: string;
+  keyNeeds?: string;
+  progress?: string;
+  nextAction?: string;
 }
 
 export interface CustomerResponse {
@@ -66,6 +71,7 @@ export interface CustomerFilterParams {
 }
 
 export interface CustomerAiSummaryResponse {
+  summary?: string;
   keyNeeds?: string;
   progress?: string;
   nextAction?: string;

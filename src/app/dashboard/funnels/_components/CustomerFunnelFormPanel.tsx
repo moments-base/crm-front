@@ -128,7 +128,7 @@ export default function CustomerFunnelFormPanel({
           <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:space-y-5 sm:px-6 sm:py-6">
             {/* Customer Profile Banner Card */}
             {(funnel || selectedCustomer) && (
-              <div className="flex items-center gap-3 rounded-2xl border border-sub/15 bg-sub/5 p-3 sm:p-3.5">
+              <div className="flex items-center gap-3 pb-3 sm:pb-3.5">
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
                 >
@@ -145,9 +145,6 @@ export default function CustomerFunnelFormPanel({
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">
-                    {funnel ? `퍼널 ID #${funnel.id.slice(0, 6).toUpperCase()}` : "연계 고객"}
-                  </p>
                 </div>
               </div>
             )}

@@ -12,7 +12,7 @@ export function useCustomerMemos(customerId: string) {
   const { team } = useDashboard();
   const [memos, setMemos] = useState<CustomerMemoResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isMutating, setIsMutating] = useState(false);
+  const [isMutating] = useState(false);
   const [error, setError] = useState("");
 
   const collectionUrl = team
@@ -47,64 +47,89 @@ export function useCustomerMemos(customerId: string) {
   }, [loadMemos]);
 
   const createMemo = async (content: string) => {
-    if (!collectionUrl || !content.trim()) return false;
+    const trimmed = content.trim();
+    if (!collectionUrl || !trimmed) return false;
 
-    setIsMutating(true);
+    const tempId = `temp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const now = new Date().toISOString();
+    const optimisticMemo: CustomerMemoResponse = {
+      id: tempId,
+      customerId,
+      content: trimmed,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    // 1. Optimistically display new memo in UI immediately
+    setMemos((current) => [optimisticMemo, ...current]);
     setError("");
 
     try {
       const created = await apiCaller.post<
         CustomerMemoResponse,
         CustomerMemoRequest
-      >(collectionUrl, { content: content.trim() });
-      setMemos((current) => [created, ...current]);
+      >(collectionUrl, { content: trimmed });
+
+      // 2. Replace optimistic memo with real server response
+      setMemos((current) =>
+        current.map((memo) => (memo.id === tempId ? created : memo))
+      );
       return true;
     } catch {
+      // 3. Rollback if server call fails
+      setMemos((current) => current.filter((memo) => memo.id !== tempId));
       setError("메모를 등록하지 못했습니다.");
       return false;
-    } finally {
-      setIsMutating(false);
     }
   };
 
   const updateMemo = async (memoId: string, content: string) => {
-    if (!team || !content.trim()) return false;
+    const trimmed = content.trim();
+    if (!team || !trimmed) return false;
 
-    setIsMutating(true);
+    const prevMemos = memos;
+    const updatedAt = new Date().toISOString();
+
+    // Optimistically update memo in UI
+    setMemos((current) =>
+      current.map((memo) =>
+        memo.id === memoId ? { ...memo, content: trimmed, updatedAt } : memo
+      )
+    );
     setError("");
 
     try {
       const updated = await apiCaller.put<
         CustomerMemoResponse,
         CustomerMemoRequest
-      >(memoUrl(memoId), { content: content.trim() });
+      >(memoUrl(memoId), { content: trimmed });
       setMemos((current) =>
         current.map((memo) => (memo.id === memoId ? updated : memo))
       );
       return true;
     } catch {
+      setMemos(prevMemos);
       setError("메모를 수정하지 못했습니다.");
       return false;
-    } finally {
-      setIsMutating(false);
     }
   };
 
   const deleteMemo = async (memoId: string) => {
     if (!team) return false;
 
-    setIsMutating(true);
+    const prevMemos = memos;
+
+    // Optimistically remove from UI
+    setMemos((current) => current.filter((memo) => memo.id !== memoId));
     setError("");
 
     try {
       await apiCaller.delete(memoUrl(memoId));
-      setMemos((current) => current.filter((memo) => memo.id !== memoId));
       return true;
     } catch {
+      setMemos(prevMemos);
       setError("메모를 삭제하지 못했습니다.");
       return false;
-    } finally {
-      setIsMutating(false);
     }
   };
 
