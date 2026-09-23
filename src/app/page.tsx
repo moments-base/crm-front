@@ -1,10 +1,9 @@
-import { LandingComparison } from "./_components/landing/LandingComparison";
-import { LandingCta } from "./_components/landing/LandingCta";
-import { LandingDualApproach } from "./_components/landing/LandingDualApproach";
-import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingHero } from "./_components/landing/LandingHero";
 import { LandingPhilosophy } from "./_components/landing/LandingPhilosophy";
 import { LandingManifesto } from "./_components/landing/LandingManifesto";
+import { LandingFeatures } from "./_components/landing/LandingFeatures";
+import { LandingComparison } from "./_components/landing/LandingComparison";
+import { LandingCta } from "./_components/landing/LandingCta";
 
 export default function LandingPage() {
   return (
@@ -12,7 +11,6 @@ export default function LandingPage() {
       <LandingHero />
       <LandingPhilosophy />
       <LandingManifesto />
-      <LandingDualApproach />
       <LandingFeatures />
       <LandingComparison />
       <LandingCta />

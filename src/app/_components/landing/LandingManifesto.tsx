@@ -12,7 +12,7 @@ export function LandingManifesto() {
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center relative">
         {/* Left: Wondering Character Illustration */}
         <div className="md:col-span-5 flex justify-center">
-          <div className="relative w-44 sm:w-52 md:w-full max-w-[260px] aspect-square flex items-center justify-center">
+          <div className="relative w-44 sm:w-52 md:w-full max-w-[300px] aspect-square flex items-center justify-center">
             <div className="absolute inset-2 bg-gradient-to-tr from-accent/15 to-primary/5 rounded-full blur-xl -z-10" />
             <Image
               src="/charactor/sales-wondering.png"

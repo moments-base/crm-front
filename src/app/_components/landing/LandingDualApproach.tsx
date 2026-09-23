@@ -1,13 +1,13 @@
 "use client";
 
-import { UserCheck, Activity, ArrowRight, Zap, Target, HelpCircle, MessageSquareText, ShieldAlert } from "lucide-react";
+import { UserCheck, Activity, Zap, Target, MessageSquareText, ShieldAlert } from "lucide-react";
 
 export function LandingDualApproach() {
   return (
-    <section className="py-24 px-6 bg-background border-t border-primary/10 relative overflow-hidden">
-      {/* Background ambient accents */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-sub/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+    <section className="py-24 px-6 bg-white border-t border-primary/10 relative overflow-hidden">
+      {/* Soft Background Accent (LandingPhilosophy와 동일한 톤앤매너) */}
+      <div className="absolute top-1/3 right-10 w-96 h-96 bg-accent/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Section Header */}
@@ -30,7 +30,7 @@ export function LandingDualApproach() {
         {/* 2 Main Approach Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* 1. Micro Level Card */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
+          <div className="p-8 sm:p-10 rounded-3xl bg-background border border-slate-200/90 shadow-2xs hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
@@ -50,7 +50,7 @@ export function LandingDualApproach() {
               </div>
 
               {/* Visual Mockup Card */}
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3.5 text-xs">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200/80 space-y-3.5 text-xs shadow-2xs">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
@@ -66,7 +66,7 @@ export function LandingDualApproach() {
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-slate-600 bg-white p-3 rounded-xl border border-slate-200/60">
+                <div className="space-y-1.5 text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/60">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
                     <MessageSquareText className="w-3 h-3 text-sub" />
                     <span>상태 요약</span>
@@ -88,14 +88,14 @@ export function LandingDualApproach() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-medium gap-2">
+            <div className="pt-4 border-t border-slate-200/60 flex items-center text-xs text-slate-500 font-medium gap-2">
               <CheckCircleIcon />
               <span>사람의 기억과 엑셀의 누락·실수를 완벽 방지</span>
             </div>
           </div>
 
           {/* 2. Macro Level Card */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-sub/30 hover:shadow-xl hover:shadow-sub/5 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
+          <div className="p-8 sm:p-10 rounded-3xl bg-background border border-slate-200/90 shadow-2xs hover:border-sub/30 hover:shadow-lg hover:shadow-sub/5 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sub/10 text-sub text-xs font-bold">
@@ -115,7 +115,7 @@ export function LandingDualApproach() {
               </div>
 
               {/* Visual Mockup Card */}
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3.5 text-xs">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200/80 space-y-3.5 text-xs shadow-2xs">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
                   <span className="font-bold text-slate-900">고객 생애주기 퍼널 전환 현황</span>
                   <span className="text-[11px] text-slate-500">실시간 진단</span>
@@ -163,7 +163,7 @@ export function LandingDualApproach() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-medium gap-2">
+            <div className="pt-4 border-t border-slate-200/60 flex items-center text-xs text-slate-500 font-medium gap-2">
               <CheckCircleIcon />
               <span>제품-시장 적합도(PMF)와 세일즈 병목 구간 즉시 파악</span>
             </div>
