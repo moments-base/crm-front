@@ -33,7 +33,7 @@ export default function CharactorButton({
                 className="relative overflow-hidden rounded-full border-2 border-white/90 bg-white shadow-md transition-transform duration-200 group-hover:scale-105 active:scale-95"
             >
                 <Image
-                    src="/charator.png"
+                    src="/charactor/charator.png"
                     alt="캐릭터"
                     width={width}
                     height={height}

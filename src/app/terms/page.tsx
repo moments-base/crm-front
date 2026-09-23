@@ -60,7 +60,7 @@ export default function TermsOfServicePage() {
             <p>본 약관에서 사용하는 용어의 정의는 다음과 같습니다.</p>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
               <li>
-                <strong>&apos;서비스&apos;:</strong> 회사가 웹 및 모바일을 통해 제공하는 영업 기회 관리, 고객 퍼널 관리, 통계 대시보드 등 제반 CRM 기능을 의미합니다.
+                <strong>&apos;서비스&apos;:</strong> 회사가 웹 및 모바일을 통해 제공하는 영업 기회 관리, 고객 퍼널 관리, 통계 대시보드 등 제반 고객 및 영업 관리 기능을 의미합니다.
               </li>
               <li>
                 <strong>&apos;회원&apos;:</strong> 본 약관에 동의하고 회사가 승인하여 Google 계정 연동 등을 통해 회원 가입을 완료한 개인 또는 법인을 의미합니다.

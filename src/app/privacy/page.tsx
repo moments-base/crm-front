@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
                 <strong>회원 가입 및 관리:</strong> Google 계정(OAuth 2.0)을 통한 회원 식별 및 본인 확인, 서비스 이용 의사 확인, 회원자격 유지·관리, 부정이용 방지
               </li>
               <li>
-                <strong>CRM 서비스 제공:</strong> 영업 파이프라인 관리, 고객 관계 관리, 거래 기록 및 통계 제공
+                <strong>서비스 제공:</strong> 영업 파이프라인 관리, 고객 관계 관리, 거래 기록 및 통계 제공
               </li>
               <li>
                 <strong>고객 지원 및 문의 응대:</strong> 서비스 이용 관련 문의사항 확인, 사실조사 및 통지
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className="font-semibold text-primary pt-2">3. 고객이 직접 입력하는 데이터</p>
               <p className="text-slate-600 pl-2">
-                - CRM 영업 기회 데이터, 고객사/담당자 정보, 상담 내역, 계약 정보 등
+                - 영업 기회 데이터, 고객사/담당자 정보, 상담 내역, 계약 정보 등
               </p>
             </div>
           </section>
@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
               <li>
-                <strong>회원 정보 및 CRM 데이터:</strong> 회원 탈퇴 시까지 (탈퇴 즉시 지체 없이 파기)
+                <strong>회원 정보 및 이용자 데이터:</strong> 회원 탈퇴 시까지 (탈퇴 즉시 지체 없이 파기)
               </li>
               <li>
                 <strong>관계 법령에 의한 보존:</strong>

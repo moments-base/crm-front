@@ -15,13 +15,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    default: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
     template: "%s | MomentsBase",
   },
   description:
-    "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
+    "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
   keywords: [
-    "B2B CRM",
+    "고객 관리",
     "영업 파이프라인",
     "고객 퍼널",
     "세일즈 관리",
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "고객 생애주기",
     "MomentsBase",
     "파이프라인 관리",
+    "고객 이해",
   ],
   authors: [{ name: "MomentsBase Team" }],
   creator: "MomentsBase",
@@ -50,23 +51,23 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     url: siteUrl,
     siteName: "MomentsBase",
-    title: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    title: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
     description:
-      "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
+      "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
     images: [
       {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+        alt: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MomentsBase - B2B 세일즈 파이프라인 & 고객 퍼널 시스템",
+    title: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
     description:
-      "대표와 소규모 영업팀을 위한 직관적인 B2B 영업 파이프라인 및 고객 생애주기 관리 CRM 솔루션",
+      "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
     images: ["/service.png"],
   },
   robots: {

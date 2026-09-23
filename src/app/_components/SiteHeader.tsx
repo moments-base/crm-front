@@ -11,6 +11,7 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
+  { href: "/#philosophy", title: "서비스 철학" },
   { href: "/#features", title: "핵심 기능" },
   { href: "/#cta", title: "무료로 시작하기" }
 ];
@@ -52,7 +53,7 @@ export function SiteHeader() {
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/5 border border-primary/15 text-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={"/charator.png"}
+                  src={"/charactor/charator.png"}
                   alt={user?.name || "사용자"}
                   className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
                 />

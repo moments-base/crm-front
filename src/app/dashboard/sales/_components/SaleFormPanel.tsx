@@ -154,7 +154,7 @@ export default function SaleFormPanel({
                 name="title"
                 required
                 defaultValue={sale?.title ?? ""}
-                placeholder="예: 클라우드 CRM 연간 구독 계약"
+                placeholder="예: 클라우드 솔루션 연간 도입 계약"
                 className={INPUT_CLASS}
               />
             </Field>
