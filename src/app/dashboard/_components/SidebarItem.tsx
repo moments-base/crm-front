@@ -1,5 +1,4 @@
 import {
-  Boxes,
   Filter,
   LayoutDashboard,
   Users,
@@ -24,12 +23,6 @@ export const SidebarItems: Array<SidebarItemType> = [
     items: [
       { label: "고객 목록", icon: Users, href: "/dashboard/customers" },
       { label: "고객 퍼널", icon: Filter, href: "/dashboard/funnels" },
-    ],
-  },
-  {
-    label: "영업 및 비즈니스",
-    items: [
-      { label: "영업 기회", icon: Boxes, href: "/dashboard/sales" },
     ],
   },
 ];

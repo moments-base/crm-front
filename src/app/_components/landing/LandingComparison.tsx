@@ -1,6 +1,4 @@
-"use client";
-
-import { Check, X, Sparkles, HelpCircle, FileSpreadsheet, ServerCrash } from "lucide-react";
+import { Check, X, HelpCircle } from "lucide-react";
 
 export function LandingComparison() {
   return (
@@ -11,12 +9,8 @@ export function LandingComparison() {
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-sub text-xs font-bold uppercase tracking-wider border border-primary/10">
-            <HelpCircle className="w-3.5 h-3.5 text-accent" />
-            Why Moments Base?
-          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight break-keep leading-snug">
-            왜 사람의 기억이나 엑셀로는 <br className="hidden sm:inline" />
+            왜 사람의 단순 기억이나 메모만으로는 <br className="hidden sm:inline" />
             <span className="text-primary">고객을 온전히 관리하기 어려울까요?</span>
           </h2>
           <p className="text-xs sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
@@ -26,15 +20,12 @@ export function LandingComparison() {
 
         {/* Comparison Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {/* Card 1: Excel & Memory */}
+          {/* Card 1: Memory & Simple Notes */}
           <div className="p-7 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-                  <FileSpreadsheet className="w-5 h-5" />
-                </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-base">사람의 기억 & 엑셀</h3>
+                  <h3 className="font-bold text-slate-900 text-base">사람의 기억 & 단순 메모</h3>
                   <p className="text-xs text-slate-500">기존 수기 방식</p>
                 </div>
               </div>
@@ -64,9 +55,6 @@ export function LandingComparison() {
           <div className="p-7 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-                  <ServerCrash className="w-5 h-5" />
-                </div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-base">복잡하고 무거운 도구</h3>
                   <p className="text-xs text-slate-500">기존의 복잡한 고객 관리 시스템</p>
@@ -97,15 +85,11 @@ export function LandingComparison() {
           {/* Card 3: Moments Base (Highlighted) */}
           <div className="p-7 sm:p-8 rounded-2xl bg-gradient-to-b from-primary/5 via-white to-primary/5 border-2 border-primary shadow-xl shadow-primary/10 space-y-6 flex flex-col justify-between relative">
             <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold shadow-sm flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-highlight" />
               <span>추천 솔루션</span>
             </div>
 
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-md">
-                  <Sparkles className="w-5 h-5" />
-                </div>
                 <div>
                   <h3 className="font-extrabold text-primary text-base">Moments Base</h3>
                   <p className="text-xs text-sub font-semibold">고객을 기억하는 스마트 솔루션</p>
@@ -133,7 +117,7 @@ export function LandingComparison() {
             </div>
 
             <div className="p-3 rounded-xl bg-primary/10 text-primary text-xs font-bold text-center">
-              ✨ 본질에 집중하여 고객을 깊이 이해하는 솔루션
+              본질에 집중하여 고객을 깊이 이해하는 솔루션
             </div>
           </div>
         </div>

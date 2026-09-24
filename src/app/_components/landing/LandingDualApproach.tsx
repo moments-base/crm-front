@@ -90,7 +90,7 @@ export function LandingDualApproach() {
 
             <div className="pt-4 border-t border-slate-200/60 flex items-center text-xs text-slate-500 font-medium gap-2">
               <CheckCircleIcon />
-              <span>사람의 기억과 엑셀의 누락·실수를 완벽 방지</span>
+              <span>사람의 기억과 수기 메모의 누락·실수를 완벽 방지</span>
             </div>
           </div>
 

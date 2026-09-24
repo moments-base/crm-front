@@ -14,9 +14,9 @@ export function LandingHero() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-accent/10 blur-[120px] pointer-events-none -z-10 rounded-full" />
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 w-[320px] h-[220px] bg-primary/10 blur-[90px] pointer-events-none -z-10 rounded-full" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
         {/* Left Column: Copy & CTAs */}
-        <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+        <div className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left space-y-6">
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
             고객을 이해하는 순간,{" "}
@@ -50,8 +50,8 @@ export function LandingHero() {
         </div>
 
         {/* Right Column: Hero Illustration & Micro Floating Badges */}
-        <div className="lg:col-span-5 flex justify-center items-center relative">
-          <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-full aspect-square flex items-center justify-center">
+        <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center items-center relative">
+          <div className="relative w-full max-w-[280px] sm:max-w-[380px] lg:max-w-full aspect-square flex items-center justify-center">
             {/* Handshake Image */}
             <Image
               src="/charactor/sales-handshake.png"

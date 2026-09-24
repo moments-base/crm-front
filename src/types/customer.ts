@@ -1,5 +1,3 @@
-export type SalesStatus = "lead" | "qualified" | "proposal" | "negotiation" | "won" | "lost";
-
 export type CustomerStage = "new" | "active" | "repeat" | "loyal";
 
 // ==========================================

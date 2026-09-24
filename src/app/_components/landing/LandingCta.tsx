@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export function LandingCta() {
@@ -19,12 +19,11 @@ export function LandingCta() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-highlight/15 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-accent text-xs font-bold backdrop-blur-xs border border-white/10">
-          <Sparkles className="w-3.5 h-3.5 text-highlight" />
           고객을 이해하고 기억하는 가장 스마트한 시작
         </div>
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug break-keep">
-          사람의 기억과 엑셀의 한계를 넘어,{" "}
+          단순한 기억의 한계를 넘어,{" "}
           <br className="hidden sm:inline" />
           고객을 자동으로 기억하는 솔루션을 경험해보세요.
         </h2>
