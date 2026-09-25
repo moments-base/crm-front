@@ -1,9 +1,7 @@
 # Step 1: Build stage
 FROM node:20-alpine AS builder
-WORKDIR /app
-
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
+WORKDIR /app
 
 # Install dependencies
 COPY package.json package-lock.json ./
@@ -12,7 +10,7 @@ RUN npm ci
 # Copy application source
 COPY . .
 
-# Environment variables for build time (Next.js static export)
+# Environment variables for build time
 ARG NEXT_PUBLIC_API_BASE_URL
 ARG NEXT_PUBLIC_AUTH_API_ENDPOINT
 ARG NEXT_PUBLIC_GOOGLE_CLIENT_ID
@@ -25,18 +23,27 @@ ENV NEXT_PUBLIC_GOOGLE_CLIENT_ID=${NEXT_PUBLIC_GOOGLE_CLIENT_ID}
 ENV NEXT_PUBLIC_GOOGLE_REDIRECT_URI=${NEXT_PUBLIC_GOOGLE_REDIRECT_URI}
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 
-# Build Next.js app (generates /app/out)
+# Build Next.js app in standalone mode
 RUN npm run build
 
-# Step 2: Production Nginx stage
-FROM nginx:alpine AS runner
+# Step 2: Production Node.js runner stage
+FROM node:20-alpine AS runner
+WORKDIR /app
 
-# Copy custom Nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
-# Copy static assets from builder stage
-COPY --from=builder /app/out /usr/share/nginx/html
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
 
-EXPOSE 80
+# Copy public static files and Next.js standalone server
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-CMD ["nginx", "-g", "daemon off;"]
+USER nextjs
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
