@@ -93,7 +93,7 @@ export default function CustomerMemoSection({
           value={content}
           maxLength={MAX_MEMO_LENGTH}
           onChange={(event) => setContent(event.target.value)}
-          placeholder="상담 내용, 고객 피드백, 다음 할 일을 기록하세요."
+          placeholder="예: 감자탕을 무지 좋아함"
           aria-label="새 고객 메모"
           className="min-h-28 w-full resize-none bg-transparent p-4 text-[13px] leading-relaxed text-slate-800 outline-none placeholder:text-slate-400"
         />
@@ -258,8 +258,8 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       className={`grid h-7 w-7 place-items-center rounded-lg transition-colors disabled:opacity-30 ${danger
-          ? "text-slate-400 hover:bg-red-50 hover:text-red-600"
-          : "text-slate-400 hover:bg-slate-200/60 hover:text-primary"
+        ? "text-slate-400 hover:bg-red-50 hover:text-red-600"
+        : "text-slate-400 hover:bg-slate-200/60 hover:text-primary"
         }`}
     >
       {children}
