@@ -1,6 +1,7 @@
 "use client";
 
-import { X } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronUp, X } from "lucide-react";
 import { useCreateCustomerForm } from "../_hook/useCreateCustomerForm";
 
 interface CreateCustomerFormProps {
@@ -12,6 +13,7 @@ export default function CreateCustomerForm({
   reload,
   setOpenCreateForm,
 }: CreateCustomerFormProps) {
+  const [showDetails, setShowDetails] = useState<boolean>(false);
   const {
     isSaving,
     form,
@@ -19,20 +21,27 @@ export default function CreateCustomerForm({
     updateForm,
   } = useCreateCustomerForm({ callback: reload, setOpenCreateForm });
 
+  const hasDetailedInfo = Boolean(
+    form.affiliation?.trim() ||
+    form.email?.trim() ||
+    form.phoneNumber?.trim()
+  );
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[2px] animate-in fade-in duration-200"
       onMouseDown={() => setOpenCreateForm(false)}
       role="presentation"
     >
-        <div
+      <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-customer-title"
-        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-primary/15 bg-white text-slate-800 shadow-2xl transition-all"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl transition-all"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
+        {/* Header */}
+        <header className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER REGISTRATION</p>
             <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
@@ -49,6 +58,7 @@ export default function CreateCustomerForm({
           </button>
         </header>
 
+        {/* Form Body */}
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -56,54 +66,76 @@ export default function CreateCustomerForm({
           }}
           className="flex flex-1 flex-col overflow-hidden"
         >
-          <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-5 sm:space-y-4 sm:px-6 sm:py-6">
-            <Field
-              label="고객명"
-              value={form.name}
-              onChange={(value) => updateForm("name", value)}
-              placeholder="예: 홍길동"
-              required
-            />
-
-            <Field
-              label="소속 / 회사"
-              value={form.affiliation || ""}
-              onChange={(value) => updateForm("affiliation", value)}
-              placeholder="예: 주식회사 모먼트"
-            />
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field
-                label="이메일"
-                type="email"
-                value={form.email || ""}
-                onChange={(value) => updateForm("email", value)}
-                placeholder="user@example.com"
-              />
-              <Field
-                label="연락처"
-                type="tel"
-                value={form.phoneNumber || ""}
-                onChange={(value) => updateForm("phoneNumber", value)}
-                placeholder="010-1234-5678"
-              />
-            </div>
-
+          <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
+            {/* 고객명 (필수) */}
             <label className="block">
               <span className="mb-1.5 block text-xs font-semibold text-primary">
-                고객 메모 / 요약
+                고객명 <span className="font-bold text-highlight">*</span>
               </span>
-              <textarea
-                value={form.summary || ""}
-                onChange={(event) => updateForm("summary", event.target.value)}
-                rows={3}
-                placeholder="고객의 특징이나 첫 상담 메모를 입력하세요."
-                className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+              <input
+                type="text"
+                required
+                autoFocus
+                value={form.name}
+                onChange={(event) => updateForm("name", event.target.value)}
+                placeholder="고객 또는 담당자 이름 (예: 홍길동)"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
               />
             </label>
+
+            {/* 세부 정보 펼치기 / 접기 버튼 (박스 없는 플랫 스타일) */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setShowDetails((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-primary"
+              >
+                {showDetails ? (
+                  <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                )}
+                <span>{showDetails ? "세부 정보 접기" : "세부 정보 추가 (선택)"}</span>
+                {hasDetailedInfo && !showDetails && (
+                  <span className="ml-1 rounded-md bg-sub/10 px-1.5 py-0.5 text-[10px] font-bold text-sub">
+                    작성 중
+                  </span>
+                )}
+              </button>
+
+              {/* 세부 정보 영역 */}
+              {showDetails && (
+                <div className="mt-3 space-y-3.5 border-t border-slate-100 pt-3.5 animate-in fade-in-50 duration-150">
+                  <Field
+                    label="소속 / 회사"
+                    value={form.affiliation || ""}
+                    onChange={(value) => updateForm("affiliation", value)}
+                    placeholder="예: 주식회사 모먼트"
+                  />
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field
+                      label="연락처"
+                      type="tel"
+                      value={form.phoneNumber || ""}
+                      onChange={(value) => updateForm("phoneNumber", value)}
+                      placeholder="010-1234-5678"
+                    />
+                    <Field
+                      label="이메일"
+                      type="email"
+                      value={form.email || ""}
+                      onChange={(value) => updateForm("email", value)}
+                      placeholder="user@example.com"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-primary/10 px-5 py-3.5 sm:px-6 sm:py-4">
+          {/* Footer Actions */}
+          <div className="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3.5 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={() => setOpenCreateForm(false)}
@@ -114,7 +146,7 @@ export default function CreateCustomerForm({
             <button
               type="submit"
               disabled={isSaving || !form.name.trim()}
-              className="h-9 rounded-xl bg-primary px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-9 rounded-xl bg-primary px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 active:scale-95"
             >
               {isSaving ? "등록 중..." : "고객 등록"}
             </button>
@@ -130,7 +162,6 @@ interface FieldProps {
   value: string;
   onChange: (value: string) => void;
   type?: string;
-  required?: boolean;
   placeholder?: string;
 }
 
@@ -139,22 +170,19 @@ function Field({
   value,
   onChange,
   type = "text",
-  required = false,
   placeholder,
 }: FieldProps) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-xs font-semibold text-primary">
         {label}
-        {required && <span className="ml-0.5 font-bold text-highlight">*</span>}
       </span>
       <input
         type={type}
-        required={required}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
     </label>
   );

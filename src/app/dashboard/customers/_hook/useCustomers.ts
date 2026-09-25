@@ -18,9 +18,13 @@ export function useCustomers() {
   const [customers, setCustomers] = useState<CustomerListResponse[]>([]);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
-  const { team } = useDashboard();
+  const { team, isTeamsLoading } = useDashboard();
 
   const loadCustomers = useCallback(async () => {
+    if (isTeamsLoading) {
+      setIsLoading(true);
+      return;
+    }
     if (!team) {
       setCustomers([]);
       setIsLoading(false);
@@ -36,11 +40,13 @@ export function useCustomers() {
     } finally {
       setIsLoading(false);
     }
-  }, [team]);
+  }, [team, isTeamsLoading]);
 
   useEffect(() => {
-    queueMicrotask(() => void loadCustomers());
-  }, [loadCustomers]);
+    if (!isTeamsLoading) {
+      queueMicrotask(() => void loadCustomers());
+    }
+  }, [loadCustomers, isTeamsLoading]);
 
   const filteredCustomers = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -54,10 +60,13 @@ export function useCustomers() {
   }, [customers, query]);
 
   return {
+    customers,
     query,
     setQuery,
     filteredCustomers,
-    isLoading,
+    isLoading: isLoading || isTeamsLoading,
     loadCustomers,
+    team,
+    isTeamsLoading,
   };
 }

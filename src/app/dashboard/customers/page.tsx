@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronRight,
   Mail,
@@ -35,13 +35,27 @@ function getAvatarColor(name: string) {
 export default function CustomersPage() {
   const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
+  const autoOpenedTeamIdRef = useRef<string | null>(null);
+
   const {
+    customers,
     query,
     setQuery,
     filteredCustomers,
     isLoading,
     loadCustomers,
+    team,
   } = useCustomers();
+
+  // 고객이 한 명도 존재하지 않을 때 자동으로 고객 등록 팝업 띄우기
+  useEffect(() => {
+    if (!isLoading && team && customers.length === 0) {
+      if (autoOpenedTeamIdRef.current !== team.id) {
+        autoOpenedTeamIdRef.current = team.id;
+        setOpenCreateForm(true);
+      }
+    }
+  }, [isLoading, team, customers.length]);
 
   return (
     <div className="min-h-screen">
@@ -82,7 +96,7 @@ export default function CustomersPage() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-primary shadow-2xs">
               <Users className="h-3.5 w-3.5 text-sub" />
-              전체 고객 <span className="font-extrabold text-accent">{filteredCustomers.length}</span>명
+              전체 고객 <span className="font-extrabold text-accent">{customers.length}</span>명
             </span>
           </div>
 
@@ -99,7 +113,7 @@ export default function CustomersPage() {
 
         {/* Customer Content Section */}
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
-          {filteredCustomers.length === 0 && !isLoading ? (
+          {customers.length === 0 && !isLoading ? (
             <div className="px-6 py-14 text-center sm:py-20">
               <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-sub/10 text-sub shadow-2xs">
                 <UserRound className="h-6 w-6" />
@@ -113,6 +127,16 @@ export default function CustomersPage() {
               >
                 <Plus className="h-3 w-3" /> 첫 고객 등록하기
               </button>
+            </div>
+          ) : filteredCustomers.length === 0 && !isLoading ? (
+            <div className="px-6 py-14 text-center sm:py-20">
+              <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400 shadow-2xs">
+                <Search className="h-6 w-6" />
+              </div>
+              <h2 className="text-sm font-bold text-primary">검색 결과가 없습니다</h2>
+              <p className="mt-1 text-xs text-slate-400">
+                &apos;{query}&apos;에 일치하는 고객 정보를 찾을 수 없습니다.
+              </p>
             </div>
           ) : (
             <>
