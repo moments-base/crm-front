@@ -1,0 +1,55 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Build and Push Docker image
+        run: |
+          DOCKER_USER=$(echo "${{ secrets.DOCKERHUB_USERNAME }}" | tr '[:upper:]' '[:lower:]' | xargs)
+          docker build --no-cache \
+            --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.momentsbase.com \
+            --build-arg NEXT_PUBLIC_AUTH_API_ENDPOINT=/api/auth/google \
+            --build-arg NEXT_PUBLIC_GOOGLE_CLIENT_ID=143453473252-3it9t7b6ter8dgnmtevd8tj63tisbcva.apps.googleusercontent.com \
+            --build-arg NEXT_PUBLIC_GOOGLE_REDIRECT_URI=https://momentsbase.com/auth/callback/google \
+            --build-arg NEXT_PUBLIC_SITE_URL=https://momentsbase.com \
+            -t ${DOCKER_USER}/frontend:latest .
+          docker push ${DOCKER_USER}/frontend:latest
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    permissions: write-all
+    needs: build
+
+    steps:
+      - name: Run on AWS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          port: ${{ secrets.EC2_PORT || 22 }}
+          script: |
+            cd ~/front || cd front
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
