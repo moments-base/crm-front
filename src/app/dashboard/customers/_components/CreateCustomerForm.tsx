@@ -78,7 +78,7 @@ export default function CreateCustomerForm({
                 autoFocus
                 value={form.name}
                 onChange={(event) => updateForm("name", event.target.value)}
-                placeholder="고객 또는 담당자 이름 (예: 홍길동)"
+                placeholder="고객 또는 담당자 이름 (예: 박모니)"
                 className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
               />
             </label>
@@ -110,7 +110,7 @@ export default function CreateCustomerForm({
                     label="소속 / 회사"
                     value={form.affiliation || ""}
                     onChange={(value) => updateForm("affiliation", value)}
-                    placeholder="예: 주식회사 모먼트"
+                    placeholder="예: 미니스튜디오"
                   />
 
                   <div className="grid gap-3 sm:grid-cols-2">
