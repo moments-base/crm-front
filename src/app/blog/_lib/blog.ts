@@ -8,7 +8,11 @@ const BLOG_DIRECTORY = path.join(process.cwd(), "public", "blog");
 export interface BlogPost {
   slug: string;
   title: string;
+  description: string;
   date: string;
+  modifiedDate: string;
+  author: string;
+  tags: string[];
   contentHtml: string;
   thumbnailUrl?: string;
 }
@@ -16,8 +20,48 @@ export interface BlogPost {
 export interface BlogPostMeta {
   slug: string;
   title: string;
+  description: string;
   date: string;
+  modifiedDate: string;
+  author: string;
+  tags: string[];
   thumbnailUrl?: string;
+}
+
+const DEFAULT_AUTHOR = "MomentsBase 팀";
+
+function getModifiedDate(filePath: string): string {
+  return fs.statSync(filePath).mtime.toISOString();
+}
+
+function getDescription(dataDescription: unknown, content: string): string {
+  if (typeof dataDescription === "string" && dataDescription.trim()) {
+    return dataDescription.trim();
+  }
+
+  const plainText = content
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#>*_`~\-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return plainText.length > 155
+    ? `${plainText.slice(0, 152).trimEnd()}...`
+    : plainText;
+}
+
+function getTags(dataTags: unknown): string[] {
+  if (Array.isArray(dataTags)) {
+    return dataTags.map(String).map((tag) => tag.trim()).filter(Boolean);
+  }
+
+  if (typeof dataTags === "string") {
+    return dataTags.split(",").map((tag) => tag.trim()).filter(Boolean);
+  }
+
+  return [];
 }
 
 /**
@@ -26,7 +70,8 @@ export interface BlogPostMeta {
 function getThumbnailUrl(slug: string): string | undefined {
   const mainImgPath = path.join(BLOG_DIRECTORY, slug, "main.png");
   if (fs.existsSync(mainImgPath)) {
-    return `/blog/${slug}/main.png`;
+    const version = Math.trunc(fs.statSync(mainImgPath).mtimeMs);
+    return `/blog/${slug}/main.png?v=${version}`;
   }
   return undefined;
 }
@@ -82,12 +127,17 @@ async function parseMarkdownPost(
   }
 
   const date = getValidDate(data.date, filePath);
+  const modifiedDate = getModifiedDate(filePath);
   const thumbnailUrl = getThumbnailUrl(slug);
 
   return {
     slug,
     title: title || slug,
+    description: getDescription(data.description, content),
     date,
+    modifiedDate,
+    author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
+    tags: getTags(data.tags),
     contentHtml,
     thumbnailUrl,
   };
@@ -149,12 +199,17 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, folderMd);
+        const modifiedDate = getModifiedDate(folderMd);
         const thumbnailUrl = getThumbnailUrl(slug);
 
         postsMap.set(slug, {
           slug,
           title: title || slug,
+          description: getDescription(data.description, content),
           date,
+          modifiedDate,
+          author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
+          tags: getTags(data.tags),
           thumbnailUrl,
         });
       }
@@ -178,12 +233,17 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, fullPath);
+        const modifiedDate = getModifiedDate(fullPath);
         const thumbnailUrl = getThumbnailUrl(fileSlug);
 
         postsMap.set(fileSlug, {
           slug: fileSlug,
           title: title || fileSlug,
+          description: getDescription(data.description, content),
           date,
+          modifiedDate,
+          author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
+          tags: getTags(data.tags),
           thumbnailUrl,
         });
       }
