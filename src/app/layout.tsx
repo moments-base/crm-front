@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteFooter, SiteHeader } from "./_components";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
+const googleAnalyticsId =
+  process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "G-KNKWKC6JL5";
 
 export const viewport: Viewport = {
   themeColor: "#224248",
@@ -110,6 +113,18 @@ export default function RootLayout({
           {children}
           <SiteFooter />
         </AuthProvider>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${googleAnalyticsId}');
+          `}
+        </Script>
       </body>
     </html>
   );
