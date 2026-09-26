@@ -1,0 +1,175 @@
+import { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar, User } from "lucide-react";
+import { getBlogPost, getAllBlogPosts } from "@/app/blog/_lib/blog";
+
+interface BlogPostPageProps {
+  params: Promise<{
+    slug: string;
+  }>;
+}
+
+export async function generateStaticParams() {
+  const posts = await getAllBlogPosts();
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPost(slug);
+
+  if (!post) {
+    return {
+      title: "포스트를 찾을 수 없습니다",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonicalUrl = `/blog/${post.slug}`;
+
+  return {
+    title: post.title,
+    description: post.description,
+    authors: [{ name: post.author }],
+    keywords: post.tags,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url: canonicalUrl,
+      type: "article",
+      publishedTime: new Date(post.date).toISOString(),
+      modifiedTime: post.modifiedDate,
+      authors: [post.author],
+      tags: post.tags,
+      ...(post.thumbnailUrl
+        ? {
+            images: [
+              {
+                url: post.thumbnailUrl,
+                width: 1200,
+                height: 630,
+                alt: post.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      ...(post.thumbnailUrl ? { images: [post.thumbnailUrl] } : {}),
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const { slug } = await params;
+  const post = await getBlogPost(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
+  const postUrl = `${siteUrl}/blog/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.modifiedDate,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl,
+    },
+    author: {
+      "@type": "Organization",
+      name: post.author,
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "MomentsBase",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon.png`,
+      },
+    },
+    ...(post.thumbnailUrl
+      ? { image: new URL(post.thumbnailUrl, siteUrl).toString() }
+      : {}),
+    ...(post.tags.length ? { keywords: post.tags.join(", ") } : {}),
+  };
+
+  return (
+    <div className="min-h-screen bg-white py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      {/* 본문 컨테이너 (리스트 페이지와 동일한 max-w-4xl, px-4 sm:px-6) */}
+      <main className="max-w-4xl mx-auto px-4 sm:px-6">
+        {/* 상단 네비게이션 */}
+        <div className="mb-6">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#224248] transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span>블로그 목록으로</span>
+          </Link>
+        </div>
+
+        <article className="w-full">
+          {/* 포스트 헤더 (리스트 헤더와 동일한 구분선 및 패딩) */}
+          <header className="border-b border-slate-200 pb-6 mb-8">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-snug mb-6">
+              {post.title}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500">
+              <div className="flex items-center gap-1.5">
+                <User className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-slate-700">{post.author}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-slate-400" />
+                <time dateTime={post.date}>{post.date}</time>
+              </div>
+            </div>
+          </header>
+
+          {/* 포스트 본문 */}
+          <div
+            className="blog-prose"
+            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          />
+
+          {/* 포스트 하단 목록 복귀 링크 */}
+          <div className="mt-16 pt-8 border-t border-slate-200 flex items-center justify-between">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#224248] transition-colors group"
+            >
+              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <span>블로그 목록으로 돌아가기</span>
+            </Link>
+          </div>
+        </article>
+      </main>
+    </div>
+  );
+}
