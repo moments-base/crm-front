@@ -1,21 +1,17 @@
-"use client";
+import type { Metadata } from "next";
+import DashboardShell from "./_components/DashboardShell";
 
-import React from "react";
-import Sidebar from "./_components/Sidebar";
-import { DashboardProvider } from "./_context/DashboardContext";
+export const metadata: Metadata = {
+  title: "대시보드",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/dashboard" },
+};
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <DashboardProvider>
-      <div className="min-h-screen bg-background text-foreground lg:flex">
-        <Sidebar />
-        <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-8 lg:px-8 lg:py-10">{children}</div>
-      </div>
-    </DashboardProvider>
-  );
+  return <DashboardShell>{children}</DashboardShell>;
 }
 

@@ -53,6 +53,7 @@ npm run dev
 ---
 title: "화면과 블로그 목록에 표시할 제목"
 date: "YYYY-MM-DD"
+modifiedDate: "YYYY-MM-DD"
 description: "블로그 목록에 표시할 설명"
 seoTitle: "검색 결과와 공유 카드에 사용할 제목"
 seoDescription: "검색 결과와 공유 카드에 사용할 150자 안팎의 설명"
@@ -67,6 +68,7 @@ tags:
 
 - `seoTitle`은 대표 키워드를 자연스럽게 포함하고 실제 본문 주제와 일치시킵니다.
 - `seoDescription`은 핵심 내용과 검색 의도를 명확하게 설명합니다.
+- `modifiedDate`는 글 내용을 실제로 수정한 날에만 갱신합니다.
 - `keywords`는 SEO용, `tags`는 화면 분류용으로 구분합니다.
 - SEO 필드를 생략하면 각각 `title`, `description`, `tags`가 자동으로 사용됩니다.
 - 본문과 관련 없는 키워드를 검색량만 보고 추가하지 않습니다.

@@ -36,7 +36,18 @@ export interface BlogPostMeta {
 
 const DEFAULT_AUTHOR = "MomentsBase 팀";
 
-function getModifiedDate(filePath: string): string {
+function getModifiedDate(dataModifiedDate: unknown, filePath: string): string {
+  if (dataModifiedDate instanceof Date) {
+    return dataModifiedDate.toISOString();
+  }
+
+  if (typeof dataModifiedDate === "string" && dataModifiedDate.trim()) {
+    const parsedDate = new Date(dataModifiedDate.trim());
+    if (!Number.isNaN(parsedDate.getTime())) {
+      return parsedDate.toISOString();
+    }
+  }
+
   return fs.statSync(filePath).mtime.toISOString();
 }
 
@@ -137,7 +148,7 @@ async function parseMarkdownPost(
   }
 
   const date = getValidDate(data.date, filePath);
-  const modifiedDate = getModifiedDate(filePath);
+  const modifiedDate = getModifiedDate(data.modifiedDate, filePath);
   const thumbnailUrl = getThumbnailUrl(slug);
   const description = getDescription(data.description, content);
   const tags = getTags(data.tags);
@@ -215,7 +226,7 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, folderMd);
-        const modifiedDate = getModifiedDate(folderMd);
+        const modifiedDate = getModifiedDate(data.modifiedDate, folderMd);
         const thumbnailUrl = getThumbnailUrl(slug);
         const description = getDescription(data.description, content);
         const tags = getTags(data.tags);
@@ -255,7 +266,7 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, fullPath);
-        const modifiedDate = getModifiedDate(fullPath);
+        const modifiedDate = getModifiedDate(data.modifiedDate, fullPath);
         const thumbnailUrl = getThumbnailUrl(fileSlug);
         const description = getDescription(data.description, content);
         const tags = getTags(data.tags);

@@ -3,8 +3,9 @@ import { ArrowLeft, ShieldCheck, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "개인정보 처리방침 | Moments Base",
+  title: "개인정보 처리방침",
   description: "Moments Base(미니스튜디오)의 개인정보 처리방침입니다.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPolicyPage() {

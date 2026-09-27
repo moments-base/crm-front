@@ -44,7 +44,6 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   alternates: {
-    canonical: siteUrl,
     types: {
       "application/rss+xml": `${siteUrl}/rss.xml`,
     },
