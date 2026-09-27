@@ -6,11 +6,20 @@ import { Mail } from "lucide-react";
 
 export function SiteFooter() {
   const pathname = usePathname();
-  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+  const isLoginPage = pathname === "/login";
+
+  if (
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/")
+  ) {
     return null;
   }
   return (
-    <footer className="mt-auto border-t border-primary/10 py-10 px-6 bg-white">
+    <footer
+      className={`mt-auto border-t border-primary/10 py-10 px-6 bg-white ${
+        isLoginPage ? "hidden lg:block" : ""
+      }`}
+    >
       <div className="max-w-6xl mx-auto flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
