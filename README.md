@@ -44,3 +44,32 @@ npm run dev
 - **오프라인 안전성 (Graceful Offline Fallback)**:
   - 백엔드가 오프라인일 때도 내장 목 데이터를 통해 정상 작동하며 상단/사이드바에 연결 상태가 배지로 표시됩니다.
   - '재연결' 버튼 클릭 시 실시간으로 백엔드 복구를 감지하고 데이터를 동기화합니다.
+
+## 4. 블로그 글 작성 및 SEO 기준
+
+블로그 글은 `public/blog/{slug}/post.md`에 작성합니다. 화면에 표시되는 제목·설명과 검색엔진용 문구를 분리하기 위해 아래 frontmatter 형식을 사용합니다.
+
+```yaml
+---
+title: "화면과 블로그 목록에 표시할 제목"
+date: "YYYY-MM-DD"
+modifiedDate: "YYYY-MM-DD"
+description: "블로그 목록에 표시할 설명"
+seoTitle: "검색 결과와 공유 카드에 사용할 제목"
+seoDescription: "검색 결과와 공유 카드에 사용할 150자 안팎의 설명"
+keywords:
+  - 대표 키워드
+  - 보조 키워드
+author: "MomentsBase 팀"
+tags:
+  - 화면 분류용 태그
+---
+```
+
+- `seoTitle`은 대표 키워드를 자연스럽게 포함하고 실제 본문 주제와 일치시킵니다.
+- `seoDescription`은 핵심 내용과 검색 의도를 명확하게 설명합니다.
+- `modifiedDate`는 글 내용을 실제로 수정한 날에만 갱신합니다.
+- `keywords`는 SEO용, `tags`는 화면 분류용으로 구분합니다.
+- SEO 필드를 생략하면 각각 `title`, `description`, `tags`가 자동으로 사용됩니다.
+- 본문과 관련 없는 키워드를 검색량만 보고 추가하지 않습니다.
+- 대표 키워드 하나와 밀접한 보조 키워드 2~4개를 권장합니다.

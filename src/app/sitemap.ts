@@ -5,6 +5,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllBlogPosts();
+  const latestBlogModifiedDate = posts.reduce<string | undefined>(
+    (latest, post) =>
+      !latest || new Date(post.modifiedDate) > new Date(latest)
+        ? post.modifiedDate
+        : latest,
+    undefined,
+  );
 
   return [
     {
@@ -14,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/blog`,
-      lastModified: posts[0]?.modifiedDate,
+      lastModified: latestBlogModifiedDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },

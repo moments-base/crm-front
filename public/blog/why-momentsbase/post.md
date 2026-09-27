@@ -1,7 +1,15 @@
 ---
 title: "여러 역할을 넘나들며 깨달은 단 하나의 비즈니스 진실"
 date: "2026-09-26"
+modifiedDate: "2026-09-27"
 description: "흩어진 고객 정보를 하나의 맥락으로 연결해 더 깊이 이해하는 것, MomentsBase가 시작된 문제의식과 비전을 소개합니다."
+seoTitle: "CRM에서 발견한 비즈니스 인사이트 | 마케팅보다 고객 이해가 먼저인 이유"
+seoDescription: "효과적인 마케팅은 고객 이해에서 시작됩니다. 흩어진 고객 정보를 연결하는 CRM이 비즈니스에 필요한 이유와 MomentsBase의 비즈니스 인사이트를 소개합니다."
+keywords:
+  - CRM
+  - 비즈니스
+  - 비즈니스 인사이트
+  - 마케팅
 author: "MomentsBase 팀"
 tags:
   - 고객 이해

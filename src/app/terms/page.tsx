@@ -3,8 +3,9 @@ import { ArrowLeft, FileText, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "서비스 이용약관 | Moments Base",
+  title: "서비스 이용약관",
   description: "Moments Base(미니스튜디오)의 서비스 이용약관입니다.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsOfServicePage() {

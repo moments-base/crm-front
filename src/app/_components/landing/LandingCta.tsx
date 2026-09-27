@@ -19,13 +19,13 @@ export function LandingCta() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-highlight/15 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-accent text-xs font-bold backdrop-blur-xs border border-white/10">
-          고객을 이해하고 기억하는 가장 스마트한 시작
+          고객을 이해하고 기억하는 가장 심플한 CRM
         </div>
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug break-keep">
           단순한 기억의 한계를 넘어,{" "}
           <br className="hidden sm:inline" />
-          고객을 자동으로 기억하는 솔루션을 경험해보세요.
+          고객을 자동으로 기억하는 CRM 프로그램을 경험해보세요.
         </h2>
 
         <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-xl mx-auto leading-relaxed break-keep">
@@ -37,7 +37,7 @@ export function LandingCta() {
             href={isAuthenticated ? "/dashboard/customers" : "/login"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-highlight hover:bg-highlight/90 transition-all shadow-md shadow-highlight/25 group"
           >
-            <span>지금 무료로 시작하기</span>
+            <span>무료 CRM으로 시작하기</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

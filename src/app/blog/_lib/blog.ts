@@ -9,6 +9,9 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
   date: string;
   modifiedDate: string;
   author: string;
@@ -21,6 +24,9 @@ export interface BlogPostMeta {
   slug: string;
   title: string;
   description: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
   date: string;
   modifiedDate: string;
   author: string;
@@ -30,7 +36,18 @@ export interface BlogPostMeta {
 
 const DEFAULT_AUTHOR = "MomentsBase 팀";
 
-function getModifiedDate(filePath: string): string {
+function getModifiedDate(dataModifiedDate: unknown, filePath: string): string {
+  if (dataModifiedDate instanceof Date) {
+    return dataModifiedDate.toISOString();
+  }
+
+  if (typeof dataModifiedDate === "string" && dataModifiedDate.trim()) {
+    const parsedDate = new Date(dataModifiedDate.trim());
+    if (!Number.isNaN(parsedDate.getTime())) {
+      return parsedDate.toISOString();
+    }
+  }
+
   return fs.statSync(filePath).mtime.toISOString();
 }
 
@@ -62,6 +79,10 @@ function getTags(dataTags: unknown): string[] {
   }
 
   return [];
+}
+
+function getOptionalText(value: unknown, fallback: string): string {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
 /**
@@ -127,17 +148,23 @@ async function parseMarkdownPost(
   }
 
   const date = getValidDate(data.date, filePath);
-  const modifiedDate = getModifiedDate(filePath);
+  const modifiedDate = getModifiedDate(data.modifiedDate, filePath);
   const thumbnailUrl = getThumbnailUrl(slug);
+  const description = getDescription(data.description, content);
+  const tags = getTags(data.tags);
+  const keywords = getTags(data.keywords);
 
   return {
     slug,
     title: title || slug,
-    description: getDescription(data.description, content),
+    description,
+    seoTitle: getOptionalText(data.seoTitle, title || slug),
+    seoDescription: getOptionalText(data.seoDescription, description),
+    keywords: keywords.length ? keywords : tags,
     date,
     modifiedDate,
     author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
-    tags: getTags(data.tags),
+    tags,
     contentHtml,
     thumbnailUrl,
   };
@@ -199,17 +226,23 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, folderMd);
-        const modifiedDate = getModifiedDate(folderMd);
+        const modifiedDate = getModifiedDate(data.modifiedDate, folderMd);
         const thumbnailUrl = getThumbnailUrl(slug);
+        const description = getDescription(data.description, content);
+        const tags = getTags(data.tags);
+        const keywords = getTags(data.keywords);
 
         postsMap.set(slug, {
           slug,
           title: title || slug,
-          description: getDescription(data.description, content),
+          description,
+          seoTitle: getOptionalText(data.seoTitle, title || slug),
+          seoDescription: getOptionalText(data.seoDescription, description),
+          keywords: keywords.length ? keywords : tags,
           date,
           modifiedDate,
           author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
-          tags: getTags(data.tags),
+          tags,
           thumbnailUrl,
         });
       }
@@ -233,17 +266,23 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
         }
 
         const date = getValidDate(data.date, fullPath);
-        const modifiedDate = getModifiedDate(fullPath);
+        const modifiedDate = getModifiedDate(data.modifiedDate, fullPath);
         const thumbnailUrl = getThumbnailUrl(fileSlug);
+        const description = getDescription(data.description, content);
+        const tags = getTags(data.tags);
+        const keywords = getTags(data.keywords);
 
         postsMap.set(fileSlug, {
           slug: fileSlug,
           title: title || fileSlug,
-          description: getDescription(data.description, content),
+          description,
+          seoTitle: getOptionalText(data.seoTitle, title || fileSlug),
+          seoDescription: getOptionalText(data.seoDescription, description),
+          keywords: keywords.length ? keywords : tags,
           date,
           modifiedDate,
           author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
-          tags: getTags(data.tags),
+          tags,
           thumbnailUrl,
         });
       }
