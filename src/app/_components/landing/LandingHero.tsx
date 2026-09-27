@@ -17,17 +17,21 @@ export function LandingHero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
         {/* Left Column: Copy & CTAs */}
         <div className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left space-y-6">
+          <p className="inline-flex rounded-full border border-primary/15 bg-primary/5 px-3.5 py-1.5 text-xs font-bold text-primary">
+            고객을 기억하는 무료 CRM 프로그램
+          </p>
+
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
-            고객을 이해하는 순간,{" "}
+            고객을 이해하는 CRM,{" "}
             <br className="hidden sm:inline" />
             <span className="text-primary">비즈니스는 성장</span>합니다.
           </h1>
 
           {/* Description */}
           <p className="max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
-            간단한 입력만으로 고객을 자동으로 기억합니다.<br />
-            고객의 상태와 <strong className="font-semibold text-slate-800">다음에 해야 할 행동(Next Action)</strong>부터 전체 퍼널 진단까지 한눈에 확인하세요.
+            Moments Base는 간단한 입력만으로 고객을 자동으로 기억하는 고객관리프로그램입니다.<br />
+            고객의 상태와 <strong className="font-semibold text-slate-800">다음에 해야 할 행동(Next Action)</strong>부터 영업 파이프라인 진단까지 한눈에 확인하세요.
           </p>
 
           {/* Call to Actions */}
@@ -36,7 +40,7 @@ export function LandingHero() {
               href={isAuthenticated ? "/dashboard/customers" : "/login"}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
             >
-              <span>무료로 시작하기</span>
+              <span>무료 CRM 시작하기</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a

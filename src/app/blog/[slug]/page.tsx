@@ -33,22 +33,22 @@ export async function generateMetadata({
   const canonicalUrl = `/blog/${post.slug}`;
 
   return {
-    title: post.title,
-    description: post.description,
+    title: post.seoTitle,
+    description: post.seoDescription,
     authors: [{ name: post.author }],
-    keywords: post.tags,
+    keywords: post.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title: post.seoTitle,
+      description: post.seoDescription,
       url: canonicalUrl,
       type: "article",
       publishedTime: new Date(post.date).toISOString(),
       modifiedTime: post.modifiedDate,
       authors: [post.author],
-      tags: post.tags,
+      tags: post.keywords,
       ...(post.thumbnailUrl
         ? {
             images: [
@@ -56,7 +56,7 @@ export async function generateMetadata({
                 url: post.thumbnailUrl,
                 width: 1200,
                 height: 630,
-                alt: post.title,
+                alt: post.seoTitle,
               },
             ],
           }
@@ -64,8 +64,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.description,
+      title: post.seoTitle,
+      description: post.seoDescription,
       ...(post.thumbnailUrl ? { images: [post.thumbnailUrl] } : {}),
     },
   };
@@ -85,7 +85,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    alternativeHeadline: post.seoTitle,
+    description: post.seoDescription,
     datePublished: post.date,
     dateModified: post.modifiedDate,
     mainEntityOfPage: {
@@ -109,7 +110,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ...(post.thumbnailUrl
       ? { image: new URL(post.thumbnailUrl, siteUrl).toString() }
       : {}),
-    ...(post.tags.length ? { keywords: post.tags.join(", ") } : {}),
+    ...(post.keywords.length
+      ? { keywords: post.keywords.join(", ") }
+      : {}),
   };
 
   return (
