@@ -9,7 +9,7 @@ export default function LoginPage() {
     useGoogleSignIn();
 
   return (
-    <main className="min-h-screen bg-white lg:flex lg:items-center lg:bg-[#f3f6f6] lg:px-6 lg:py-12">
+    <main className="min-h-svh bg-white lg:flex lg:min-h-screen lg:items-center lg:bg-[#f3f6f6] lg:px-6 lg:py-12">
       <MobileLoginView
         isAuthenticated={isAuthenticated}
         onGoogleLogin={handleGoogleLogin}

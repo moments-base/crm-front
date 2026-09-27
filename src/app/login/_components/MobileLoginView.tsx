@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";
 
 interface MobileLoginViewProps {
@@ -13,19 +14,19 @@ export default function MobileLoginView({
   onGoogleLogin,
 }: MobileLoginViewProps) {
   return (
-    <section className="flex min-h-screen flex-col px-5 pb-6 pt-8 lg:hidden">
+    <section className="flex min-h-svh flex-col px-5 pb-6 pt-8 lg:hidden">
       <Link href="/" className="text-sm font-bold tracking-tight text-primary">
         Moments Base
       </Link>
 
       <div className="flex flex-1 flex-col items-center justify-center pb-8 text-center">
         <Image
-          src="/charactor/sales-character.png"
+          src={signinCharacter}
           alt="Moments Base 세일즈 캐릭터"
           width={360}
           height={360}
           priority
-          className="mb-6 h-auto w-[min(72vw,300px)] object-contain"
+          className="mb-6 h-auto w-[min(60vw,240px)] object-contain"
         />
         <h1 className="text-2xl font-extrabold leading-snug tracking-[-0.04em] text-slate-950">
           다시 오신 것을

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { AuthUser } from "@/types/auth";
+import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";
 
 interface DesktopLoginViewProps {
@@ -93,12 +94,12 @@ export default function DesktopLoginView({
       <section className="relative hidden overflow-hidden border-l border-primary/10 bg-white p-8 lg:flex lg:items-center lg:justify-center xl:p-12">
         <div className="relative flex h-full w-full items-center justify-center">
           <Image
-            src="/charactor/sales-character.png"
+            src={signinCharacter}
             alt="Moments Base 세일즈 캐릭터"
             width={560}
             height={560}
             priority
-            className="relative h-auto w-full max-w-[520px] object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
+            className="relative h-auto w-full max-w-[420px] object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
           />
         </div>
       </section>
