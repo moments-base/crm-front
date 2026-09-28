@@ -1,4 +1,5 @@
 import {
+  CalendarDays,
   Filter,
   LayoutDashboard,
   Users,
@@ -23,6 +24,12 @@ export const SidebarItems: Array<SidebarItemType> = [
     items: [
       { label: "고객 목록", icon: Users, href: "/dashboard/customers" },
       { label: "고객 퍼널", icon: Filter, href: "/dashboard/funnels" },
+    ],
+  },
+  {
+    label: "일정 관리",
+    items: [
+      { label: "일정 캘린더", icon: CalendarDays, href: "/dashboard/calendar" },
     ],
   },
 ];
