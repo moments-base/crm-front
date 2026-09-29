@@ -17,13 +17,10 @@ export function LandingHero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
         {/* Left Column: Copy & CTAs */}
         <div className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left space-y-6">
-          <p className="inline-flex rounded-full border border-primary/15 bg-primary/5 px-3.5 py-1.5 text-xs font-bold text-primary">
-            고객을 기억하는 무료 CRM 프로그램
-          </p>
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
-            고객을 이해하는 CRM,{" "}
+            고객을 이해하면,{" "}
             <br className="hidden sm:inline" />
             <span className="text-primary">비즈니스는 성장</span>합니다.
           </h1>
@@ -40,16 +37,16 @@ export function LandingHero() {
               href={isAuthenticated ? "/dashboard/customers" : "/login"}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
             >
-              <span>무료 CRM 시작하기</span>
+              <span>무료로 시작하기</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <a
-              href="#philosophy"
+            <Link
+              href="/blog"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-primary bg-white border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-all shadow-2xs"
             >
-              <span>철학 & 기능 보기</span>
+              <span>비즈니스 철학</span>
               <ChevronRight className="w-4 h-4 text-sub" />
-            </a>
+            </Link>
           </div>
         </div>
 

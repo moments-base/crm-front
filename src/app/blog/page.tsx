@@ -123,14 +123,11 @@ export default async function BlogListPage() {
         <div className="border-b border-slate-200 pb-6 mb-8">
           <div className="flex items-baseline justify-between">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              CRM과 고객관리를 위한 비즈니스 인사이트
+              고객관리를 위한 비즈니스 인사이트
             </h1>
-            <span className="text-xs text-slate-400 font-medium">
-              총 {posts.length}개의 글
-            </span>
           </div>
           <p className="max-w-2xl text-slate-500 text-sm leading-6 mt-2 break-keep">
-            고객을 더 깊이 이해하는 CRM과 고객관리 방법부터 마케팅, 영업,
+            고객을 더 깊이 이해하는 방법과 고객관리 방법부터 마케팅, 영업,
             비즈니스 성장에 필요한 실무 인사이트까지 전합니다.
           </p>
         </div>
@@ -166,29 +163,12 @@ export default async function BlogListPage() {
 
                 {/* 중앙: 메타(카테고리/작성자/날짜) + 제목 */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
-                    <span>{post.author}</span>
-                    <span>·</span>
-                    <time dateTime={post.date}>{post.date}</time>
-                  </div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#224248] transition-colors line-clamp-2">
                     {post.title}
                   </h2>
                   <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm leading-5 text-slate-500">
                     {post.description}
                   </p>
-                  {post.tags.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5" aria-label="글 주제">
-                      {post.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-primary/5 px-2 py-0.5 text-[10px] font-medium text-primary"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
                 {/* 우측: 읽기 화살표 */}
