@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { RefreshCw, Search, Plus } from "lucide-react";
 import type {
   CustomerFunnelRequest,
@@ -15,6 +16,7 @@ import { useCustomerFunnel } from "./_hook/useCustomerFunnel";
 import { useUpdateCustomerFunnel } from "./_hook/useUpdateCustomerFunnel";
 
 export default function CustomerFunnelsPage() {
+  const router = useRouter();
   const { funnels, customers, isLoading, error: queryError, loadFunnels } =
     useCustomerFunnel();
   const { createFunnel, isCreating, createError } =
@@ -30,6 +32,21 @@ export default function CustomerFunnelsPage() {
   const [selectedFunnel, setSelectedFunnel] = useState<CustomerFunnelResponse | null>(null);
   const [formStatus, setFormStatus] = useState<CustomerFunnelStatus | null>(null);
 
+  useEffect(() => {
+    const syncFunnelFromUrl = () => {
+      const funnelId = new URLSearchParams(window.location.search).get("funnelId");
+      const funnel = funnelId ? funnels.find((item) => item.id === funnelId) ?? null : null;
+      setSelectedFunnel(funnel);
+      if (funnel) setFormStatus(null);
+    };
+    const initialSync = window.setTimeout(syncFunnelFromUrl, 0);
+    window.addEventListener("popstate", syncFunnelFromUrl);
+    return () => {
+      window.clearTimeout(initialSync);
+      window.removeEventListener("popstate", syncFunnelFromUrl);
+    };
+  }, [funnels]);
+
   const filteredFunnels = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return funnels;
@@ -43,11 +60,21 @@ export default function CustomerFunnelsPage() {
   const openCreate = (status: CustomerFunnelStatus = "POTENTIAL") => {
     setSelectedFunnel(null);
     setFormStatus(status);
+    router.replace("/dashboard/funnels", { scroll: false });
+  };
+
+  const openFunnelDetail = (funnel: CustomerFunnelResponse) => {
+    setSelectedFunnel(funnel);
+    setFormStatus(null);
+    router.push(`/dashboard/funnels?funnelId=${encodeURIComponent(funnel.id)}`, {
+      scroll: false,
+    });
   };
 
   const closeForm = () => {
     setSelectedFunnel(null);
     setFormStatus(null);
+    router.replace("/dashboard/funnels", { scroll: false });
   };
 
   const moveFunnel = async (funnelId: string, status: CustomerFunnelStatus) => {
@@ -121,7 +148,7 @@ export default function CustomerFunnelsPage() {
         <CustomerFunnelBox
           funnels={filteredFunnels}
           isLoading={isLoading}
-          onSelectFunnel={setSelectedFunnel}
+          onSelectFunnel={openFunnelDetail}
           onOpenCreate={openCreate}
           onMoveFunnel={moveFunnel}
         />
