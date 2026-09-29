@@ -73,7 +73,7 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  const [post, posts] = await Promise.all([getBlogPost(slug), getAllBlogPosts()]);
 
   if (!post) {
     notFound();
@@ -161,16 +161,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 
-          {/* 포스트 하단 목록 복귀 링크 */}
-          <div className="mt-16 pt-8 border-t border-slate-200 flex items-center justify-between">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#224248] transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-              <span>블로그 목록으로 돌아가기</span>
-            </Link>
-          </div>
+          <section className="mt-16 border-t border-slate-200 pt-8">
+            <h2 className="mb-3 text-sm font-bold text-slate-900">블로그 글</h2>
+            <ul className="divide-y divide-slate-100">
+              {posts.map((blogPost) => (
+                <li key={blogPost.slug}>
+                  <Link
+                    href={`/blog/${blogPost.slug}`}
+                    className="block py-3 text-sm text-slate-600 transition-colors hover:text-[#224248]"
+                  >
+                    {blogPost.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </article>
       </main>
     </div>
