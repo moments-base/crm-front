@@ -12,7 +12,6 @@ export interface CalenderBasicInfo {
   endTime?: string | null; // LocalDateTime ISO string: e.g. "2026-10-01T11:00:00"
   title: string;
   content: string;
-  active: boolean;
 }
 
 export interface CalenderAiInfo {

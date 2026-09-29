@@ -58,13 +58,10 @@ export default function SelectedDateScheduleList({
                   <p className="text-sm font-extrabold text-primary">{time}</p>
                   {endTime && <p className="mt-0.5 text-[10px] text-slate-400">~ {endTime}</p>}
                 </div>
-                <span className={`mt-1 h-9 w-1 shrink-0 rounded-full ${calender.basicInfo.active ? "bg-accent" : "bg-slate-300"}`} />
+                <span className="mt-1 h-9 w-1 shrink-0 rounded-full bg-accent" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-bold text-primary">{calender.basicInfo.title}</h3>
-                    <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${calender.basicInfo.active ? "bg-accent/10 text-primary" : "bg-slate-100 text-slate-500"}`}>
-                      {calender.basicInfo.active ? "진행 중" : "완료"}
-                    </span>
                   </div>
                   {calender.customerInfo?.customerName && (
                     <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">

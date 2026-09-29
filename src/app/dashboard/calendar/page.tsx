@@ -77,7 +77,6 @@ export default function CalendarPage() {
         extendedProps: {
           calender: item,
           customerName: item.customerInfo?.customerName,
-          active: item.basicInfo.active,
           hasAiInfo: Boolean(
             item.aiInfo?.summary || item.aiInfo?.objectives || item.aiInfo?.customerStatus
           ),
@@ -166,6 +165,7 @@ export default function CalendarPage() {
               <div className="sm:hidden">
                 <CalendarMobileWeekList
                   events={events}
+                  selectedDate={selectedDate}
                   onDateSelect={setSelectedDate}
                 />
               </div>
