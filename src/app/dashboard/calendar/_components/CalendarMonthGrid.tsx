@@ -134,7 +134,6 @@ export default function CalendarMonthGrid({
               title={info.event.title}
               startTime={startTime}
               customerName={props.customerName}
-              active={props.active}
               hasAiInfo={props.hasAiInfo}
             />
           );
