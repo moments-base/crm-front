@@ -2,7 +2,7 @@
   --fc-border-color: #e2e8f0;
   --fc-page-bg-color: #ffffff;
   --fc-neutral-bg-color: #f8fafc;
-  --fc-today-bg-color: rgba(68, 161, 164, 0.08);
+  --fc-today-bg-color: rgba(68, 161, 164, 0.12);
   --fc-now-indicator-color: #ff9a00;
 }
 
@@ -90,9 +90,12 @@
   cursor: pointer;
 }
 
-.crm-calendar .crm-calendar-day-selected .fc-daygrid-day-frame {
+.crm-calendar .crm-calendar-day-selected {
   background: rgba(68, 161, 164, 0.1);
-  box-shadow: inset 0 0 0 2px rgba(68, 161, 164, 0.42);
+}
+
+.crm-calendar .crm-calendar-day-today {
+  background: rgba(68, 161, 164, 0.12);
 }
 
 .crm-calendar .crm-calendar-day-selected .fc-daygrid-day-number {
@@ -108,8 +111,28 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  cursor: default;
-  pointer-events: none;
+  cursor: pointer;
+}
+
+.crm-calendar-empty-day {
+  padding: 3px 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.crm-calendar .fc-list-event-dot {
+  display: none;
+}
+
+.crm-calendar .crm-calendar-list-day.crm-calendar-list-today {
+  background: rgba(68, 161, 164, 0.12);
+  box-shadow: inset 3px 0 #224248;
+}
+
+.crm-calendar .crm-calendar-list-day {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  color: #224248;
 }
 
 .crm-calendar .fc-daygrid-more-link {
