@@ -15,6 +15,7 @@ import type {
   CalenderResponse,
   CalenderUpdateRequest,
 } from "@/types/calender";
+import CustomerIdentityRow from "../../_components/CustomerIdentityRow";
 
 interface CalenderFormPanelProps {
   calender?: CalenderResponse | null;
@@ -84,6 +85,10 @@ export default function CalenderFormPanel({
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
     calender?.customerInfo?.customerId ?? ""
   );
+  const selectedCustomer = customers.find((customer) => customer.id === selectedCustomerId);
+  const customerDisplayName =
+    selectedCustomer?.name || calender?.customerInfo?.customerName || "";
+  const customerAffiliation = selectedCustomer?.affiliation;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -137,7 +142,7 @@ export default function CalenderFormPanel({
         onClick={onClose}
         className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px]"
       />
-      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full sm:max-w-md flex-col border-l border-primary/15 bg-white shadow-2xl">
+      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-primary/15 bg-white shadow-2xl sm:w-[500px]">
         <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <p className="text-[10px] font-bold tracking-wider text-sub">CALENDAR SCHEDULE</p>
@@ -157,6 +162,13 @@ export default function CalenderFormPanel({
 
         <form onSubmit={submit} className="flex flex-1 flex-col overflow-hidden">
           <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:space-y-5 sm:px-6 sm:py-6">
+            {customerDisplayName && (
+              <CustomerIdentityRow
+                customerId={selectedCustomerId}
+                name={customerDisplayName}
+                affiliation={customerAffiliation}
+              />
+            )}
             <Field label="일정 제목" required icon={FileText}>
               <input
                 name="title"

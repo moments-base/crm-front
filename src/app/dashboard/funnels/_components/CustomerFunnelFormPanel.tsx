@@ -17,23 +17,7 @@ import type {
   CustomerFunnelResponse,
   CustomerFunnelStatus,
 } from "@/types/funnel";
-
-const AVATAR_COLORS = [
-  "bg-primary text-white",
-  "bg-sub text-white",
-  "bg-accent text-white",
-  "bg-highlight text-white",
-  "bg-brand-deep text-white",
-  "bg-brand-teal text-white",
-];
-
-function getAvatarColor(name: string) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
+import CustomerIdentityRow from "../../_components/CustomerIdentityRow";
 
 interface CustomerFunnelFormPanelProps {
   funnel?: CustomerFunnelResponse | null;
@@ -68,7 +52,8 @@ export default function CustomerFunnelFormPanel({
 
   const selectedCustomer = customers.find((c) => c.id === selectedCustomerId);
   const customerDisplayName = funnel?.customerName || selectedCustomer?.name || "고객";
-  const avatarColor = getAvatarColor(customerDisplayName);
+  const customerAffiliation =
+    funnel?.customerAffiliation || selectedCustomer?.affiliation;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -105,7 +90,7 @@ export default function CustomerFunnelFormPanel({
         onClick={onClose}
         className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px]"
       />
-      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full sm:max-w-md flex-col border-l border-primary/15 bg-white shadow-2xl">
+      <aside className="animate-slideLeft fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-primary/15 bg-white shadow-2xl sm:w-[500px]">
         {/* Header */}
         <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
@@ -128,25 +113,11 @@ export default function CustomerFunnelFormPanel({
           <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:space-y-5 sm:px-6 sm:py-6">
             {/* Customer Profile Banner Card */}
             {(funnel || selectedCustomer) && (
-              <div className="flex items-center gap-3 pb-3 sm:pb-3.5">
-                <span
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
-                >
-                  {customerDisplayName.slice(0, 1)}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <p className="truncate text-sm font-bold text-primary">
-                      {customerDisplayName}
-                    </p>
-                    {(funnel?.customerAffiliation || selectedCustomer?.affiliation) && (
-                      <span className="truncate rounded-md bg-sub/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[120px]">
-                        {funnel?.customerAffiliation || selectedCustomer?.affiliation}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
+              <CustomerIdentityRow
+                customerId={selectedCustomerId}
+                name={customerDisplayName}
+                affiliation={customerAffiliation}
+              />
             )}
 
             {/* Title / Goal */}

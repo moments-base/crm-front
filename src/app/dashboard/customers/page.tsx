@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ChevronRight,
   Mail,
@@ -33,6 +34,7 @@ function getAvatarColor(name: string) {
 }
 
 export default function CustomersPage() {
+  const router = useRouter();
   const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const autoOpenedTeamIdRef = useRef<string | null>(null);
@@ -56,6 +58,31 @@ export default function CustomersPage() {
       }
     }
   }, [isLoading, team, customers.length]);
+
+  useEffect(() => {
+    const syncCustomerFromUrl = () => {
+      const customerId = new URLSearchParams(window.location.search).get("customerId");
+      setSelectedCustomerId(customerId);
+    };
+    const initialSync = window.setTimeout(syncCustomerFromUrl, 0);
+    window.addEventListener("popstate", syncCustomerFromUrl);
+    return () => {
+      window.clearTimeout(initialSync);
+      window.removeEventListener("popstate", syncCustomerFromUrl);
+    };
+  }, []);
+
+  const openCustomerDetail = (customerId: string) => {
+    setSelectedCustomerId(customerId);
+    router.push(`/dashboard/customers?customerId=${encodeURIComponent(customerId)}`, {
+      scroll: false,
+    });
+  };
+
+  const closeCustomerDetail = () => {
+    setSelectedCustomerId(null);
+    router.replace("/dashboard/customers", { scroll: false });
+  };
 
   return (
     <div className="min-h-screen">
@@ -147,7 +174,7 @@ export default function CustomersPage() {
                   return (
                     <article
                       key={customer.id}
-                      onClick={() => setSelectedCustomerId(customer.id)}
+                      onClick={() => openCustomerDetail(customer.id)}
                       className="cursor-pointer p-4 transition-colors hover:bg-slate-50/80 active:bg-slate-100/60"
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -219,7 +246,7 @@ export default function CustomersPage() {
                       return (
                         <tr
                           key={customer.id}
-                          onClick={() => setSelectedCustomerId(customer.id)}
+                          onClick={() => openCustomerDetail(customer.id)}
                           className="group h-14 cursor-pointer transition-colors hover:bg-slate-50/80"
                         >
                           <td className="px-5 pr-4">
@@ -298,7 +325,7 @@ export default function CustomersPage() {
         <CustomerDetailPanel
           key={selectedCustomerId}
           customerId={selectedCustomerId}
-          onClose={() => setSelectedCustomerId(null)}
+          onClose={closeCustomerDetail}
           onUpdated={loadCustomers}
         />
       )}
