@@ -1,31 +1,31 @@
 "use client";
 
-import { Code2, Palette, TrendingUp } from "lucide-react";
+import { Gem, Goal, UserSearch } from "lucide-react";
 
 const questions = [
   {
-    icon: TrendingUp,
+    icon: Gem,
     badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
     iconBg: "bg-accent text-white",
-    mainQuestion: "어떻게 하면 고객이 우리 제품을 쓰도록 설득할 수 있을까?",
+    mainQuestion: "우리는 고객에게 어떤 가치를 제공할 수 있을까?",
     answer:
-      "고객 한 명 한 명을 기억하고 적시에 소통할 때, 비로소 진정성 있는 제안과 전환이 일어납니다.",
+      "우리가 잘하는 일과 해결할 수 있는 문제를 알아야 고객에게 분명한 가치를 약속할 수 있습니다.",
   },
   {
-    icon: Palette,
+    icon: UserSearch,
     badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
     iconBg: "bg-sub text-white",
-    mainQuestion: "어떻게 하면 고객에게 직관적인 UI/UX를 제공할 수 있을까?",
+    mainQuestion: "우리가 생각하는 고객이 실제 고객과 같을까?",
     answer:
-      "고객의 행동 흐름과 여정을 온전히 이해할 때, 비로소 불필요함을 덜어낸 직관적인 인터페이스가 완성됩니다.",
+      "고객의 기록과 행동을 꾸준히 살펴야 상상 속 고객이 아닌 실제 고객의 상황과 필요를 이해할 수 있습니다.",
   },
   {
-    icon: Code2,
+    icon: Goal,
     badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
     iconBg: "bg-primary text-white",
-    mainQuestion: "어떻게 하면 오류 없는 서비스를 만들 수 있을까?",
+    mainQuestion: "우리와 고객은 같은 방향을 보고 있을까?",
     answer:
-      "고객의 실제 사용 환경과 맥락을 깊이 이해해야만 진짜 문제를 해결하는 제품을 만들 수 있습니다.",
+      "우리의 강점과 고객의 필요가 만나는 지점을 발견할 때 제품과 비즈니스의 다음 방향이 선명해집니다.",
   },
 ];
 
@@ -39,12 +39,12 @@ export function LandingPhilosophy() {
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight break-keep leading-snug">
-            우리는 고객을 얼마나 알고 있을까요? <br />
-            <span className="text-primary">모든 비즈니스는 고객을 이해하는 것부터 시작됩니다.</span>
+            나의 비즈니스를 알고, 고객을 이해할 때<br className="hidden sm:inline" />
+            <span className="text-primary">우리가 나아갈 방향이 선명해집니다.</span>
           </h2>
           <p className="text-xs sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
-            내가 누구에게 팔고 있고, 누가 나의 제품을 사용하고 있는가? <br className="hidden sm:inline" />
-            비즈니스의 모든 고민과 성장의 답은 언제나 <strong>'고객을 깊이 이해하는 일'</strong>에 있습니다.
+            우리는 무엇을 제공할 수 있고, 고객은 무엇을 원하고 있는가? <br className="hidden sm:inline" />
+            좋은 비즈니스는 <strong>'두 가치가 만나는 지점'</strong>에서 시작됩니다.
           </p>
         </div>
 

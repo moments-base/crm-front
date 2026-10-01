@@ -27,13 +27,14 @@ export function LandingManifesto() {
         {/* Right: Headline & Narrative */}
         <div className="md:col-span-7 text-center md:text-left space-y-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.25] break-keep">
-            "수많은 고객, 언제까지 <br />
-            <span className="text-primary">사람의 기억</span>에만 의존할 수 있을까요?"
+            "고객은 말하고 있습니다. <br />
+            우리는 그 <span className="text-primary">목소리</span>를 이해하고 있을까요?"
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal break-keep">
-            시간이 지나면 기억은 흐려지고, 중요한 정보는 누락됩니다. 고객이 왜 이탈했는지조차 파악하기 어렵습니다.<br className="hidden sm:inline" />
-            이러한 문제를 해결하기 위해 <strong className="font-semibold text-primary">Moments Base</strong>가 시작되었습니다.
+            상담 기록과 메모에는 고객의 필요와 망설임, 기대가 담겨 있습니다.<br className="hidden sm:inline" />
+            하지만 기록이 흩어지면 그 맥락을 놓치기 쉽습니다.<br className="hidden sm:inline" />
+            고객의 목소리를 하나의 흐름으로 이해하기 위해 <strong className="font-semibold text-primary">Moments Base</strong>가 시작되었습니다.
           </p>
         </div>
       </div>

@@ -19,17 +19,17 @@ export function LandingCta() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-highlight/15 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-accent text-xs font-bold backdrop-blur-xs border border-white/10">
-          고객을 이해하고 기억하는 간편한 고객 관리
+          나의 비즈니스를 알고, 나의 고객을 이해하는 CRM
         </div>
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug break-keep">
-          단순한 기록을 넘어,{" "}
+          고객의 목소리를 이해하고,{" "}
           <br className="hidden sm:inline" />
-          고객을 기억하고 다음 행동을 제안합니다.
+          비즈니스의 다음 방향을 발견하세요.
         </h2>
 
         <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-xl mx-auto leading-relaxed break-keep">
-          고객 정보 한 줄 입력으로 히스토리를 요약하고, 다음 행동을 추천받으며, 전체 퍼널 이탈을 실시간으로 진단할 수 있습니다.
+          고객의 기록을 하나의 맥락으로 정리하고, 다음 행동과 전체 고객 흐름을 확인해 우리가 개선할 지점을 발견할 수 있습니다.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">

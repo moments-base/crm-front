@@ -12,10 +12,11 @@ export function LandingFeatures() {
         {/* Section Header */}
         <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight break-keep leading-snug">
-            고객을 이해하는 <span className="text-primary">두 가지 핵심 기능</span>
+            고객의 목소리를 이해하는 <br className="sm:hidden" />
+            <span className="text-primary">두 가지 관점</span>
           </h2>
           <p className="text-xs sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
-            개인 고객의 상태와 다음 할 일부터, 전체 고객 퍼널의 흐름까지 한눈에 확인하세요.
+            한 사람의 기록에서 고객의 현재 필요를 읽고, 전체 퍼널에서 비즈니스의 흐름을 확인하세요.
           </p>
         </div>
 
@@ -33,10 +34,10 @@ export function LandingFeatures() {
 
               <div className="space-y-1.5 sm:space-y-2">
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 leading-snug break-keep pt-0.5 sm:pt-1">
-                  고객의 현재 상태를 요약하고 Next Action을 추천합니다
+                  한 사람의 기록에서 고객의 현재 필요를 읽습니다
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed break-keep">
-                  미팅이나 상담 후 간단한 기록을 남기면, 고객의 현재 상태를 한눈에 파악하도록 요약하고 <strong className="font-semibold text-primary">다음 단계로 나아가기 위한 액션(Next Action)</strong>을 추천합니다.
+                  미팅이나 상담 후 기록을 남기면 고객의 현재 상황과 관심사를 한눈에 파악하도록 요약하고, <strong className="font-semibold text-primary">관계를 이어갈 다음 행동(Next Action)</strong>을 추천합니다.
                 </p>
               </div>
 
@@ -71,7 +72,7 @@ export function LandingFeatures() {
 
             <div className="border-t border-slate-200/60 pt-3.5 sm:pt-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-normal break-keep flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-              <span>상담 기록을 분석하여 다음 액션을 놓치지 않도록 가이드</span>
+              <span>고객이 남긴 맥락을 기억하고 다음 소통을 놓치지 않도록 가이드</span>
             </div>
           </div>
 
@@ -87,10 +88,10 @@ export function LandingFeatures() {
 
               <div className="space-y-1.5 sm:space-y-2">
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 leading-snug break-keep pt-0.5 sm:pt-1">
-                  고객 퍼널로 관계의 전체 흐름을 봅니다
+                  전체 퍼널에서 비즈니스의 방향을 확인합니다
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed break-keep">
-                  잠재 고객부터 충성 고객까지 단계별로 고객을 분류하고, 큰 틀에서 고객이 어느 단계에 머무르고 있는지 한눈에 파악합니다.
+                  잠재 고객부터 충성 고객까지 관계의 단계를 살펴보고, 고객이 어디에 머무르는지 파악해 우리가 개선할 지점을 확인합니다.
                 </p>
               </div>
 
@@ -127,7 +128,7 @@ export function LandingFeatures() {
 
             <div className="border-t border-slate-200/60 pt-3.5 sm:pt-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-normal break-keep flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-sub shrink-0" />
-              <span>잠재 고객부터 충성 고객까지 전체 라이프사이클을 체계적으로 관리</span>
+              <span>고객의 흐름을 통해 우리의 제안과 관계에서 개선할 지점을 확인</span>
             </div>
           </div>
         </div>
