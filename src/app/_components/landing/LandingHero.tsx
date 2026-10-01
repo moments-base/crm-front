@@ -20,15 +20,15 @@ export function LandingHero() {
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
-            고객을 이해하면,{" "}
+            나의 비즈니스를 알고,{" "}
             <br className="hidden sm:inline" />
-            <span className="text-primary">비즈니스는 성장</span>합니다.
+            <span className="text-primary">나의 고객을 이해</span>하세요.
           </h1>
 
           {/* Description */}
           <p className="max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
-            Moments Base는 간단한 입력만으로 고객을 자동으로 기억하는 고객관리프로그램입니다.<br />
-            고객의 상태와 <strong className="font-semibold text-slate-800">다음에 해야 할 행동(Next Action)</strong>부터 영업 파이프라인 진단까지 한눈에 확인하세요.
+            Moments Base는 고객의 기록과 목소리를 하나의 맥락으로 정리하는 프로그램입니다.<br />
+            우리가 제공하는 가치와 <strong className="font-semibold text-slate-800">고객이 원하는 가치</strong>가 같은 방향을 향하고 있는지 확인하세요.
           </p>
 
           {/* Call to Actions */}

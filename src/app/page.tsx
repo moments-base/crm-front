@@ -6,9 +6,9 @@ import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingComparison } from "./_components/landing/LandingComparison";
 import { LandingCta } from "./_components/landing/LandingCta";
 
-const title = "고객관리프로그램 Moments Base | 쉽고 간편한 CRM";
+const title = "고객과 비즈니스를 이해하는 CRM | Moments Base";
 const description =
-  "고객 기록을 자동으로 요약하고 다음 영업 행동을 추천하는 CRM 프로그램입니다. 복잡한 고객관리 대신 무료 CRM으로 고객과 영업 파이프라인을 간편하게 관리하세요.";
+  "고객의 기록과 목소리를 하나의 맥락으로 정리해 고객을 이해하고, 다음 행동과 비즈니스의 방향을 선명하게 만드는 간편한 CRM입니다.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -57,7 +57,7 @@ const homepageJsonLd = {
       url: "https://momentsbase.com",
       logo: "https://momentsbase.com/icon.png",
       description:
-        "고객을 기억하고 다음 영업 행동을 추천하는 CRM 프로그램을 제공하는 서비스",
+        "고객의 기록을 바탕으로 고객과 비즈니스의 방향을 이해하도록 돕는 CRM 서비스",
       knowsAbout: [
         "CRM",
         "고객관리",

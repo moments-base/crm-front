@@ -10,11 +10,11 @@ export function LandingComparison() {
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight break-keep leading-snug">
-            왜 사람의 단순 기억이나 메모만으로는 <br className="hidden sm:inline" />
-            <span className="text-primary">고객을 온전히 관리하기 어려울까요?</span>
+            기록은 많아도, 왜 우리는 <br className="hidden sm:inline" />
+            <span className="text-primary">고객을 온전히 이해하기 어려울까요?</span>
           </h2>
           <p className="text-xs sm:text-base text-slate-600 font-normal leading-relaxed break-keep">
-            고객이 늘어날수록 누락과 실수는 필연적으로 발생합니다. 가볍고 스마트한 고객 기억 시스템이 필요한 이유입니다.
+            흩어진 기록과 복잡한 도구만으로는 고객의 맥락을 보기 어렵습니다. 고객의 목소리를 하나의 흐름으로 연결해야 합니다.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export function LandingComparison() {
               <ul className="space-y-3 pt-2 text-xs sm:text-sm text-slate-600">
                 <li className="flex items-start gap-2.5">
                   <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>고객이 늘어날수록 후속 연락 누락 및 히스토리 분실 빈번</span>
+                  <span>고객이 늘어날수록 중요한 목소리와 관계의 맥락이 누락</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
@@ -41,13 +41,13 @@ export function LandingComparison() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>고객이 어느 단계에서 이탈하는지 데이터 기반 진단 불가</span>
+                  <span>고객이 원하는 가치와 우리의 제안이 어긋나는 지점 확인 불가</span>
                 </li>
               </ul>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-200/60 text-slate-600 text-xs font-medium text-center">
-              ⚠️ 비즈니스 성장에 따른 누락 위험 증가
+              ⚠️ 기록은 쌓이지만 고객에 대한 이해는 이어지지 않음
             </div>
           </div>
 
@@ -92,14 +92,14 @@ export function LandingComparison() {
               <div className="flex items-center gap-3">
                 <div>
                   <h3 className="font-extrabold text-primary text-base">Moments Base</h3>
-                  <p className="text-xs text-sub font-semibold">고객을 기억하는 스마트 솔루션</p>
+                  <p className="text-xs text-sub font-semibold">고객과 비즈니스를 이해하는 스마트 솔루션</p>
                 </div>
               </div>
 
               <ul className="space-y-3 pt-2 text-xs sm:text-sm text-slate-800 font-medium">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5 font-bold" />
-                  <span>간단한 입력만으로 <strong>고객 자동 기억 & 핵심 요약</strong></span>
+                  <span>간단한 입력으로 <strong>고객의 기록과 맥락을 핵심 요약</strong></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5 font-bold" />
@@ -107,7 +107,7 @@ export function LandingComparison() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5 font-bold" />
-                  <span>퍼널별 <strong>이탈 지점 분석으로 제품 만족도 & 병목 진단</strong></span>
+                  <span>퍼널별 <strong>고객 흐름을 통해 관계의 병목과 개선점 확인</strong></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-primary shrink-0 mt-0.5 font-bold" />
@@ -117,7 +117,7 @@ export function LandingComparison() {
             </div>
 
             <div className="p-3 rounded-xl bg-primary/10 text-primary text-xs font-bold text-center">
-              본질에 집중하여 고객을 깊이 이해하는 솔루션
+              우리가 제공하는 가치와 고객이 원하는 가치의 방향을 일치
             </div>
           </div>
         </div>
