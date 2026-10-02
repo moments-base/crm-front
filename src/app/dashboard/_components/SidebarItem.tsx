@@ -28,19 +28,14 @@ export const SidebarItems: Array<SidebarItemType> = [
     ],
   },
   {
-    label: "일정 관리",
-    items: [
-      { label: "일정 캘린더", icon: CalendarDays, href: "/dashboard/calendar" },
-    ],
-  },
-  {
-    label: "팀 관리",
+    label: "비즈니스 관리",
     items: [
       {
-        label: "사업 정보",
+        label: "비즈니스 정보",
         icon: BriefcaseBusiness,
         href: "/dashboard/business",
       },
+      { label: "일정 캘린더", icon: CalendarDays, href: "/dashboard/calendar" },
     ],
   },
 ];

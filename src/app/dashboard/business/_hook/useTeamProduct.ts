@@ -10,6 +10,7 @@ import { useDashboard } from "../../_context/DashboardContext";
 
 export function useTeamProduct() {
   const { team, isTeamsLoading } = useDashboard();
+  const teamId = team?.id;
   const [content, setContent] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -19,7 +20,7 @@ export function useTeamProduct() {
   const loadProduct = useCallback(async () => {
     const requestId = ++requestIdRef.current;
 
-    if (!team) {
+    if (!teamId) {
       setContent("");
       setError("");
       setIsLoading(isTeamsLoading);
@@ -32,7 +33,7 @@ export function useTeamProduct() {
 
     try {
       const response = await apiCaller.get<TeamProductResponse[]>(
-        `/api/team-products?teamId=${encodeURIComponent(team.id)}`,
+        `/api/team-products?teamId=${encodeURIComponent(teamId)}`,
       );
 
       if (requestId === requestIdRef.current) {
@@ -47,7 +48,7 @@ export function useTeamProduct() {
         setIsLoading(false);
       }
     }
-  }, [isTeamsLoading, team]);
+  }, [isTeamsLoading, teamId]);
 
   useEffect(() => {
     queueMicrotask(() => void loadProduct());

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, Clock, FileText, Sparkles, User, UserPlus, X } from "lucide-react";
+import { CalendarDays, Clock, FileText, User, UserPlus, X } from "lucide-react";
 import type { CalenderResponse } from "@/types/calender";
 
 export interface CalendarScheduleDetailPanelProps {
@@ -81,7 +81,7 @@ export default function CalendarScheduleDetailPanel({ calender, onClose, onEditC
 }
 
 function CalenderScheduleCard({ calender, onEditCalender }: { calender: CalenderResponse; onEditCalender: () => void }) {
-  const { basicInfo, aiInfo, customerInfo } = calender;
+  const { basicInfo, customerInfo } = calender;
   const timeFormatted = formatDateTimeRange(basicInfo.time, basicInfo.endTime);
 
   return (
@@ -99,22 +99,11 @@ function CalenderScheduleCard({ calender, onEditCalender }: { calender: Calender
 
       {basicInfo.content && <div className="rounded-xl border border-slate-200/70 bg-white p-3 text-xs leading-relaxed text-slate-700"><p className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-sub"><FileText className="h-3 w-3" /> 일정 내용</p><p className="whitespace-pre-wrap">{basicInfo.content}</p></div>}
 
-      {aiInfo && (aiInfo.summary || aiInfo.objectives || aiInfo.customerStatus) && (
-        <div className="space-y-2 rounded-xl border border-accent/25 bg-accent/5 p-3 text-xs">
-          <p className="flex items-center gap-1 text-[11px] font-bold text-primary"><Sparkles className="h-3 w-3 text-accent" /> AI 일정 분석</p>
-          {aiInfo.summary && <AiInfo label="AI 요약" value={aiInfo.summary} />}
-          {aiInfo.objectives && <AiInfo label="AI 목적" value={aiInfo.objectives} />}
-          {aiInfo.customerStatus && <AiInfo label="AI 고객 상태" value={aiInfo.customerStatus} />}
-        </div>
-      )}
+      {basicInfo.result && <div className="rounded-xl border border-accent/25 bg-accent/5 p-3 text-xs leading-relaxed text-slate-700"><p className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-sub"><FileText className="h-3 w-3" /> 일정 결과</p><p className="whitespace-pre-wrap">{basicInfo.result}</p></div>}
 
       <div className="flex justify-end border-t border-slate-100 pt-2">
         <button type="button" onClick={onEditCalender} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-slate-100 hover:text-accent"><span>일정 내용 수정</span><span aria-hidden="true">&rarr;</span></button>
       </div>
     </div>
   );
-}
-
-function AiInfo({ label, value }: { label: string; value: string }) {
-  return <div><span className="text-[10px] font-semibold text-sub">{label}</span><p className="text-xs leading-relaxed text-slate-700">{value}</p></div>;
 }
