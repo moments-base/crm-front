@@ -6,21 +6,19 @@ import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingComparison } from "./_components/landing/LandingComparison";
 import { LandingCta } from "./_components/landing/LandingCta";
 
-const title = "고객과 비즈니스를 이해하는 CRM | Moments Base";
+const title = "고객과 비즈니스를 이해하는 고객 관리 | Moments Base";
 const description =
-  "고객의 기록과 목소리를 하나의 맥락으로 정리해 고객을 이해하고, 다음 행동과 비즈니스의 방향을 선명하게 만드는 간편한 CRM입니다.";
+  "고객의 기록과 목소리를 하나의 맥락으로 정리해 고객을 이해하고, 다음 행동과 비즈니스의 방향을 선명하게 만드는 간편한 고객 관리 서비스입니다.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   keywords: [
     "고객관리프로그램",
-    "CRM 프로그램",
-    "CRM",
-    "무료 CRM",
+    "무료 고객관리",
     "영업관리프로그램",
     "고객관리노트",
-    "심플 CRM",
+    "간편한 고객관리",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -35,7 +33,7 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "고객을 기억하고 다음 행동을 추천하는 Moments Base CRM 프로그램",
+        alt: "고객을 기억하고 다음 행동을 추천하는 Moments Base 고객 관리 서비스",
       },
     ],
   },
@@ -57,9 +55,8 @@ const homepageJsonLd = {
       url: "https://momentsbase.com",
       logo: "https://momentsbase.com/icon.png",
       description:
-        "고객의 기록을 바탕으로 고객과 비즈니스의 방향을 이해하도록 돕는 CRM 서비스",
+        "고객의 기록을 바탕으로 고객과 비즈니스의 방향을 이해하도록 돕는 고객 관리 서비스",
       knowsAbout: [
-        "CRM",
         "고객관리",
         "고객관계관리",
         "영업 파이프라인",
@@ -82,7 +79,7 @@ const homepageJsonLd = {
       name: "MomentsBase",
       url: "https://momentsbase.com",
       applicationCategory: "BusinessApplication",
-      applicationSubCategory: "CRM",
+      applicationSubCategory: "Customer Management",
       operatingSystem: "Web",
       inLanguage: "ko-KR",
       description,
