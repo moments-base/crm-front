@@ -11,13 +11,8 @@ export interface CalenderBasicInfo {
   time: string; // LocalDateTime ISO string: e.g. "2026-10-01T10:00:00"
   endTime?: string | null; // LocalDateTime ISO string: e.g. "2026-10-01T11:00:00"
   title: string;
-  content: string;
-}
-
-export interface CalenderAiInfo {
-  summary?: string | null;
-  objectives?: string | null;
-  customerStatus?: string | null;
+  content?: string | null;
+  result?: string | null;
 }
 
 export interface CalenderResponse {
@@ -25,7 +20,6 @@ export interface CalenderResponse {
   teamId: string; // UUID
   customerInfo?: CalenderCustomerInfo | null;
   basicInfo: CalenderBasicInfo;
-  aiInfo?: CalenderAiInfo | null;
   createdAt: string; // LocalDateTime
   updatedAt: string; // LocalDateTime
 }
@@ -35,7 +29,8 @@ export interface CalenderCreateRequest {
   endTime?: string | null;
   customerId?: string | null;
   title: string;
-  content: string;
+  content?: string | null;
+  result?: string | null;
 }
 
 export interface CalenderUpdateRequest {
@@ -43,11 +38,6 @@ export interface CalenderUpdateRequest {
   endTime?: string | null;
   customerId?: string | null;
   title: string;
-  content: string;
-}
-
-export interface CalenderUpdateAiDataRequest {
-  aiSummary?: string;
-  aiObjectives?: string;
-  aiCustomerStatus?: string;
+  content?: string | null;
+  result?: string | null;
 }

@@ -4,14 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { EventInput } from "@fullcalendar/react";
 import { CircleAlert, Plus, RefreshCw } from "lucide-react";
-import type {
-  CalenderCreateRequest,
-  CalenderResponse,
-  CalenderUpdateRequest,
-} from "@/types/calender";
+import type { CalenderResponse } from "@/types/calender";
 import CalendarMobileWeekList from "./_components/CalendarMobileWeekList";
 import CalendarMonthGrid from "./_components/CalendarMonthGrid";
-import CalenderFormPanel from "./_components/CalenderFormPanel";
+import CalenderCreatePanel from "./_components/CalenderCreatePanel";
+import CalenderUpdatePanel from "./_components/CalenderUpdatePanel";
 import SelectedDateScheduleList from "./_components/SelectedDateScheduleList";
 import { useCalender } from "./_hook/useCalender";
 import { useCreateCalender } from "./_hook/useCreateCalender";
@@ -77,9 +74,6 @@ export default function CalendarPage() {
         extendedProps: {
           calender: item,
           customerName: item.customerInfo?.customerName,
-          hasAiInfo: Boolean(
-            item.aiInfo?.summary || item.aiInfo?.objectives || item.aiInfo?.customerStatus
-          ),
         },
       })),
     [calenders],
@@ -185,38 +179,23 @@ export default function CalendarPage() {
 
       {/* 캘린더 일정 클릭 시: 우측에서 일정 및 고객 정보 창 노출 */}
 
-      {/* 일정 수정 모드일 때: CalenderFormPanel 노출 */}
+      {/* 일정 수정 모드 */}
       {selectedCalender && (
-        <CalenderFormPanel
+        <CalenderUpdatePanel
           key={`detail-${selectedCalender.id}`}
           calender={selectedCalender}
           customers={customers}
           isSaving={isSaving}
           error={error}
           onClose={closeCalendarDetail}
-          onCreate={createCalender}
-          onUpdate={async (id: string, req: CalenderUpdateRequest) => {
-            const ok = await updateCalender(id, req);
-            if (ok) {
-              await loadCalenders();
-              closeCalendarDetail();
-            }
-            return ok;
-          }}
-          onDelete={async (id: string) => {
-            const ok = await deleteCalender(id);
-            if (ok) {
-              await loadCalenders();
-              closeCalendarDetail();
-            }
-            return ok;
-          }}
+          onUpdate={updateCalender}
+          onDelete={deleteCalender}
         />
       )}
 
-      {/* 새 일정 등록 모드일 때: CalenderFormPanel 노출 */}
+      {/* 새 일정 등록 모드 */}
       {isCreatingCalender && (
-        <CalenderFormPanel
+        <CalenderCreatePanel
           key="create-calender"
           initialDate={createInitialDate}
           customers={customers}
@@ -226,17 +205,7 @@ export default function CalendarPage() {
             setIsCreatingCalender(false);
             setCreateInitialDate(undefined);
           }}
-          onCreate={async (req: CalenderCreateRequest) => {
-            const ok = await createCalender(req);
-            if (ok) {
-              await loadCalenders();
-              setIsCreatingCalender(false);
-              setCreateInitialDate(undefined);
-            }
-            return ok;
-          }}
-          onUpdate={updateCalender}
-          onDelete={deleteCalender}
+          onCreate={createCalender}
         />
       )}
     </div>
