@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Building2, LoaderCircle, RefreshCw } from "lucide-react";
+import { Building2, CheckCircle2, FileText, Lightbulb, LoaderCircle } from "lucide-react";
 import { useTeamName } from "./_hook/useTeamName";
 import { useTeamProduct } from "./_hook/useTeamProduct";
+import DashboardHeader from "../_components/DashboardHeader";
 
 export default function BusinessPage() {
   const {
@@ -12,7 +13,6 @@ export default function BusinessPage() {
     isLoading,
     isSaving,
     error: productError,
-    loadProduct,
     saveSummary,
   } = useTeamProduct();
   const {
@@ -49,75 +49,79 @@ export default function BusinessPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-[1440px]">
-        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
-              비즈니스 정보
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
-              팀의 제품과 서비스에 대한 핵심 정보를 기록하세요.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setSavedMessage("");
-              void loadProduct();
-            }}
-            disabled={isLoading || !team}
-            aria-label="사업 정보 새로고침"
-            title="새로고침"
-            className="grid h-9 w-9 place-items-center self-end rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:self-auto"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`}
-            />
-          </button>
-        </header>
+      <main className="w-full">
+        <DashboardHeader
+          eyebrow={<><Building2 className="h-3.5 w-3.5" />비즈니스 설정</>}
+          title="팀의 비즈니스 정보를 관리하세요."
+          description="팀 이름과 제품·서비스의 핵심 정보를 기록하고 최신 상태로 유지하세요."
+        />
 
-        <form onSubmit={handleSubmit}>
-          <section className="mb-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.055)] sm:p-6">
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/8 text-primary">
-                <Building2 className="h-4 w-4" />
-              </span>
-              <div>
-                <h2 className="text-sm font-bold text-slate-800">팀명</h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  현재 선택한 팀의 이름을 변경할 수 있습니다.
-                </p>
+        <form onSubmit={handleSubmit} className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="space-y-4">
+            <section className="rounded-2xl border border-brand-teal/15 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.05)]">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-deep text-white shadow-sm">
+                  <Building2 className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold tracking-wider text-brand-cyan">TEAM PROFILE</p>
+                  <h2 className="mt-0.5 text-sm font-bold text-brand-deep">팀 기본 정보</h2>
+                </div>
               </div>
+
+              <label htmlFor="team-name" className="mb-1.5 block text-xs font-semibold text-brand-deep">
+                팀 이름
+              </label>
+              <input
+                id="team-name"
+                name="teamName"
+                type="text"
+                key={team?.id ?? "no-team"}
+                defaultValue={team?.name ?? ""}
+                maxLength={50}
+                required
+                onChange={() => {
+                  clearTeamNameError();
+                  setSavedMessage("");
+                }}
+                disabled={!team || isSubmitting}
+                placeholder={team ? "팀명을 입력해 주세요." : "팀을 먼저 선택해 주세요."}
+                className="h-11 w-full rounded-xl border border-brand-teal/20 bg-brand-cyan/5 px-3.5 text-[13px] font-semibold text-brand-deep outline-none transition-all placeholder:font-normal placeholder:text-brand-teal/45 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
+              />
+              <p className="mt-2 text-[11px] leading-5 text-brand-teal/60">
+                사이드바와 고객 관리 화면에 표시되는 팀 이름입니다.
+              </p>
+            </section>
+
+            <aside className="rounded-2xl border border-brand-cyan/15 bg-brand-cyan/6 p-4">
+              <div className="flex gap-2.5">
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+                <div>
+                  <h3 className="text-xs font-bold text-brand-deep">작성 가이드</h3>
+                  <p className="mt-1 text-[11px] leading-5 text-brand-teal/70">
+                    주요 제품, 제공 가치, 핵심 고객군과 차별점을 구체적으로 작성하면 팀이 비즈니스를 빠르게 이해할 수 있어요.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <section className="overflow-hidden rounded-2xl border border-brand-teal/15 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.05)]">
+            <div className="flex items-center justify-between border-b border-brand-teal/10 px-5 py-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-cyan/12 text-brand-cyan">
+                  <FileText className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="text-sm font-bold text-brand-deep">제품 및 서비스 정보</h2>
+                  <p className="mt-0.5 text-[11px] text-brand-teal/60">팀이 제공하는 가치를 자유롭게 기록하세요.</p>
+                </div>
+              </div>
+              <span className="text-[10px] font-medium text-brand-teal/45">{content.length.toLocaleString()}자</span>
             </div>
 
-            <label htmlFor="team-name" className="sr-only">
-              팀명
-            </label>
-            <input
-              id="team-name"
-              name="teamName"
-              type="text"
-              key={team?.id ?? "no-team"}
-              defaultValue={team?.name ?? ""}
-              maxLength={50}
-              required
-              onChange={() => {
-                clearTeamNameError();
-                setSavedMessage("");
-              }}
-              disabled={!team || isSubmitting}
-              placeholder={
-                team ? "팀명을 입력해 주세요." : "팀을 먼저 선택해 주세요."
-              }
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[13px] font-medium text-slate-800 outline-none transition-colors placeholder:font-normal placeholder:text-slate-400 focus:border-accent focus:bg-white disabled:cursor-not-allowed disabled:opacity-50"
-            />
-          </section>
-
-          <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
-            <div className="flex min-h-[425px] flex-col p-5 sm:p-6">
-              <label htmlFor="business-content" className="sr-only">
-                사업 정보
-              </label>
+            <div className="flex min-h-[430px] flex-col p-4 sm:p-5">
+              <label htmlFor="business-content" className="sr-only">사업 정보</label>
               <textarea
                 id="business-content"
                 value={content}
@@ -126,42 +130,31 @@ export default function BusinessPage() {
                   setSavedMessage("");
                 }}
                 disabled={!team || isLoading || isSubmitting}
-                placeholder={
-                  team
-                    ? "제품, 서비스, 고객 가치 등 사업 정보를 입력해 주세요."
-                    : "팀을 먼저 선택해 주세요."
-                }
-                className="min-h-72 flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-[13px] leading-6 text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-accent focus:bg-white disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-80"
+                placeholder={team ? "예) 누구를 위한 제품인지, 어떤 문제를 해결하는지, 핵심 기능과 차별점은 무엇인지 작성해 주세요." : "팀을 먼저 선택해 주세요."}
+                className="min-h-80 flex-1 resize-none rounded-xl border border-brand-teal/15 bg-brand-cyan/[0.025] p-4 text-[13px] leading-7 text-brand-deep outline-none transition-all placeholder:text-brand-teal/40 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
               />
 
-              <div className="mt-3 flex justify-end">
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-h-5">
+                  {(error || savedMessage) && (
+                    <p role={error ? "alert" : "status"} className={`flex items-center gap-1.5 text-xs ${error ? "text-red-700" : "text-brand-teal"}`}>
+                      {!error && <CheckCircle2 className="h-3.5 w-3.5 text-brand-cyan" />}
+                      {error || savedMessage}
+                    </p>
+                  )}
+                </div>
                 <button
                   type="submit"
                   disabled={!team || isLoading || isSubmitting || !content.trim()}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-deep px-5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-teal active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {isSubmitting && (
-                    <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
-                  )}
-                  {isSubmitting ? "저장 중..." : "저장"}
+                  {isSubmitting && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+                  {isSubmitting ? "저장 중..." : "변경사항 저장"}
                 </button>
               </div>
             </div>
           </section>
         </form>
-
-        {(error || savedMessage) && (
-          <p
-            role={error ? "alert" : "status"}
-            className={`mt-3 rounded-xl border px-3.5 py-3 text-xs leading-5 ${
-              error
-                ? "border-red-200 bg-red-50/70 text-red-700"
-                : "border-emerald-200 bg-emerald-50/70 text-emerald-700"
-            }`}
-          >
-            {error || savedMessage}
-          </p>
-        )}
       </main>
     </div>
   );

@@ -21,6 +21,12 @@ export type SubItemType = {
 
 export const SidebarItems: Array<SidebarItemType> = [
   {
+    label: "",
+    items: [
+      { label: "홈", icon: LayoutDashboard, href: "/dashboard/home" },
+    ],
+  },
+  {
     label: "고객 관리",
     items: [
       { label: "고객 목록", icon: Users, href: "/dashboard/customers" },

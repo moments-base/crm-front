@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { RefreshCw, Search, Plus } from "lucide-react";
+import { Plus, Search, TrendingUp, UserMinus } from "lucide-react";
 import type {
   CustomerFunnelRequest,
   CustomerFunnelResponse,
@@ -10,10 +10,12 @@ import type {
 } from "@/types/funnel";
 import CustomerFunnelBox from "./_components/CustomerFunnelBox";
 import CustomerFunnelFormPanel from "./_components/CustomerFunnelFormPanel";
+import LostCustomerFunnelPanel from "./_components/LostCustomerFunnelPanel";
 import { useCreateCustomerFunnel } from "./_hook/useCreateCustomerFunnel";
 import { useDeleteCustomerFunnel } from "./_hook/useDeleteCustomerFunnel";
 import { useCustomerFunnel } from "./_hook/useCustomerFunnel";
 import { useUpdateCustomerFunnel } from "./_hook/useUpdateCustomerFunnel";
+import DashboardHeader from "../_components/DashboardHeader";
 
 export default function CustomerFunnelsPage() {
   const router = useRouter();
@@ -31,6 +33,7 @@ export default function CustomerFunnelsPage() {
   const [query, setQuery] = useState("");
   const [selectedFunnel, setSelectedFunnel] = useState<CustomerFunnelResponse | null>(null);
   const [formStatus, setFormStatus] = useState<CustomerFunnelStatus | null>(null);
+  const [isLostPanelOpen, setIsLostPanelOpen] = useState(false);
 
   useEffect(() => {
     const syncFunnelFromUrl = () => {
@@ -57,13 +60,20 @@ export default function CustomerFunnelsPage() {
     );
   }, [funnels, query]);
 
+  const lostFunnels = useMemo(
+    () => funnels.filter((funnel) => funnel.status === "LOST"),
+    [funnels],
+  );
+
   const openCreate = (status: CustomerFunnelStatus = "POTENTIAL") => {
+    setIsLostPanelOpen(false);
     setSelectedFunnel(null);
     setFormStatus(status);
     router.replace("/dashboard/funnels", { scroll: false });
   };
 
   const openFunnelDetail = (funnel: CustomerFunnelResponse) => {
+    setIsLostPanelOpen(false);
     setSelectedFunnel(funnel);
     setFormStatus(null);
     router.push(`/dashboard/funnels?funnelId=${encodeURIComponent(funnel.id)}`, {
@@ -74,6 +84,13 @@ export default function CustomerFunnelsPage() {
   const closeForm = () => {
     setSelectedFunnel(null);
     setFormStatus(null);
+    router.replace("/dashboard/funnels", { scroll: false });
+  };
+
+  const openLostFunnels = () => {
+    setSelectedFunnel(null);
+    setFormStatus(null);
+    setIsLostPanelOpen(true);
     router.replace("/dashboard/funnels", { scroll: false });
   };
 
@@ -94,37 +111,36 @@ export default function CustomerFunnelsPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-[1440px]">
-        {/* Top Header */}
-        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
-              고객 퍼널
-            </h1>
-            <p className="mt-0.5 text-xs text-sub sm:mt-1 sm:text-[13px]">
-              고객 라이프사이클과 퍼널 단계를 관리하세요.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 self-end sm:self-auto">
+      <main className="w-full">
+        <DashboardHeader
+          eyebrow={<><TrendingUp className="h-3.5 w-3.5" />영업 파이프라인</>}
+          title="고객 퍼널을 단계별로 관리하세요."
+          description="고객 관계의 진행 상태와 우선순위를 확인하고 다음 행동을 계획하세요."
+          actions={<div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => void loadFunnels()}
-              disabled={isLoading}
-              aria-label="고객 퍼널 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-primary/15 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
+              onClick={openLostFunnels}
+              aria-label={`이탈 고객 퍼널 ${lostFunnels.length}건 보기`}
+              title="이탈 고객 보기"
+              className="relative grid h-9 w-9 place-items-center rounded-xl border border-brand-teal/20 bg-white text-brand-teal shadow-2xs transition-colors hover:border-brand-cyan/50 hover:bg-brand-cyan/5 hover:text-brand-deep"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              <UserMinus className="h-4 w-4" />
+              {lostFunnels.length > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-brand-amber px-1 text-[9px] font-bold leading-none text-white">
+                  {lostFunnels.length}
+                </span>
+              )}
             </button>
             <button
               type="button"
               onClick={() => openCreate()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               고객 퍼널 추가
             </button>
-          </div>
-        </header>
+          </div>}
+        />
 
         {/* Search Filter */}
         <div className="mb-4 flex justify-end">
@@ -139,7 +155,7 @@ export default function CustomerFunnelsPage() {
           </label>
         </div>
 
-        {error && !formStatus && !selectedFunnel && (
+        {error && !formStatus && !selectedFunnel && !isLostPanelOpen && (
           <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50/70 px-4 py-3 text-xs text-red-700">
             {error}
           </p>
@@ -166,6 +182,14 @@ export default function CustomerFunnelsPage() {
           onCreate={createFunnel}
           onUpdate={updateFunnel}
           onDelete={deleteFunnel}
+        />
+      )}
+
+      {isLostPanelOpen && (
+        <LostCustomerFunnelPanel
+          funnels={lostFunnels}
+          onClose={() => setIsLostPanelOpen(false)}
+          onSelect={openFunnelDetail}
         />
       )}
     </div>

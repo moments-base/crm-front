@@ -7,7 +7,6 @@ import {
   Mail,
   Phone,
   Plus,
-  RefreshCw,
   Search,
   UserRound,
   Users,
@@ -15,23 +14,8 @@ import {
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
-
-const AVATAR_COLORS = [
-  "bg-primary text-white",
-  "bg-sub text-white",
-  "bg-accent text-white",
-  "bg-highlight text-white",
-  "bg-teal-700 text-white",
-  "bg-amber-700 text-white",
-];
-
-function getAvatarColor(name: string) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
+import DashboardHeader from "../_components/DashboardHeader";
+import { getCustomerAvatarClass } from "../_lib/customerPresentation";
 
 export default function CustomersPage() {
   const router = useRouter();
@@ -86,37 +70,22 @@ export default function CustomersPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-[1440px]">
-        {/* Top Header */}
-        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
-              고객
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
-              고객 정보와 연락처 및 상담 내역을 관리하세요.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={() => void loadCustomers()}
-              disabled={isLoading}
-              aria-label="고객 목록 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-            </button>
+      <main className="w-full">
+        <DashboardHeader
+          eyebrow={<><Users className="h-3.5 w-3.5" />고객 관리</>}
+          title="고객 관계를 한곳에서 관리하세요."
+          description="고객 정보와 연락처, 상담 메모를 확인하고 지속적으로 관리하세요."
+          actions={<div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setOpenCreateForm(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               고객 추가
             </button>
-          </div>
-        </header>
+          </div>}
+        />
 
         {/* Search Filter Bar */}
         <div className="mb-4 flex flex-col items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-3">
@@ -150,7 +119,7 @@ export default function CustomersPage() {
               <button
                 type="button"
                 onClick={() => setOpenCreateForm(true)}
-                className="mt-4 inline-flex h-8 items-center gap-1 rounded-xl bg-primary px-3 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90"
+                className="mt-4 inline-flex h-8 items-center gap-1 rounded-xl bg-brand-deep px-3 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal"
               >
                 <Plus className="h-3 w-3" /> 첫 고객 등록하기
               </button>
@@ -170,7 +139,7 @@ export default function CustomersPage() {
               {/* Mobile View: Touch-Friendly Card List */}
               <div className="divide-y divide-slate-100 md:hidden">
                 {filteredCustomers.map((customer) => {
-                  const avatarColor = getAvatarColor(customer.name || "고객");
+                  const avatarColor = getCustomerAvatarClass(customer.name || "고객");
                   return (
                     <article
                       key={customer.id}
@@ -242,7 +211,7 @@ export default function CustomersPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100/80 text-slate-700">
                     {filteredCustomers.map((customer) => {
-                      const avatarColor = getAvatarColor(customer.name || "고객");
+                      const avatarColor = getCustomerAvatarClass(customer.name || "고객");
                       return (
                         <tr
                           key={customer.id}

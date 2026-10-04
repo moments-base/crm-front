@@ -49,7 +49,7 @@ export default function DesktopLoginView({
                 님으로 로그인 중입니다.
               </p>
               <Link
-                href="/dashboard"
+                href="/dashboard/home"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 font-semibold text-white transition-colors hover:bg-primary/90"
               >
                 대시보드로 이동

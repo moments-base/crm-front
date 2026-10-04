@@ -21,7 +21,7 @@ export default function OpenSidebar({
       {/* Brand Header */}
       <div className="flex items-center justify-between px-4 pt-6 pb-2">
         <Link
-          href="/dashboard/customers"
+          href="/dashboard/home"
           onClick={closeMobileSidebar}
           className="flex items-center gap-2.5 group"
         >
