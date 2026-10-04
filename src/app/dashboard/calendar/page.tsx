@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { EventInput } from "@fullcalendar/react";
-import { CircleAlert, Plus, RefreshCw } from "lucide-react";
+import { CalendarDays, CircleAlert, Plus, RefreshCw } from "lucide-react";
 import type { CalenderResponse } from "@/types/calender";
 import CalendarMobileWeekList from "./_components/CalendarMobileWeekList";
 import CalendarMonthGrid from "./_components/CalendarMonthGrid";
@@ -18,6 +18,7 @@ import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
 import "@fullcalendar/react/themes/classic/palette.css";
 import "./calendar.css";
+import DashboardHeader from "../_components/DashboardHeader";
 
 export default function CalendarPage() {
   const router = useRouter();
@@ -98,39 +99,25 @@ export default function CalendarPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-[1180px]">
-        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between px-2.5 sm:px-0">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
-              일정 캘린더
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
-              고객 미팅 및 영업 일정을 관리하고 AI 분석 인사이트를 확인하세요.
-            </p>
-          </div>
-          <div className="hidden items-center gap-2 self-end sm:flex sm:self-auto">
-            <button
-              type="button"
-              onClick={() => void loadCalenders()}
-              disabled={isLoading}
-              aria-label="캘린더 새로고침"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:opacity-40"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-            </button>
+      <main className="w-full">
+        <DashboardHeader
+          eyebrow={<><CalendarDays className="h-3.5 w-3.5" />일정 관리</>}
+          title="고객과의 중요한 일정을 놓치지 마세요."
+          description="고객 미팅과 영업 일정을 계획하고 진행 결과를 한곳에 기록하세요."
+          actions={<div className="hidden items-center gap-2 sm:flex">
             <button
               type="button"
               onClick={() => {
                 setCreateInitialDate(undefined);
                 setIsCreatingCalender(true);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
               일정 추가
             </button>
-          </div>
-        </header>
+          </div>}
+        />
 
         {error && !selectedCalender && !isCreatingCalender && (
           <p role="alert" className="mb-4 flex items-center gap-2 px-4 py-3 text-xs text-red-700">

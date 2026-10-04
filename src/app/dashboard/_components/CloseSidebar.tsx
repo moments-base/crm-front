@@ -20,7 +20,7 @@ export default function CloseSidebar({
   return (
     <div className="flex h-full w-[60px] shrink-0 flex-col items-center bg-white py-4 text-slate-800 border-r border-primary/10">
       <Link
-        href="/dashboard/customers"
+        href="/dashboard/home"
         onClick={closeMobileSidebar}
         aria-label="Moments Base"
         className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-colors"

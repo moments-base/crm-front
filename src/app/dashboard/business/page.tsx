@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Building2, LoaderCircle, RefreshCw } from "lucide-react";
+import { Building2, LoaderCircle } from "lucide-react";
 import { useTeamName } from "./_hook/useTeamName";
 import { useTeamProduct } from "./_hook/useTeamProduct";
+import DashboardHeader from "../_components/DashboardHeader";
 
 export default function BusinessPage() {
   const {
@@ -12,7 +13,6 @@ export default function BusinessPage() {
     isLoading,
     isSaving,
     error: productError,
-    loadProduct,
     saveSummary,
   } = useTeamProduct();
   const {
@@ -49,32 +49,12 @@ export default function BusinessPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-[1440px]">
-        <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-primary sm:text-[24px]">
-              비즈니스 정보
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:mt-1 sm:text-[13px]">
-              팀의 제품과 서비스에 대한 핵심 정보를 기록하세요.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setSavedMessage("");
-              void loadProduct();
-            }}
-            disabled={isLoading || !team}
-            aria-label="사업 정보 새로고침"
-            title="새로고침"
-            className="grid h-9 w-9 place-items-center self-end rounded-xl border border-slate-200 bg-white text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:self-auto"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`}
-            />
-          </button>
-        </header>
+      <main className="w-full">
+        <DashboardHeader
+          eyebrow={<><Building2 className="h-3.5 w-3.5" />비즈니스 설정</>}
+          title="팀의 비즈니스 정보를 관리하세요."
+          description="팀 이름과 제품·서비스의 핵심 정보를 기록하고 최신 상태로 유지하세요."
+        />
 
         <form onSubmit={handleSubmit}>
           <section className="mb-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.055)] sm:p-6">
@@ -138,7 +118,7 @@ export default function BusinessPage() {
                 <button
                   type="submit"
                   disabled={!team || isLoading || isSubmitting || !content.trim()}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-brand-deep px-4 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {isSubmitting && (
                     <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -156,7 +136,7 @@ export default function BusinessPage() {
             className={`mt-3 rounded-xl border px-3.5 py-3 text-xs leading-5 ${
               error
                 ? "border-red-200 bg-red-50/70 text-red-700"
-                : "border-emerald-200 bg-emerald-50/70 text-emerald-700"
+                : "border-brand-cyan/25 bg-brand-cyan/8 text-brand-teal"
             }`}
           >
             {error || savedMessage}
