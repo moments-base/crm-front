@@ -34,7 +34,7 @@ export function LandingCta() {
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <Link
-            href={isAuthenticated ? "/dashboard/customers" : "/login"}
+            href={isAuthenticated ? "/dashboard/home" : "/login"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-highlight hover:bg-highlight/90 transition-all shadow-md shadow-highlight/25 group"
           >
             <span>무료로 시작하기</span>

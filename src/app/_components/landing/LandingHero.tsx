@@ -34,7 +34,7 @@ export function LandingHero() {
           {/* Call to Actions */}
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
             <Link
-              href={isAuthenticated ? "/dashboard/customers" : "/login"}
+              href={isAuthenticated ? "/dashboard/home" : "/login"}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
             >
               <span>무료로 시작하기</span>
@@ -44,7 +44,7 @@ export function LandingHero() {
               href="/blog"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-primary bg-white border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-all shadow-2xs"
             >
-              <span>비즈니스 철학</span>
+              <span>인사이트</span>
               <ChevronRight className="w-4 h-4 text-sub" />
             </Link>
           </div>
