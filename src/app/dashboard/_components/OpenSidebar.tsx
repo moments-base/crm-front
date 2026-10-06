@@ -27,7 +27,7 @@ export default function OpenSidebar({
         >
           <div className="flex items-center gap-1.5">
             <h2 className="font-sans text-[18px] font-extrabold tracking-tight text-primary">
-              Moments Base
+              MomentsBase
             </h2>
           </div>
         </Link>

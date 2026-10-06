@@ -4,6 +4,7 @@ import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { AuthUser } from "@/types/auth";
 import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";
+import { HeroDots } from "../../_components/landing/HeroDots";
 
 interface DesktopLoginViewProps {
   isAuthenticated: boolean;
@@ -23,10 +24,8 @@ export default function DesktopLoginView({
       <section className="flex items-center px-6 py-10 sm:px-12 lg:px-16 lg:py-14">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8">
-            <Link href="/" className="mb-3 inline-flex items-center gap-2.5">
-              <span className="text-base font-bold tracking-tight text-primary">
-                Moments Base
-              </span>
+            <Link href="/" className="mb-6 inline-flex items-center gap-2.5">
+              <HeroDots />
             </Link>
             <h1 className="text-3xl font-bold tracking-[-0.04em] text-slate-950 sm:text-[34px]">
               다시 오신 것을 환영해요 :)
@@ -72,7 +71,7 @@ export default function DesktopLoginView({
           )}
 
           <p className="mt-6 text-center text-[11px] leading-5 text-slate-400">
-            로그인하면 Moments Base의{` `}
+            로그인하면 MomentsBase의{` `}
             <Link
               href="/terms"
               className="underline underline-offset-2 hover:text-primary"
@@ -95,7 +94,7 @@ export default function DesktopLoginView({
         <div className="relative flex h-full w-full items-center justify-center">
           <Image
             src={signinCharacter}
-            alt="Moments Base 세일즈 캐릭터"
+            alt="MomentsBase 세일즈 캐릭터"
             width={560}
             height={560}
             priority

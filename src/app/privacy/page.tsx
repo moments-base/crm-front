@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침",
-  description: "Moments Base(미니스튜디오)의 개인정보 처리방침입니다.",
+  description: "MomentsBase(미니스튜디오)의 개인정보 처리방침입니다.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             개인정보 처리방침
           </h1>
           <p className="text-sm text-slate-500 leading-relaxed">
-            미니스튜디오(이하 &apos;회사&apos;)는 Moments Base 서비스(이하 &apos;서비스&apos;)를 이용하는 정보주체의 자유와 권리 보호를 위해 「개인정보 보호법」 및 관계 법령이 정한 바를 준수하여, 적법하게 개인정보를 처리하고 안전하게 관리하고 있습니다.
+            미니스튜디오(이하 &apos;회사&apos;)는 MomentsBase 서비스(이하 &apos;서비스&apos;)를 이용하는 정보주체의 자유와 권리 보호를 위해 「개인정보 보호법」 및 관계 법령이 정한 바를 준수하여, 적법하게 개인정보를 처리하고 안전하게 관리하고 있습니다.
           </p>
           <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-4 text-xs text-slate-400">
             <span>시행일자: 2025년 1월 1일</span>

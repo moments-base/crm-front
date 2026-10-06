@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";
+import { HeroDots } from "../../_components/landing/HeroDots";
 
 interface MobileLoginViewProps {
   isAuthenticated: boolean;
@@ -15,14 +16,14 @@ export default function MobileLoginView({
 }: MobileLoginViewProps) {
   return (
     <section className="flex min-h-svh flex-col px-5 pb-6 pt-8 lg:hidden">
-      <Link href="/" className="text-sm font-bold tracking-tight text-primary">
-        Moments Base
+      <Link href="/" aria-label="홈으로 이동">
+        <HeroDots />
       </Link>
 
       <div className="flex flex-1 flex-col items-center justify-center pb-8 text-center">
         <Image
           src={signinCharacter}
-          alt="Moments Base 세일즈 캐릭터"
+          alt="MomentsBase 세일즈 캐릭터"
           width={360}
           height={360}
           priority
