@@ -6,7 +6,7 @@ import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingComparison } from "./_components/landing/LandingComparison";
 import { LandingCta } from "./_components/landing/LandingCta";
 
-const title = "고객과 비즈니스를 이해하는 고객 관리 | Moments Base";
+const title = "고객과 비즈니스를 이해하는 고객 관리 | MomentsBase";
 const description =
   "고객의 기록과 목소리를 하나의 맥락으로 정리해 고객을 이해하고, 다음 행동과 비즈니스의 방향을 선명하게 만드는 간편한 고객 관리 서비스입니다.";
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "고객을 기억하고 다음 행동을 추천하는 Moments Base 고객 관리 서비스",
+        alt: "고객을 기억하고 다음 행동을 추천하는 MomentsBase 고객 관리 서비스",
       },
     ],
   },

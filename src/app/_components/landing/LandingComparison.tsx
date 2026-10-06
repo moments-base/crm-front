@@ -82,7 +82,7 @@ export function LandingComparison() {
             </div>
           </div>
 
-          {/* Card 3: Moments Base (Highlighted) */}
+          {/* Card 3: MomentsBase (Highlighted) */}
           <div className="p-7 sm:p-8 rounded-2xl bg-gradient-to-b from-primary/5 via-white to-primary/5 border-2 border-primary shadow-xl shadow-primary/10 space-y-6 flex flex-col justify-between relative">
             <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold shadow-sm flex items-center gap-1">
               <span>추천 솔루션</span>
@@ -91,7 +91,7 @@ export function LandingComparison() {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <div>
-                  <h3 className="font-extrabold text-primary text-base">Moments Base</h3>
+                  <h3 className="font-extrabold text-primary text-base">MomentsBase</h3>
                   <p className="text-xs text-sub font-semibold">고객과 비즈니스를 이해하는 스마트 솔루션</p>
                 </div>
               </div>

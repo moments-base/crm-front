@@ -29,7 +29,7 @@ export default function Sidebar() {
             <Menu className="h-5 w-5" />
           </button>
           <span className="text-base font-extrabold tracking-tight text-primary">
-            Moments Base
+            MomentsBase
           </span>
         </div>
       </div>

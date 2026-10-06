@@ -34,7 +34,7 @@ export function LandingManifesto() {
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal break-keep">
             상담 기록과 메모에는 고객의 필요와 망설임, 기대가 담겨 있습니다.<br className="hidden sm:inline" />
             하지만 기록이 흩어지면 그 맥락을 놓치기 쉽습니다.<br className="hidden sm:inline" />
-            고객의 목소리를 하나의 흐름으로 이해하기 위해 <strong className="font-semibold text-primary">Moments Base</strong>가 시작되었습니다.
+            고객의 목소리를 하나의 흐름으로 이해하기 위해 <strong className="font-semibold text-primary">MomentsBase</strong>가 시작되었습니다.
           </p>
         </div>
       </div>

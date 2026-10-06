@@ -41,7 +41,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-3 group">
           <div className="flex flex-col">
             <span className="font-sans font-bold text-xl text-primary tracking-tight">
-              Moments Base
+              MomentsBase
             </span>
           </div>
         </Link>

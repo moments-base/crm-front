@@ -121,6 +121,31 @@ body {
   }
 }
 
+@keyframes heroDotBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-dot-bounce {
+  animation: heroDotBounce 1.2s ease-in-out infinite;
+}
+
+.hero-dot-bounce-1 {
+  animation-delay: 0s;
+}
+
+.hero-dot-bounce-2 {
+  animation-delay: 0.15s;
+}
+
+.hero-dot-bounce-3 {
+  animation-delay: 0.3s;
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out forwards;
 }

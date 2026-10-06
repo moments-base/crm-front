@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "서비스 이용약관",
-  description: "Moments Base(미니스튜디오)의 서비스 이용약관입니다.",
+  description: "MomentsBase(미니스튜디오)의 서비스 이용약관입니다.",
   alternates: { canonical: "/terms" },
 };
 
@@ -33,7 +33,7 @@ export default function TermsOfServicePage() {
             서비스 이용약관
           </h1>
           <p className="text-sm text-slate-500 leading-relaxed">
-            본 약관은 미니스튜디오(이하 &apos;회사&apos;)가 제공하는 Moments Base 서비스(이하 &apos;서비스&apos;)의 이용과 관련하여 회사와 회원 간의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.
+            본 약관은 미니스튜디오(이하 &apos;회사&apos;)가 제공하는 MomentsBase 서비스(이하 &apos;서비스&apos;)의 이용과 관련하여 회사와 회원 간의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.
           </p>
           <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-4 text-xs text-slate-400">
             <span>시행일자: 2025년 1월 1일</span>
@@ -49,7 +49,7 @@ export default function TermsOfServicePage() {
               제1조 (목적)
             </h2>
             <p>
-              본 약관은 회사가 운영하는 웹 기반 B2B 고객 관계 및 영업 파이프라인 관리 소프트웨어인 Moments Base의 이용조건 및 절차, 회사와 회원 간의 권리, 의무, 책임사항 및 기타 필요한 제반 사항을 규정함을 목적으로 합니다.
+            본 약관은 회사가 운영하는 웹 기반 B2B 고객 관계 및 영업 파이프라인 관리 소프트웨어인 MomentsBase의 이용조건 및 절차, 회사와 회원 간의 권리, 의무, 책임사항 및 기타 필요한 제반 사항을 규정함을 목적으로 합니다.
             </p>
           </section>
 

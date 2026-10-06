@@ -22,7 +22,7 @@ export default function CloseSidebar({
       <Link
         href="/dashboard/home"
         onClick={closeMobileSidebar}
-        aria-label="Moments Base"
+        aria-label="MomentsBase"
         className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white shadow-xs hover:bg-primary/90 transition-colors"
       >
         <span className="text-sm font-black">M</span>

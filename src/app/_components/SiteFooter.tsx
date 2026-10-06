@@ -23,7 +23,7 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="font-bold text-base text-primary">Moments Base</span>
+            <span className="font-bold text-base text-primary">MomentsBase</span>
             <span className="text-slate-300">·</span>
             <span className="text-xs sm:text-sm font-medium text-slate-500">
               고객을 기억하고 소통하는 B2B 세일즈 솔루션
@@ -65,7 +65,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="text-slate-400 text-xs sm:text-right shrink-0">
-            © Moments Base. All rights reserved.
+            © MomentsBase. All rights reserved.
           </p>
         </div>
       </div>

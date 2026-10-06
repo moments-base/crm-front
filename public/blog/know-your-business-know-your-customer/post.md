@@ -27,7 +27,7 @@ tags:
 
 비즈니스도 크게 다르지 않습니다.
 
-![Moments Base](/blog/know-your-business-know-your-customer/image1.png)
+![MomentsBase](/blog/know-your-business-know-your-customer/image1.png)
 
 > **나의 비즈니스를 이해하고, 나의 고객을 이해하자.**
 
@@ -42,7 +42,7 @@ tags:
 - 고객에게 어떤 가치를 제공할 수 있는가?
 - 고객은 왜 다른 선택지가 아니라 우리를 선택해야 하는가?
 
-![Moments Base](/blog/know-your-business-know-your-customer/image2.png)
+![MomentsBase](/blog/know-your-business-know-your-customer/image2.png)
 
 내가 제공할 수 있는 가치를 명확히 알지 못하면 고객에게 무엇을 약속해야 하는지도 정할 수 없습니다. 제품의 기능이 많고 서비스의 장점이 많아도, 그것이 고객에게 어떤 의미인지 설명하지 못하면 비즈니스의 방향은 쉽게 흔들립니다.
 
@@ -62,7 +62,7 @@ tags:
 - 우리가 중요하다고 생각하는 가치가 고객에게도 중요한가?
 - 고객은 우리에게 어떤 목소리를 내고 있는가?
 
-![Moments Base](/blog/know-your-business-know-your-customer/image3.png)
+![MomentsBase](/blog/know-your-business-know-your-customer/image3.png)
 
 고객은 이미 다양한 방식으로 답을 보내고 있습니다. 상담 중에 반복해서 등장하는 질문, 구매를 망설이는 이유, 기능 요청, 불만, 제품을 사용하는 방식까지 모두 고객의 목소리입니다.
 
@@ -77,7 +77,7 @@ tags:
 
 두 방향이 어긋나 있으면 팀은 열심히 움직여도 고객에게 가까워지지 못합니다. 고객이 원하지 않는 기능을 만들고, 고객의 언어가 아닌 우리의 언어로 설명하며, 실제 고객이 아닌 상상 속 고객을 향해 마케팅하게 됩니다.
 
-![Moments Base](/blog/know-your-business-know-your-customer/image4.png)
+![MomentsBase](/blog/know-your-business-know-your-customer/image4.png)
 
 반대로 두 방향이 일치하면 의사결정은 선명해집니다.
 
@@ -97,7 +97,7 @@ MomentsBase는 고객 정보를 단순히 저장하는 데서 멈추지 않습�
 
 우리가 알고 있다고 믿는 것과 고객이 실제로 원하는 것 사이에는 언제나 간격이 생길 수 있습니다. 중요한 것은 그 간격을 감으로 메우는 것이 아니라, 고객이 남긴 목소리를 바탕으로 계속 확인하고 조정하는 것입니다.
 
-![Moments Base](/blog/know-your-business-know-your-customer/image5.png)
+![MomentsBase](/blog/know-your-business-know-your-customer/image5.png)
 
 > **내가 제공할 수 있는 가치와 고객이 원하는 가치의 방향을 일치시키는 것.**
 
