@@ -1,0 +1,49 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Next.js build and output
+.next/
+out/
+dist/
+build/
+
+# Package manager locks (토큰을 엄청나게 잡아먹는 주범입니다)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# Static assets & media (이미지, 폰트 등은 Codex가 읽을 필요가 없습니다)
+public/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.mp4
+*.webm
+
+# Logs and databases
+*.log
+*.sqlite
+.pnpm-debug.log*
+
+# IDE, system, and Editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables (보안 및 토큰 절약)
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+
+# Testing and coverage
+coverage/
+.nyc_output/
