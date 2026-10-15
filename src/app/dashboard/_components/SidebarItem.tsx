@@ -3,6 +3,7 @@ import {
   CalendarDays,
   Filter,
   LayoutDashboard,
+  Mail,
   Users,
 } from "lucide-react";
 
@@ -42,6 +43,12 @@ export const SidebarItems: Array<SidebarItemType> = [
         href: "/dashboard/business",
       },
       { label: "일정 캘린더", icon: CalendarDays, href: "/dashboard/calendar" },
+    ],
+  },
+  {
+    label: "외부 서비스",
+    items: [
+      { label: "Gmail 연동", icon: Mail, href: "/dashboard/mail" },
     ],
   },
 ];
