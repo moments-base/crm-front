@@ -1,14 +1,18 @@
 import axios from "axios";
 import apiCaller from "@/lib/apiCaller";
 import type {
+  GmailConversationResponse,
   GmailMessageListResponse,
+  GmailReplySendRequest,
+  GmailReplySendResponse,
   GmailSendRequest,
+  GmailSendResponse,
 } from "@/types/mail";
 
 const GMAIL_MESSAGES_ENDPOINT = "/api/mail/google/messages";
 
 export function sendGmailMessage(request: GmailSendRequest) {
-  return apiCaller.post<unknown, GmailSendRequest>(
+  return apiCaller.post<GmailSendResponse, GmailSendRequest>(
     `${GMAIL_MESSAGES_ENDPOINT}/send`,
     request,
   );
@@ -16,6 +20,22 @@ export function sendGmailMessage(request: GmailSendRequest) {
 
 export function getSentGmailMessages() {
   return apiCaller.get<GmailMessageListResponse[]>(GMAIL_MESSAGES_ENDPOINT);
+}
+
+export function getGmailConversation(messageId: string) {
+  return apiCaller.get<GmailConversationResponse>(
+    `${GMAIL_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/conversation`,
+  );
+}
+
+export function sendGmailReply(
+  messageId: string,
+  request: GmailReplySendRequest,
+) {
+  return apiCaller.post<GmailReplySendResponse, GmailReplySendRequest>(
+    `${GMAIL_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/replies`,
+    request,
+  );
 }
 
 export function getGmailMessageErrorMessage(

@@ -23,6 +23,13 @@ export interface GmailSendRequest {
   html: boolean;
 }
 
+export interface GmailSendResponse {
+  googleMessageId: string;
+  threadId: string;
+  labelIds: string[];
+  messageId: string;
+}
+
 export interface GmailMessageListResponse {
   messageId: string;
   googleMessageId: string;
@@ -38,4 +45,41 @@ export interface GmailMessageListResponse {
   opened: boolean;
   openedAt: string[];
   openCount: number;
+  hasReply: boolean;
+}
+
+export type GmailMessageDirection = "INCOMING" | "OUTGOING";
+
+export interface GmailConversationMessage {
+  id: string;
+  threadRootMessageId: string;
+  replyOrder: number | null;
+  googleMessageId: string;
+  direction: GmailMessageDirection;
+  from: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  sentAt: string;
+  body: string;
+  html: boolean;
+}
+
+export interface GmailConversationResponse {
+  messageId: string;
+  threadId: string;
+  messages: GmailConversationMessage[];
+}
+
+export interface GmailReplySendRequest {
+  body: string;
+  html: boolean;
+  replyAll: boolean;
+}
+
+export interface GmailReplySendResponse {
+  messageId: string;
+  googleMessageId: string;
+  threadId: string;
+  labelIds: string[];
 }

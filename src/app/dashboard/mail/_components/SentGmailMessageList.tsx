@@ -8,10 +8,12 @@ import {
   Inbox,
   LoaderCircle,
   MailCheck,
+  MessageCircleReply,
   RefreshCw,
 } from "lucide-react";
 import type { GmailMessageListResponse } from "@/types/mail";
 import { useSentGmailMessages } from "../_hook/useSentGmailMessages";
+import GmailConversationPanel from "./GmailConversationPanel";
 
 interface SentGmailMessageListProps {
   refreshKey?: number;
@@ -60,6 +62,9 @@ export default function SentGmailMessageList({
   const { messages, isLoading, error, loadMessages } =
     useSentGmailMessages(refreshKey);
   const [expandedMessageId, setExpandedMessageId] = useState<string | null>(null);
+  const [repliedMessageIds, setRepliedMessageIds] = useState<Set<string>>(
+    () => new Set(),
+  );
 
   const sortedMessages = useMemo(
     () =>
@@ -172,6 +177,12 @@ export default function SentGmailMessageList({
                           HTML
                         </span>
                       )}
+                      {(message.hasReply || repliedMessageIds.has(message.messageId)) && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200">
+                          <MessageCircleReply className="h-3 w-3" />
+                          답장 있음
+                        </span>
+                      )}
                     </span>
                     <span className="mt-1 block truncate text-xs text-slate-500">
                       {getRecipientSummary(message)}
@@ -216,12 +227,6 @@ export default function SentGmailMessageList({
                       <dd className="text-slate-700">{formatDate(message.sentAt)}</dd>
                     </dl>
 
-                    <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-                      <div className="whitespace-pre-wrap break-words text-xs leading-6 text-slate-700">
-                        {message.body || "내용 없음"}
-                      </div>
-                    </div>
-
                     {openedAt.length > 0 && (
                       <div className="mt-4 flex flex-wrap items-start gap-2 text-xs">
                         <span className="inline-flex items-center gap-1 py-1 font-bold text-emerald-700">
@@ -238,6 +243,17 @@ export default function SentGmailMessageList({
                         ))}
                       </div>
                     )}
+
+                    <GmailConversationPanel
+                      messageId={message.messageId}
+                      onReplySent={() =>
+                        setRepliedMessageIds((current) => {
+                          const next = new Set(current);
+                          next.add(message.messageId);
+                          return next;
+                        })
+                      }
+                    />
                   </article>
                 )}
               </li>
