@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LogOut, PanelLeftClose, X } from "lucide-react";
-import { SidebarItems } from "./SidebarItem";
+import { getActiveSidebarHref, SidebarItems } from "./SidebarItem";
 import { usePathname } from "next/navigation";
 
 interface OpenSidebarProps {
@@ -15,6 +15,7 @@ export default function OpenSidebar({
   setIsCollapsed,
 }: OpenSidebarProps) {
   const pathname = usePathname();
+  const activeHref = getActiveSidebarHref(pathname);
 
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col bg-white text-slate-800 border-r border-primary/10">
@@ -70,10 +71,7 @@ export default function OpenSidebar({
             <nav className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = Boolean(
-                  item.href &&
-                  (pathname === item.href || pathname.startsWith(`${item.href}/`))
-                );
+                const active = item.href === activeHref;
 
                 return (
                   <Link
