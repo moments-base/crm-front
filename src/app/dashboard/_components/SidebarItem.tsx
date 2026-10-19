@@ -1,6 +1,4 @@
 import {
-  BriefcaseBusiness,
-  CalendarDays,
   Filter,
   LayoutDashboard,
   Mail,
@@ -48,21 +46,6 @@ export const SidebarItems: Array<SidebarItemType> = [
         label: "고객 퍼널",
         icon: Filter,
         href: "/dashboard/customer/funnels"
-      },
-    ],
-  },
-  {
-    label: "비즈니스 관리",
-    items: [
-      {
-        label: "비즈니스 정보",
-        icon: BriefcaseBusiness,
-        href: "/dashboard/business",
-      },
-      {
-        label: "일정 캘린더",
-        icon: CalendarDays,
-        href: "/dashboard/business/calendar"
       },
     ],
   },

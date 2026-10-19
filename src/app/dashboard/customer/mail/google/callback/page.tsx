@@ -8,10 +8,12 @@ import {
   connectGmail,
   getGmailOAuthErrorMessage,
 } from "../../_lib/gmailOAuth";
+import { useDashboard } from "../../../../_context/DashboardContext";
 
 function GmailCallbackHandler() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { team, isTeamsLoading } = useDashboard();
   const handled = useRef(false);
   const [connectionError, setConnectionError] = useState("");
   const code = searchParams.get("code");
@@ -22,13 +24,18 @@ function GmailCallbackHandler() {
     : !code || !state
       ? "Google 인증 정보가 올바르지 않습니다. Gmail 연동 페이지에서 다시 시도해 주세요."
       : "";
-  const error = parameterError || connectionError;
+  const teamError = !isTeamsLoading && !team
+    ? "Gmail을 연결할 팀을 찾지 못했습니다."
+    : "";
+  const error = parameterError || teamError || connectionError;
 
   useEffect(() => {
     if (handled.current || parameterError || !code || !state) return;
+    if (isTeamsLoading) return;
+    if (!team) return;
     handled.current = true;
 
-    connectGmail({ code, state })
+    connectGmail(team.id, { code, state })
       .then(() => router.replace("/dashboard/customer/mail"))
       .catch((connectError) => {
         setConnectionError(
@@ -38,7 +45,7 @@ function GmailCallbackHandler() {
           ),
         );
       });
-  }, [code, parameterError, router, state]);
+  }, [code, isTeamsLoading, parameterError, router, state, team]);
 
   if (error) {
     return (

@@ -6,18 +6,27 @@ import {
   getGmailMessageErrorMessage,
   getSentGmailMessages,
 } from "../_lib/gmailMessages";
+import { useDashboard } from "../../../_context/DashboardContext";
 
 export function useSentGmailMessages(refreshKey = 0) {
+  const { team, isTeamsLoading } = useDashboard();
+  const teamId = team?.id;
   const [messages, setMessages] = useState<GmailMessageListResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
   const loadMessages = useCallback(async () => {
+    if (!teamId) {
+      setMessages([]);
+      setIsLoading(isTeamsLoading);
+      return;
+    }
+
     setIsLoading(true);
     setError("");
 
     try {
-      const response = await getSentGmailMessages();
+      const response = await getSentGmailMessages(teamId);
       setMessages(Array.isArray(response) ? response : []);
     } catch (loadError) {
       setError(
@@ -29,7 +38,7 @@ export function useSentGmailMessages(refreshKey = 0) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isTeamsLoading, teamId]);
 
   useEffect(() => {
     queueMicrotask(() => void loadMessages());

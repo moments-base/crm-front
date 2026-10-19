@@ -9,22 +9,31 @@ import {
   getGmailConnection,
   getGmailOAuthErrorMessage,
 } from "../_lib/gmailOAuth";
+import { useDashboard } from "../../../_context/DashboardContext";
 
 type PendingAction = "connect" | "disconnect" | null;
 
 export function useGmailConnection() {
-  const initialized = useRef(false);
+  const { team, isTeamsLoading } = useDashboard();
+  const teamId = team?.id;
+  const initializedTeamId = useRef<string | null>(null);
   const [connection, setConnection] = useState<GmailConnectionResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [error, setError] = useState("");
 
   const loadConnection = useCallback(async () => {
+    if (!teamId) {
+      setConnection(null);
+      setIsLoading(isTeamsLoading);
+      return false;
+    }
+
     setIsLoading(true);
     setError("");
 
     try {
-      setConnection(await getGmailConnection());
+      setConnection(await getGmailConnection(teamId));
       return true;
     } catch (loadError) {
       setConnection(null);
@@ -38,11 +47,20 @@ export function useGmailConnection() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isTeamsLoading, teamId]);
 
   useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
+    if (!teamId) {
+      initializedTeamId.current = null;
+      queueMicrotask(() => {
+        setConnection(null);
+        setIsLoading(isTeamsLoading);
+      });
+      return;
+    }
+    if (initializedTeamId.current === teamId) return;
+    initializedTeamId.current = teamId;
+    queueMicrotask(() => setConnection(null));
 
     const initialize = async () => {
       const searchParams = new URLSearchParams(window.location.search);
@@ -75,7 +93,7 @@ export function useGmailConnection() {
 
       setPendingAction("connect");
       try {
-        setConnection(await connectGmail({ code, state }));
+        setConnection(await connectGmail(teamId, { code, state }));
         window.history.replaceState(null, "", "/dashboard/customer/mail");
       } catch (connectError) {
         const connectionError = getGmailOAuthErrorMessage(
@@ -84,7 +102,7 @@ export function useGmailConnection() {
         );
         window.history.replaceState(null, "", "/dashboard/customer/mail");
         try {
-          setConnection(await getGmailConnection());
+          setConnection(await getGmailConnection(teamId));
           setError(connectionError);
         } catch (loadError) {
           setConnection(null);
@@ -102,16 +120,16 @@ export function useGmailConnection() {
     };
 
     void initialize();
-  }, [loadConnection]);
+  }, [isTeamsLoading, loadConnection, teamId]);
 
   const startConnection = useCallback(async () => {
-    if (pendingAction) return;
+    if (pendingAction || !teamId) return;
 
     setPendingAction("connect");
     setError("");
 
     try {
-      const response = await getGmailAuthorizationUrl();
+      const response = await getGmailAuthorizationUrl(teamId);
       const authorizationUrl = new URL(response.authorizationUrl);
 
       if (authorizationUrl.protocol !== "https:") {
@@ -128,16 +146,16 @@ export function useGmailConnection() {
       );
       setPendingAction(null);
     }
-  }, [pendingAction]);
+  }, [pendingAction, teamId]);
 
   const removeConnection = useCallback(async () => {
-    if (pendingAction) return false;
+    if (pendingAction || !teamId) return false;
 
     setPendingAction("disconnect");
     setError("");
 
     try {
-      await disconnectGmail();
+      await disconnectGmail(teamId);
       setConnection({ connected: false, email: null, connectedAt: null });
       return true;
     } catch (disconnectError) {
@@ -151,7 +169,7 @@ export function useGmailConnection() {
     } finally {
       setPendingAction(null);
     }
-  }, [pendingAction]);
+  }, [pendingAction, teamId]);
 
   return {
     connection,

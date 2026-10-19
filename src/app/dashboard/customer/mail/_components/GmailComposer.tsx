@@ -10,6 +10,7 @@ import GmailComposerDialog, {
   type GmailComposerFormValue,
 } from "./GmailComposerDialog";
 import GmailComposerLauncher from "./GmailComposerLauncher";
+import { useDashboard } from "../../../_context/DashboardContext";
 
 interface GmailComposerProps {
   senderEmail: string | null;
@@ -43,6 +44,7 @@ function findInvalidAddress(fields: string[][]) {
 }
 
 export default function GmailComposer({ senderEmail, onSent }: GmailComposerProps) {
+  const { team } = useDashboard();
   const [form, setForm] = useState<GmailComposerFormValue>(EMPTY_FORM);
   const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -104,7 +106,7 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isSending) return;
+    if (isSending || !team) return;
 
     const to = parseAddresses(form.to);
     const cc = parseAddresses(form.cc);
@@ -139,7 +141,7 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
     setErrorMessage(null);
 
     try {
-      await sendGmailMessage(request);
+      await sendGmailMessage(team.id, request);
       setForm(EMPTY_FORM);
       setSuccessMessage("메일을 성공적으로 보냈습니다.");
       setIsOpen(false);

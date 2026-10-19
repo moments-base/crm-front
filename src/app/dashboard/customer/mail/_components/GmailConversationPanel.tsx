@@ -16,6 +16,7 @@ import {
   getGmailMessageErrorMessage,
   sendGmailReply,
 } from "../_lib/gmailMessages";
+import { useDashboard } from "../../../_context/DashboardContext";
 
 interface GmailConversationPanelProps {
   messageId: string;
@@ -44,6 +45,7 @@ export default function GmailConversationPanel({
   messageId,
   onReplySent,
 }: GmailConversationPanelProps) {
+  const { team } = useDashboard();
   const { conversation, isLoading, error, loadConversation } =
     useGmailConversation(messageId);
   const [body, setBody] = useState("");
@@ -72,14 +74,14 @@ export default function GmailConversationPanel({
     event.preventDefault();
     const trimmedBody = body.trim();
 
-    if (!trimmedBody || isSending) return;
+    if (!trimmedBody || isSending || !team) return;
 
     setIsSending(true);
     setReplyError("");
     setReplySent(false);
 
     try {
-      await sendGmailReply(messageId, {
+      await sendGmailReply(team.id, messageId, {
         body: trimmedBody,
         html,
         replyAll,

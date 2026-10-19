@@ -8,27 +8,32 @@ import type {
 
 const GMAIL_OAUTH_ENDPOINT = "/api/mail/google/oauth";
 
-export function getGmailAuthorizationUrl() {
+export function getGmailAuthorizationUrl(teamId: string) {
   return apiCaller.get<GmailAuthorizationUrlResponse>(
     `${GMAIL_OAUTH_ENDPOINT}/authorization-url`,
+    { params: { teamId } },
   );
 }
 
-export function connectGmail(request: GmailOAuthCodeRequest) {
+export function connectGmail(teamId: string, request: GmailOAuthCodeRequest) {
   return apiCaller.post<GmailConnectionResponse, GmailOAuthCodeRequest>(
     `${GMAIL_OAUTH_ENDPOINT}/connect`,
     request,
+    { params: { teamId } },
   );
 }
 
-export function getGmailConnection() {
+export function getGmailConnection(teamId: string) {
   return apiCaller.get<GmailConnectionResponse>(
     `${GMAIL_OAUTH_ENDPOINT}/connection`,
+    { params: { teamId } },
   );
 }
 
-export function disconnectGmail() {
-  return apiCaller.delete<void>(`${GMAIL_OAUTH_ENDPOINT}/connection`);
+export function disconnectGmail(teamId: string) {
+  return apiCaller.delete<void>(`${GMAIL_OAUTH_ENDPOINT}/connection`, {
+    params: { teamId },
+  });
 }
 
 export function getGmailOAuthErrorMessage(error: unknown, fallback: string) {

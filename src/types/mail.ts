@@ -5,6 +5,8 @@ export interface GmailAuthorizationUrlResponse {
 
 export interface GmailConnectionResponse {
   connected: boolean;
+  teamId?: string | null;
+  teamMemberId?: string | null;
   email: string | null;
   connectedAt: string | null;
 }

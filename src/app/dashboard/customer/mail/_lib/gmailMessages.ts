@@ -11,30 +11,36 @@ import type {
 
 const GMAIL_MESSAGES_ENDPOINT = "/api/mail/google/messages";
 
-export function sendGmailMessage(request: GmailSendRequest) {
+export function sendGmailMessage(teamId: string, request: GmailSendRequest) {
   return apiCaller.post<GmailSendResponse, GmailSendRequest>(
     `${GMAIL_MESSAGES_ENDPOINT}/send`,
     request,
+    { params: { teamId } },
   );
 }
 
-export function getSentGmailMessages() {
-  return apiCaller.get<GmailMessageListResponse[]>(GMAIL_MESSAGES_ENDPOINT);
+export function getSentGmailMessages(teamId: string) {
+  return apiCaller.get<GmailMessageListResponse[]>(GMAIL_MESSAGES_ENDPOINT, {
+    params: { teamId },
+  });
 }
 
-export function getGmailConversation(messageId: string) {
+export function getGmailConversation(teamId: string, messageId: string) {
   return apiCaller.get<GmailConversationResponse>(
     `${GMAIL_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/conversation`,
+    { params: { teamId } },
   );
 }
 
 export function sendGmailReply(
+  teamId: string,
   messageId: string,
   request: GmailReplySendRequest,
 ) {
   return apiCaller.post<GmailReplySendResponse, GmailReplySendRequest>(
     `${GMAIL_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/replies`,
     request,
+    { params: { teamId } },
   );
 }
 
