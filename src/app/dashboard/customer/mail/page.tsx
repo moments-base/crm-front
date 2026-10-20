@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
   CircleAlert,
@@ -16,7 +17,9 @@ import DashboardHeader from "@/app/dashboard/_components/DashboardHeader";
 import GmailComposer from "./_components/GmailComposer";
 import GmailConnectionPrompt from "./_components/GmailConnectionPrompt";
 import GoogleLogo from "./_components/GoogleLogo";
-import SentGmailMessageList from "./_components/SentGmailMessageList";
+import SentGmailMessageList, {
+  type MessageHistoryView,
+} from "./_components/SentGmailMessageList";
 import { useGmailConnection } from "./_hook/useGmailConnection";
 
 const dateFormatter = new Intl.DateTimeFormat("ko-KR", {
@@ -37,6 +40,17 @@ function formatConnectedAt(value: string | null) {
 }
 
 export default function GmailConnectionPage() {
+  return (
+    <Suspense fallback={<MailPageFallback />}>
+      <GmailConnectionPageContent />
+    </Suspense>
+  );
+}
+
+function GmailConnectionPageContent() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const {
     connection,
     isLoading,
@@ -49,6 +63,33 @@ export default function GmailConnectionPage() {
   } = useGmailConnection();
   const [isConfirmingDisconnect, setIsConfirmingDisconnect] = useState(false);
   const [messageListVersion, setMessageListVersion] = useState(0);
+  const messageHistoryView: MessageHistoryView =
+    searchParams.get("view") === "bulk" ? "bulk" : "individual";
+  const expandedIndividualMessageId = searchParams.get("messageId");
+  const expandedBulkMessageId = searchParams.get("bulkMessageId");
+  const expandedBulkRecipientMessageId = searchParams.get("recipientMessageId");
+
+  const updateMailUrl = useCallback(
+    (updates: Record<string, string | null>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      });
+      const query = params.toString();
+      router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
+
+  const changeMessageHistoryView = (view: MessageHistoryView) => {
+    updateMailUrl({
+      view,
+      messageId: null,
+      bulkMessageId: null,
+      recipientMessageId: null,
+    });
+  };
 
   const connected = Boolean(connection?.connected);
   const connectionCheckFailed = !isLoading && connection === null;
@@ -227,9 +268,44 @@ export default function GmailConnectionPage() {
 
             <GmailComposer
               senderEmail={connection?.email ?? null}
-              onSent={() => setMessageListVersion((version) => version + 1)}
+              onSent={() => {
+                setMessageListVersion((version) => version + 1);
+              }}
             />
-            <SentGmailMessageList refreshKey={messageListVersion} />
+            <SentGmailMessageList
+              refreshKey={messageListVersion}
+              view={messageHistoryView}
+              onViewChange={changeMessageHistoryView}
+              expandedIndividualMessageId={expandedIndividualMessageId}
+              onToggleIndividualMessage={(messageId) =>
+                updateMailUrl({
+                  view: "individual",
+                  messageId:
+                    expandedIndividualMessageId === messageId ? null : messageId,
+                  bulkMessageId: null,
+                  recipientMessageId: null,
+                })
+              }
+              expandedBulkMessageId={expandedBulkMessageId}
+              onToggleBulkMessage={(bulkMessageId) =>
+                updateMailUrl({
+                  view: "bulk",
+                  messageId: null,
+                  bulkMessageId:
+                    expandedBulkMessageId === bulkMessageId ? null : bulkMessageId,
+                  recipientMessageId: null,
+                })
+              }
+              expandedBulkRecipientMessageId={expandedBulkRecipientMessageId}
+              onToggleBulkRecipientMessage={(messageId) =>
+                updateMailUrl({
+                  view: "bulk",
+                  messageId: null,
+                  recipientMessageId:
+                    expandedBulkRecipientMessageId === messageId ? null : messageId,
+                })
+              }
+            />
           </>
         )}
       </main>
@@ -271,6 +347,14 @@ export default function GmailConnectionPage() {
           </section>
         </div>
       )}
+    </div>
+  );
+}
+
+function MailPageFallback() {
+  return (
+    <div className="grid min-h-[440px] place-items-center">
+      <LoaderCircle className="h-5 w-5 animate-spin text-brand-cyan" />
     </div>
   );
 }

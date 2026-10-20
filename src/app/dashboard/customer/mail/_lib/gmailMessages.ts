@@ -1,18 +1,20 @@
 import axios from "axios";
 import apiCaller from "@/lib/apiCaller";
 import type {
+  GmailBulkMessageDetail,
+  GmailBulkMessageListItem,
   GmailConversationResponse,
   GmailMessageListResponse,
   GmailReplySendRequest,
   GmailReplySendResponse,
   GmailSendRequest,
-  GmailSendResponse,
 } from "@/types/mail";
 
 const GMAIL_MESSAGES_ENDPOINT = "/api/mail/google/messages";
+const GMAIL_BULK_MESSAGES_ENDPOINT = "/api/mail/google/bulk-messages";
 
 export function sendGmailMessage(teamId: string, request: GmailSendRequest) {
-  return apiCaller.post<GmailSendResponse, GmailSendRequest>(
+  return apiCaller.post<void, GmailSendRequest>(
     `${GMAIL_MESSAGES_ENDPOINT}/send`,
     request,
     { params: { teamId } },
@@ -23,6 +25,22 @@ export function getSentGmailMessages(teamId: string) {
   return apiCaller.get<GmailMessageListResponse[]>(GMAIL_MESSAGES_ENDPOINT, {
     params: { teamId },
   });
+}
+
+export function getGmailBulkMessages(teamId: string) {
+  return apiCaller.get<GmailBulkMessageListItem[]>(GMAIL_BULK_MESSAGES_ENDPOINT, {
+    params: { teamId },
+  });
+}
+
+export function getGmailBulkMessageDetail(
+  teamId: string,
+  bulkMessageId: string,
+) {
+  return apiCaller.get<GmailBulkMessageDetail>(
+    `${GMAIL_BULK_MESSAGES_ENDPOINT}/${encodeURIComponent(bulkMessageId)}/messages`,
+    { params: { teamId } },
+  );
 }
 
 export function getGmailConversation(teamId: string, messageId: string) {
@@ -37,7 +55,7 @@ export function sendGmailReply(
   messageId: string,
   request: GmailReplySendRequest,
 ) {
-  return apiCaller.post<GmailReplySendResponse, GmailReplySendRequest>(
+  return apiCaller.post<GmailReplySendResponse[], GmailReplySendRequest>(
     `${GMAIL_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/replies`,
     request,
     { params: { teamId } },

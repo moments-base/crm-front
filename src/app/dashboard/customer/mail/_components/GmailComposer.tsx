@@ -18,7 +18,7 @@ interface GmailComposerProps {
 }
 
 const EMPTY_FORM: GmailComposerFormValue = {
-  to: "",
+  recipients: [{ name: "", email: "" }],
   cc: "",
   bcc: "",
   subject: "",
@@ -83,6 +83,7 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
   const openComposer = () => {
     setErrorMessage(null);
     setSuccessMessage(null);
+    setForm(EMPTY_FORM);
     setIsOpen(true);
   };
 
@@ -104,16 +105,54 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
     if (errorMessage) setErrorMessage(null);
   };
 
+  const updateRecipient = (
+    index: number,
+    field: "name" | "email",
+    value: string,
+  ) => {
+    setForm((current) => ({
+      ...current,
+      recipients: current.recipients.map((recipient, recipientIndex) =>
+        recipientIndex === index ? { ...recipient, [field]: value } : recipient,
+      ),
+    }));
+    if (errorMessage) setErrorMessage(null);
+  };
+
+  const addRecipient = () => {
+    setForm((current) => ({
+      ...current,
+      recipients: [...current.recipients, { name: "", email: "" }],
+    }));
+  };
+
+  const removeRecipient = (index: number) => {
+    setForm((current) => ({
+      ...current,
+      recipients:
+        current.recipients.length === 1
+          ? current.recipients
+          : current.recipients.filter((_, recipientIndex) => recipientIndex !== index),
+    }));
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSending || !team) return;
 
-    const to = parseAddresses(form.to);
+    const recipients = form.recipients.map((recipient) => ({
+      name: recipient.name.trim(),
+      email: recipient.email.trim(),
+    }));
+    const recipientEmails = recipients.map((recipient) => recipient.email);
     const cc = parseAddresses(form.cc);
     const bcc = parseAddresses(form.bcc);
-    const invalidAddress = findInvalidAddress([to, cc, bcc]);
+    const invalidAddress = findInvalidAddress([recipientEmails, cc, bcc]);
 
-    if (to.length === 0) {
+    if (
+      recipientEmails.length === 0 ||
+      recipientEmails.some((address) => !address)
+    ) {
       setErrorMessage("받는 사람을 한 명 이상 입력해 주세요.");
       return;
     }
@@ -123,8 +162,23 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
       return;
     }
 
+    const duplicateAddress = recipientEmails.find(
+      (address, index) =>
+        recipientEmails.findIndex(
+          (candidate) => candidate.toLowerCase() === address.toLowerCase(),
+        ) !== index,
+    );
+
+    if (duplicateAddress) {
+      setErrorMessage(`중복된 수신자 이메일을 확인해 주세요: ${duplicateAddress}`);
+      return;
+    }
+
     const request: GmailSendRequest = {
-      to,
+      to: recipients.map((recipient) => ({
+        ...(recipient.name ? { name: recipient.name } : {}),
+        to: recipient.email,
+      })),
       cc,
       bcc,
       subject: form.subject.trim(),
@@ -143,7 +197,11 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
     try {
       await sendGmailMessage(team.id, request);
       setForm(EMPTY_FORM);
-      setSuccessMessage("메일을 성공적으로 보냈습니다.");
+      setSuccessMessage(
+        recipientEmails.length > 1
+          ? `${recipientEmails.length}명에게 메일을 보냈습니다.`
+          : "메일을 성공적으로 보냈습니다.",
+      );
       setIsOpen(false);
       requestAnimationFrame(() => openButtonRef.current?.focus());
       onSent?.();
@@ -173,6 +231,9 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
           onClose={closeComposer}
           onBackdropMouseDown={handleBackdropMouseDown}
           onFieldChange={updateForm}
+          onRecipientChange={updateRecipient}
+          onAddRecipient={addRecipient}
+          onRemoveRecipient={removeRecipient}
           onSubmit={handleSubmit}
         />
       )}

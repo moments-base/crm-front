@@ -3,12 +3,22 @@ export interface AuthUser {
   name: string;
   email?: string;
   picture?: string;
-  role?: string;
+  role?: "ROLE_MEMBER" | "ROLE_ADMIN";
 }
 
 export interface GoogleAuthPayload {
   code: string;
-  redirectUri?: string;
+  redirectUri: string;
+}
+
+export interface UserResponse {
+  id?: string;
+  email?: string;
+  name?: string;
+  picture?: string;
+  provider?: string;
+  role?: "ROLE_MEMBER" | "ROLE_ADMIN";
+  createdAt?: string;
 }
 
 export interface AuthResponse {

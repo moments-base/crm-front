@@ -1,12 +1,6 @@
 import type { DragEvent } from "react";
-import type { CustomerFunnelPriority, CustomerFunnelResponse } from "@/types/funnel";
+import type { CustomerFunnelResponse } from "@/types/funnel";
 import { CalendarDays, Check } from "lucide-react";
-
-const PRIORITY_TAGS: Record<CustomerFunnelPriority, { label: string; className: string }> = {
-  HIGH: { label: "높음", className: "bg-highlight/15 text-highlight border border-highlight/30" },
-  MEDIUM: { label: "보통", className: "bg-accent/15 text-primary border border-accent/30" },
-  LOW: { label: "낮음", className: "bg-slate-100 text-sub border border-slate-200/60" },
-};
 
 const AVATAR_COLORS = [
   "bg-primary text-white",
@@ -40,7 +34,6 @@ export default function CustomerFunnelCard({
   onDragStart,
   onDragEnd,
 }: CustomerFunnelCardProps) {
-  const priority = PRIORITY_TAGS[funnel.priority] || PRIORITY_TAGS.MEDIUM;
   const avatarColor = getAvatarColor(funnel.customerName || "고객");
   const isLoyal = funnel.status === "LOYAL";
 
@@ -53,17 +46,16 @@ export default function CustomerFunnelCard({
       className={`group relative cursor-pointer rounded-2xl border border-primary/15 bg-white p-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sub/40 hover:shadow-sm active:scale-[0.99] md:cursor-grab md:p-4 md:active:cursor-grabbing ${isDragging ? "opacity-30 scale-95" : ""
         }`}
     >
-      {/* Top Title */}
+      {/* Customer */}
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-[13px] sm:text-[14px] font-bold text-primary leading-snug tracking-tight group-hover:text-sub transition-colors">
-          {funnel.title}
+          {funnel.customerName}
         </h3>
       </div>
 
-      {/* Description / Summary Note */}
-      {funnel.summary ? (
+      {funnel.customerEmail ? (
         <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-slate-600">
-          {funnel.summary}
+          {funnel.customerEmail}
         </p>
       ) : (
         <p className="mt-1.5 text-[12px] text-slate-400 italic">
@@ -71,12 +63,9 @@ export default function CustomerFunnelCard({
         </p>
       )}
 
-      {/* Middle Tag Badge & Avatar Row */}
+      {/* Affiliation & Avatar */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className={`rounded-lg px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-[11px] ${priority.className}`}>
-            {priority.label}
-          </span>
           {funnel.customerAffiliation && (
             <span className="truncate rounded-lg bg-sub/10 px-2 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[120px]">
               {funnel.customerAffiliation}
@@ -92,7 +81,7 @@ export default function CustomerFunnelCard({
             {funnel.customerName ? funnel.customerName.slice(0, 1) : "고"}
           </span>
           <span className="truncate text-xs font-semibold text-slate-700 max-w-[90px]">
-            {funnel.customerName}
+            {funnel.customerPhoneNumber || "연락처 없음"}
           </span>
         </div>
       </div>
@@ -106,7 +95,7 @@ export default function CustomerFunnelCard({
         ) : (
           <span className="inline-flex items-center gap-1 font-medium text-slate-500">
             <CalendarDays className="h-3.5 w-3.5 text-slate-400" />
-            {funnel.targetDate ? formatDate(funnel.targetDate) : formatDate(funnel.createdAt)}
+            등록 {formatDate(funnel.createdAt)}
           </span>
         )}
       </div>

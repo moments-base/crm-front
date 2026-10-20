@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import apiCaller from "@/lib/apiCaller";
-import type { CustomerFunnelRequest, CustomerFunnelResponse } from "@/types/funnel";
+import { updateCustomerFunnelStatus } from "@/lib/updateCustomerFunnelStatus";
+import type { CustomerFunnelRequest } from "@/types/funnel";
 import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
 
 export function useCreateCustomerFunnel(onSuccess: () => Promise<void>) {
@@ -16,14 +16,11 @@ export function useCreateCustomerFunnel(onSuccess: () => Promise<void>) {
     setCreateError("");
 
     try {
-      await apiCaller.post<CustomerFunnelResponse, CustomerFunnelRequest>(
-        `/api/customer-funnels?teamId=${team.id}`,
-        request
-      );
+      await updateCustomerFunnelStatus(request.customerId, team.id, request.status);
       await onSuccess();
       return true;
     } catch {
-      setCreateError("고객 퍼널을 등록하지 못했습니다.");
+      setCreateError("고객의 퍼널 단계를 설정하지 못했습니다.");
       return false;
     } finally {
       setIsCreating(false);

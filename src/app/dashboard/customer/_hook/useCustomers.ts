@@ -5,15 +5,6 @@ import apiCaller from "@/lib/apiCaller";
 import type { CustomerListResponse } from "@/types/customer";
 import { useDashboard } from "../../_context/DashboardContext";
 
-type CustomerApiResponse =
-  | CustomerListResponse[]
-  | { data?: CustomerListResponse[]; content?: CustomerListResponse[] };
-
-function normalizeCustomers(response: CustomerApiResponse): CustomerListResponse[] {
-  if (Array.isArray(response)) return response;
-  return response.data ?? response.content ?? [];
-}
-
 export function useCustomers() {
   const [customers, setCustomers] = useState<CustomerListResponse[]>([]);
   const [query, setQuery] = useState("");
@@ -33,8 +24,10 @@ export function useCustomers() {
     setIsLoading(true);
 
     try {
-      const response = await apiCaller.get<CustomerApiResponse>(`/api/customers?teamId=${team.id}`);
-      setCustomers(normalizeCustomers(response));
+      const response = await apiCaller.get<CustomerListResponse[]>(
+        `/api/customers?teamId=${encodeURIComponent(team.id)}`,
+      );
+      setCustomers(response);
     } catch {
       setCustomers([]);
     } finally {

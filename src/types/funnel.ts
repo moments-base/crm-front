@@ -5,30 +5,33 @@ export type CustomerFunnelStatus =
   | "LOYAL"
   | "LOST";
 
-export type CustomerFunnelPriority = "HIGH" | "MEDIUM" | "LOW";
+export type CustomerFunnelApiStatus = CustomerFunnelStatus | "TEMPORARY";
+
+export interface CustomerFunnelApiResponse {
+  customerId: string;
+  name: string;
+  funnelStatus: CustomerFunnelApiStatus;
+}
+
+export interface CustomerFunnelUpdateRequest {
+  funnelStatus: CustomerFunnelApiStatus;
+}
 
 export interface CustomerFunnelResponse {
   id: string;
-  teamId: string;
+  teamId?: string;
   customerId: string;
   customerName: string;
   customerAffiliation?: string;
-  title: string;
-  targetDate?: string;
-  priority: CustomerFunnelPriority;
+  customerEmail?: string;
+  customerPhoneNumber?: string;
   status: CustomerFunnelStatus;
-  summary?: string;
   createdAt: string;
-  updatedAt: string;
 }
 
 export interface CustomerFunnelRequest {
   customerId: string;
-  title: string;
-  targetDate?: string;
-  priority: CustomerFunnelPriority;
   status: CustomerFunnelStatus;
-  summary?: string;
 }
 
 export interface FunnelStageConfig {

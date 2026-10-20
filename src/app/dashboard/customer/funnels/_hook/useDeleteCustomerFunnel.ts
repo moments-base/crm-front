@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import apiCaller from "@/lib/apiCaller";
+import { updateCustomerFunnelStatus } from "@/lib/updateCustomerFunnelStatus";
 import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
 
 export function useDeleteCustomerFunnel(onSuccess: () => Promise<void>) {
@@ -15,11 +15,11 @@ export function useDeleteCustomerFunnel(onSuccess: () => Promise<void>) {
     setDeleteError("");
 
     try {
-      await apiCaller.delete(`/api/customer-funnels/${funnelId}?teamId=${team.id}`);
+      await updateCustomerFunnelStatus(funnelId, team.id, "TEMPORARY");
       await onSuccess();
       return true;
     } catch {
-      setDeleteError("고객 퍼널을 삭제하지 못했습니다.");
+      setDeleteError("고객을 퍼널에서 제외하지 못했습니다.");
       return false;
     } finally {
       setIsDeleting(false);

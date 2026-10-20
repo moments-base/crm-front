@@ -4,13 +4,21 @@ import {
   Code2,
   LoaderCircle,
   MailPlus,
+  Plus,
   Send,
+  Trash2,
+  Users,
   X,
 } from "lucide-react";
 import GmailComposerField from "./GmailComposerField";
 
+export interface GmailRecipientFormValue {
+  name: string;
+  email: string;
+}
+
 export interface GmailComposerFormValue {
-  to: string;
+  recipients: GmailRecipientFormValue[];
   cc: string;
   bcc: string;
   subject: string;
@@ -30,6 +38,13 @@ interface GmailComposerDialogProps {
     field: K,
     value: GmailComposerFormValue[K],
   ) => void;
+  onRecipientChange: (
+    index: number,
+    field: keyof GmailRecipientFormValue,
+    value: string,
+  ) => void;
+  onAddRecipient: () => void;
+  onRemoveRecipient: (index: number) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }
 
@@ -42,6 +57,9 @@ export default function GmailComposerDialog({
   onClose,
   onBackdropMouseDown,
   onFieldChange,
+  onRecipientChange,
+  onAddRecipient,
+  onRemoveRecipient,
   onSubmit,
 }: GmailComposerDialogProps) {
   return (
@@ -56,7 +74,7 @@ export default function GmailComposerDialog({
         aria-modal="true"
         aria-labelledby="gmail-composer-title"
         aria-describedby="gmail-composer-description"
-        className="flex max-h-[100dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:max-w-2xl sm:rounded-2xl"
+        className="flex max-h-[100dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:max-w-3xl sm:rounded-2xl"
       >
         <div className="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
@@ -91,14 +109,81 @@ export default function GmailComposerDialog({
 
         <form onSubmit={onSubmit} className="overflow-y-auto p-5 sm:p-6">
           <fieldset disabled={isSending} className="space-y-4 disabled:opacity-70">
-            <GmailComposerField
-              label="받는 사람"
-              required
-              value={form.to}
-              onChange={(value) => onFieldChange("to", value)}
-              placeholder="customer@example.com"
-              helper="여러 주소는 쉼표, 세미콜론 또는 줄바꿈으로 구분하세요."
-            />
+            <section className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/[0.035] p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-cyan/10 text-brand-cyan">
+                    <Users className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-bold text-brand-deep">
+                      수신자 · {form.recipients.length}명
+                    </h3>
+                    <p className="mt-1 text-[10px] leading-4 text-brand-teal/55">
+                      입력한 수신자에게 같은 내용을 한 번에 발송합니다.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onAddRecipient}
+                  className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-brand-cyan/25 bg-white px-3 text-[11px] font-bold text-brand-deep transition-colors hover:border-brand-cyan/50 hover:bg-brand-cyan/5"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  수신자 추가
+                </button>
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+                {form.recipients.map((recipient, index) => (
+                  <div
+                    key={index}
+                    className="grid gap-2 rounded-xl border border-slate-200/80 bg-white p-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)_36px] sm:items-end"
+                  >
+                    <label className="block">
+                      <span className="mb-1.5 block text-[11px] font-semibold text-brand-deep">
+                        이름
+                      </span>
+                      <input
+                        type="text"
+                        value={recipient.name}
+                        onChange={(event) =>
+                          onRecipientChange(index, "name", event.target.value)
+                        }
+                        placeholder="홍길동"
+                        aria-label={`${index + 1}번째 수신자 이름`}
+                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[11px] font-semibold text-brand-deep">
+                        이메일 <span className="font-bold text-red-500">*</span>
+                      </span>
+                      <input
+                        type="email"
+                        required
+                        value={recipient.email}
+                        onChange={(event) =>
+                          onRecipientChange(index, "email", event.target.value)
+                        }
+                        placeholder="customer@example.com"
+                        aria-label={`${index + 1}번째 수신자 이메일`}
+                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => onRemoveRecipient(index)}
+                      disabled={form.recipients.length === 1}
+                      aria-label={`${index + 1}번째 수신자 삭제`}
+                      className="grid h-9 w-9 place-items-center justify-self-end rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 sm:mb-0.5"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <div className="grid gap-4 md:grid-cols-2">
               <GmailComposerField
@@ -177,7 +262,11 @@ export default function GmailComposerDialog({
               ) : (
                 <Send className="h-4 w-4" />
               )}
-              {isSending ? "전송 중..." : "메일 보내기"}
+              {isSending
+                ? "전송 중..."
+                : form.recipients.length > 1
+                  ? `${form.recipients.length}명에게 메일 보내기`
+                  : "메일 보내기"}
             </button>
           </div>
         </form>

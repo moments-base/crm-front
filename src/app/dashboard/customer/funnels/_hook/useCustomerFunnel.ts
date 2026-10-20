@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
+import { customerToFunnel } from "@/lib/customerFunnel";
 import type { CustomerListResponse } from "@/types/customer";
 import type { CustomerFunnelResponse } from "@/types/funnel";
 import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
@@ -25,11 +26,12 @@ export function useCustomerFunnel() {
     setError("");
 
     try {
-      const [funnelsResponse, customersResponse] = await Promise.all([
-        apiCaller.get<CustomerFunnelResponse[]>(`/api/customer-funnels?teamId=${team.id}`),
-        apiCaller.get<CustomerListResponse[]>(`/api/customers?teamId=${team.id}`),
-      ]);
-      setFunnels(funnelsResponse || []);
+      const customersResponse = await apiCaller.get<CustomerListResponse[]>(
+        `/api/customers?teamId=${encodeURIComponent(team.id)}`,
+      );
+      setFunnels((customersResponse || []).map(customerToFunnel).filter(
+        (funnel): funnel is CustomerFunnelResponse => funnel !== null,
+      ));
       setCustomers(customersResponse || []);
     } catch {
       setError("고객 퍼널 목록을 불러오지 못했습니다.");

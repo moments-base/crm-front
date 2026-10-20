@@ -65,11 +65,11 @@ export default function LostCustomerFunnelPanel({
                       {funnel.customerName}
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-brand-teal/65">
-                      {funnel.title}
+                      {funnel.customerAffiliation || funnel.customerEmail || "소속 정보 없음"}
                     </span>
                     <span className="mt-1.5 flex items-center gap-1 text-[10px] font-medium text-brand-teal/50">
                       <CalendarDays className="h-3 w-3" />
-                      {funnel.targetDate || "목표일 없음"}
+                      {formatDate(funnel.createdAt)} 등록
                     </span>
                   </span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-brand-teal/30 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-deep" />
@@ -91,4 +91,14 @@ export default function LostCustomerFunnelPanel({
       </aside>
     </>
   );
+}
+
+function formatDate(value: string) {
+  try {
+    return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "short", day: "numeric" }).format(
+      new Date(value),
+    );
+  } catch {
+    return value;
+  }
 }

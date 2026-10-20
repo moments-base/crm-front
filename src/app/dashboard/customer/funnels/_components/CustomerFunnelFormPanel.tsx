@@ -2,9 +2,6 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
-  CalendarDays,
-  FileText,
-  Flag,
   Layers,
   Trash2,
   User,
@@ -12,7 +9,6 @@ import {
 } from "lucide-react";
 import type { CustomerListResponse } from "@/types/customer";
 import type {
-  CustomerFunnelPriority,
   CustomerFunnelRequest,
   CustomerFunnelResponse,
   CustomerFunnelStatus,
@@ -43,9 +39,6 @@ export default function CustomerFunnelFormPanel({
   onDelete,
 }: CustomerFunnelFormPanelProps) {
   const [status, setStatus] = useState<CustomerFunnelStatus>(funnel?.status ?? initialStatus);
-  const [priority, setPriority] = useState<CustomerFunnelPriority>(
-    funnel?.priority ?? "MEDIUM"
-  );
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
     funnel?.customerId ?? (customers[0]?.id || "")
   );
@@ -57,16 +50,10 @@ export default function CustomerFunnelFormPanel({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const targetDateValue = String(data.get("targetDate") || "").trim();
 
     const request: CustomerFunnelRequest = {
-      customerId: selectedCustomerId || String(data.get("customerId")),
-      title: String(data.get("title") || "").trim(),
-      targetDate: targetDateValue || undefined,
-      priority,
+      customerId: selectedCustomerId,
       status,
-      summary: String(data.get("summary") || "").trim() || undefined,
     };
 
     const saved = funnel
@@ -77,7 +64,7 @@ export default function CustomerFunnelFormPanel({
 
   const remove = async () => {
     if (!funnel) return;
-    if (window.confirm("이 고객 퍼널을 삭제하시겠습니까?")) {
+    if (window.confirm("이 고객을 퍼널에서 제외하시겠습니까? 고객 정보는 삭제되지 않습니다.")) {
       if (await onDelete(funnel.id)) onClose();
     }
   };
@@ -120,17 +107,6 @@ export default function CustomerFunnelFormPanel({
               />
             )}
 
-            {/* Title / Goal */}
-            <Field label="퍼널 활동 / 목표명" required icon={FileText}>
-              <input
-                name="title"
-                required
-                defaultValue={funnel?.title ?? ""}
-                placeholder="예: 신규 엔터프라이즈 온보딩"
-                className={INPUT_CLASS}
-              />
-            </Field>
-
             {/* Customer Selection */}
             <Field label="고객 선택" required icon={User}>
               <select
@@ -138,6 +114,7 @@ export default function CustomerFunnelFormPanel({
                 required
                 value={selectedCustomerId}
                 onChange={(e) => setSelectedCustomerId(e.target.value)}
+                disabled={Boolean(funnel)}
                 className={INPUT_CLASS}
               >
                 <option value="" disabled>
@@ -152,56 +129,18 @@ export default function CustomerFunnelFormPanel({
               </select>
             </Field>
 
-            {/* Target Date */}
-            <Field label="전환 목표일" icon={CalendarDays}>
-              <input
-                name="targetDate"
-                type="date"
-                defaultValue={funnel?.targetDate ?? undefined}
+            <Field label="퍼널 단계" required icon={Layers}>
+              <select
+                value={status}
+                onChange={(event) => setStatus(event.target.value as CustomerFunnelStatus)}
                 className={INPUT_CLASS}
-              />
-            </Field>
-
-            {/* Status & Priority */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Field label="퍼널 단계" required icon={Layers}>
-                <select
-                  value={status}
-                  onChange={(event) => setStatus(event.target.value as CustomerFunnelStatus)}
-                  className={INPUT_CLASS}
-                >
-                  <option value="POTENTIAL">신규 · 잠재 고객</option>
-                  <option value="INTERESTED">관심 고객</option>
-                  <option value="ACTIVE">활성 고객</option>
-                  <option value="LOYAL">충성 고객</option>
-                  <option value="LOST">이탈 고객</option>
-                </select>
-              </Field>
-
-              <Field label="우선순위" required icon={Flag}>
-                <select
-                  value={priority}
-                  onChange={(event) =>
-                    setPriority(event.target.value as CustomerFunnelPriority)
-                  }
-                  className={INPUT_CLASS}
-                >
-                  <option value="HIGH">높음 (High)</option>
-                  <option value="MEDIUM">보통 (Medium)</option>
-                  <option value="LOW">낮음 (Low)</option>
-                </select>
-              </Field>
-            </div>
-
-            {/* Summary & Notes */}
-            <Field label="퍼널 진행 메모 및 요약" icon={FileText}>
-              <textarea
-                name="summary"
-                defaultValue={funnel?.summary ?? ""}
-                rows={4}
-                placeholder="고객 현황, 전환 계획, 다음 상담 액션을 기록하세요."
-                className="w-full resize-none rounded-xl border border-primary/15 bg-white p-3 text-[13px] leading-relaxed text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
-              />
+              >
+                <option value="POTENTIAL">신규 · 잠재 고객</option>
+                <option value="INTERESTED">관심 고객</option>
+                <option value="ACTIVE">활성 고객</option>
+                <option value="LOYAL">충성 고객</option>
+                <option value="LOST">이탈 고객</option>
+              </select>
             </Field>
 
             {error && (
@@ -219,8 +158,8 @@ export default function CustomerFunnelFormPanel({
                 onClick={() => void remove()}
                 disabled={isSaving}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-primary/15 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-40 transition-colors"
-                aria-label="고객 퍼널 삭제"
-                title="고객 퍼널 삭제"
+                aria-label="고객을 퍼널에서 제외"
+                title="고객을 퍼널에서 제외"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

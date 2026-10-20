@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useCallback, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Plus, Search, TrendingUp, UserMinus } from "lucide-react";
 import type {
   CustomerFunnelRequest,
@@ -11,6 +11,7 @@ import type {
 import CustomerFunnelBox from "./_components/CustomerFunnelBox";
 import CustomerFunnelFormPanel from "./_components/CustomerFunnelFormPanel";
 import LostCustomerFunnelPanel from "./_components/LostCustomerFunnelPanel";
+import CustomerDetailPanel from "../_components/CustomerDetailPanel";
 import { useCreateCustomerFunnel } from "./_hook/useCreateCustomerFunnel";
 import { useDeleteCustomerFunnel } from "./_hook/useDeleteCustomerFunnel";
 import { useCustomerFunnel } from "./_hook/useCustomerFunnel";
@@ -18,7 +19,17 @@ import { useUpdateCustomerFunnel } from "./_hook/useUpdateCustomerFunnel";
 import DashboardHeader from "@/app/dashboard/_components/DashboardHeader";
 
 export default function CustomerFunnelsPage() {
+  return (
+    <Suspense fallback={null}>
+      <CustomerFunnelsPageContent />
+    </Suspense>
+  );
+}
+
+function CustomerFunnelsPageContent() {
+  const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { funnels, customers, isLoading, error: queryError, loadFunnels } =
     useCustomerFunnel();
   const { createFunnel, isCreating, createError } =
@@ -31,30 +42,39 @@ export default function CustomerFunnelsPage() {
   const isSaving = isCreating || isUpdating || isDeleting;
   const error = createError || updateError || deleteError || queryError;
   const [query, setQuery] = useState("");
-  const [selectedFunnel, setSelectedFunnel] = useState<CustomerFunnelResponse | null>(null);
   const [formStatus, setFormStatus] = useState<CustomerFunnelStatus | null>(null);
   const [isLostPanelOpen, setIsLostPanelOpen] = useState(false);
 
-  useEffect(() => {
-    const syncFunnelFromUrl = () => {
-      const funnelId = new URLSearchParams(window.location.search).get("funnelId");
-      const funnel = funnelId ? funnels.find((item) => item.id === funnelId) ?? null : null;
-      setSelectedFunnel(funnel);
-      if (funnel) setFormStatus(null);
-    };
-    const initialSync = window.setTimeout(syncFunnelFromUrl, 0);
-    window.addEventListener("popstate", syncFunnelFromUrl);
-    return () => {
-      window.clearTimeout(initialSync);
-      window.removeEventListener("popstate", syncFunnelFromUrl);
-    };
-  }, [funnels]);
+  const selectedFunnel = useMemo(() => {
+    const funnelId = searchParams.get("funnelId");
+    return funnelId
+      ? funnels.find((item) => item.id === funnelId) ?? null
+      : null;
+  }, [funnels, searchParams]);
+  const selectedCustomerId = selectedFunnel
+    ? null
+    : searchParams.get("customerId");
+
+  const updateUrl = useCallback(
+    (updates: Record<string, string | null>, replace = false) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      });
+      const queryString = params.toString();
+      const href = queryString ? `${pathname}?${queryString}` : pathname;
+      if (replace) router.replace(href, { scroll: false });
+      else router.push(href, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const filteredFunnels = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return funnels;
     return funnels.filter((funnel) =>
-      [funnel.title, funnel.customerName, funnel.customerAffiliation || ""].some(
+      [funnel.customerName, funnel.customerAffiliation || ""].some(
         (value) => value.toLowerCase().includes(keyword)
       )
     );
@@ -67,31 +87,29 @@ export default function CustomerFunnelsPage() {
 
   const openCreate = (status: CustomerFunnelStatus = "POTENTIAL") => {
     setIsLostPanelOpen(false);
-    setSelectedFunnel(null);
     setFormStatus(status);
-    router.replace("/dashboard/customer/funnels", { scroll: false });
+    router.replace(pathname, { scroll: false });
   };
 
-  const openFunnelDetail = (funnel: CustomerFunnelResponse) => {
+  const openCustomerDetail = (funnel: CustomerFunnelResponse) => {
     setIsLostPanelOpen(false);
-    setSelectedFunnel(funnel);
     setFormStatus(null);
-    router.push(`/dashboard/customer/funnels?funnelId=${encodeURIComponent(funnel.id)}`, {
-      scroll: false,
-    });
+    updateUrl({ customerId: funnel.customerId, funnelId: null });
+  };
+
+  const closeCustomerDetail = () => {
+    updateUrl({ customerId: null }, true);
   };
 
   const closeForm = () => {
-    setSelectedFunnel(null);
     setFormStatus(null);
-    router.replace("/dashboard/customer/funnels", { scroll: false });
+    router.replace(pathname, { scroll: false });
   };
 
   const openLostFunnels = () => {
-    setSelectedFunnel(null);
     setFormStatus(null);
     setIsLostPanelOpen(true);
-    router.replace("/dashboard/customer/funnels", { scroll: false });
+    router.replace(pathname, { scroll: false });
   };
 
   const moveFunnel = async (funnelId: string, status: CustomerFunnelStatus) => {
@@ -100,11 +118,7 @@ export default function CustomerFunnelsPage() {
 
     const request: CustomerFunnelRequest = {
       customerId: funnel.customerId,
-      title: funnel.title,
-      targetDate: funnel.targetDate,
-      priority: funnel.priority,
       status,
-      summary: funnel.summary,
     };
     await updateFunnel(funnel.id, request);
   };
@@ -164,13 +178,13 @@ export default function CustomerFunnelsPage() {
         <CustomerFunnelBox
           funnels={filteredFunnels}
           isLoading={isLoading}
-          onSelectFunnel={openFunnelDetail}
+          onSelectFunnel={openCustomerDetail}
           onOpenCreate={openCreate}
           onMoveFunnel={moveFunnel}
         />
       </main>
 
-      {(formStatus || selectedFunnel) && (
+      {!selectedCustomerId && (formStatus || selectedFunnel) && (
         <CustomerFunnelFormPanel
           key={selectedFunnel?.id ?? formStatus}
           funnel={selectedFunnel}
@@ -185,11 +199,20 @@ export default function CustomerFunnelsPage() {
         />
       )}
 
-      {isLostPanelOpen && (
+      {selectedCustomerId && (
+        <CustomerDetailPanel
+          key={selectedCustomerId}
+          customerId={selectedCustomerId}
+          onClose={closeCustomerDetail}
+          onUpdated={loadFunnels}
+        />
+      )}
+
+      {!selectedCustomerId && !selectedFunnel && !formStatus && isLostPanelOpen && (
         <LostCustomerFunnelPanel
           funnels={lostFunnels}
           onClose={() => setIsLostPanelOpen(false)}
-          onSelect={openFunnelDetail}
+          onSelect={openCustomerDetail}
         />
       )}
     </div>

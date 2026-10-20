@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-  ChevronRight,
   Mail,
   Phone,
   Plus,
@@ -13,14 +11,14 @@ import {
 } from "lucide-react";
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
-import CustomerDetailPanel from "./_components/CustomerDetailPanel";
 import DashboardHeader from "../_components/DashboardHeader";
-import { getCustomerAvatarClass } from "../_lib/customerPresentation";
+import {
+  getCustomerAvatarClass,
+  getCustomerDisplayName,
+} from "../_lib/customerPresentation";
 
 export default function CustomersPage() {
-  const router = useRouter();
   const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
-  const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const autoOpenedTeamIdRef = useRef<string | null>(null);
 
   const {
@@ -42,31 +40,6 @@ export default function CustomersPage() {
       }
     }
   }, [isLoading, team, customers.length]);
-
-  useEffect(() => {
-    const syncCustomerFromUrl = () => {
-      const customerId = new URLSearchParams(window.location.search).get("customerId");
-      setSelectedCustomerId(customerId);
-    };
-    const initialSync = window.setTimeout(syncCustomerFromUrl, 0);
-    window.addEventListener("popstate", syncCustomerFromUrl);
-    return () => {
-      window.clearTimeout(initialSync);
-      window.removeEventListener("popstate", syncCustomerFromUrl);
-    };
-  }, []);
-
-  const openCustomerDetail = (customerId: string) => {
-    setSelectedCustomerId(customerId);
-    router.push(`/dashboard/customer?customerId=${encodeURIComponent(customerId)}`, {
-      scroll: false,
-    });
-  };
-
-  const closeCustomerDetail = () => {
-    setSelectedCustomerId(null);
-    router.replace("/dashboard/customer", { scroll: false });
-  };
 
   return (
     <div className="min-h-screen">
@@ -139,23 +112,23 @@ export default function CustomersPage() {
               {/* Mobile View: Touch-Friendly Card List */}
               <div className="divide-y divide-slate-100 md:hidden">
                 {filteredCustomers.map((customer) => {
-                  const avatarColor = getCustomerAvatarClass(customer.name || "고객");
+                  const customerName = getCustomerDisplayName(customer.name);
+                  const avatarColor = getCustomerAvatarClass(customerName);
                   return (
                     <article
                       key={customer.id}
-                      onClick={() => openCustomerDetail(customer.id)}
-                      className="cursor-pointer p-4 transition-colors hover:bg-slate-50/80 active:bg-slate-100/60"
+                      className="p-4"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
                           >
-                            {customer.name ? customer.name.slice(0, 1) : "고"}
+                            {customerName.slice(0, 1)}
                           </span>
                           <div className="min-w-0">
                             <h3 className="truncate text-sm font-bold text-primary">
-                              {customer.name}
+                              {customerName}
                             </h3>
                             {customer.affiliation && (
                               <span className="mt-0.5 inline-block truncate rounded-md bg-sub/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[160px]">
@@ -172,7 +145,6 @@ export default function CustomersPage() {
                               day: "numeric",
                             }).format(new Date(customer.createdAt))}
                           </span>
-                          <ChevronRight className="h-4 w-4 text-slate-300" />
                         </div>
                       </div>
 
@@ -211,23 +183,23 @@ export default function CustomersPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100/80 text-slate-700">
                     {filteredCustomers.map((customer) => {
-                      const avatarColor = getCustomerAvatarClass(customer.name || "고객");
+                      const customerName = getCustomerDisplayName(customer.name);
+                      const avatarColor = getCustomerAvatarClass(customerName);
                       return (
                         <tr
                           key={customer.id}
-                          onClick={() => openCustomerDetail(customer.id)}
-                          className="group h-14 cursor-pointer transition-colors hover:bg-slate-50/80"
+                          className="h-14"
                         >
                           <td className="px-5 pr-4">
                             <div className="flex min-w-0 items-center gap-3">
                               <span
                                 className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
                               >
-                                {customer.name ? customer.name.slice(0, 1) : "고"}
+                                {customerName.slice(0, 1)}
                               </span>
                               <div className="min-w-0 flex-1">
-                                <span className="truncate font-bold text-primary group-hover:text-sub transition-colors">
-                                  {customer.name}
+                                <span className="truncate font-bold text-primary">
+                                  {customerName}
                                 </span>
                               </div>
                             </div>
@@ -269,7 +241,6 @@ export default function CustomersPage() {
                                   day: "numeric",
                                 }).format(new Date(customer.createdAt))}
                               </span>
-                              <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                             </div>
                           </td>
                         </tr>
@@ -290,14 +261,6 @@ export default function CustomersPage() {
         />
       )}
 
-      {selectedCustomerId && (
-        <CustomerDetailPanel
-          key={selectedCustomerId}
-          customerId={selectedCustomerId}
-          onClose={closeCustomerDetail}
-          onUpdated={loadCustomers}
-        />
-      )}
     </div>
   );
 }

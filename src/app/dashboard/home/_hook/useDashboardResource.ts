@@ -3,12 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
 
-type ListResponse<T> = T[] | { data?: T[]; content?: T[] };
-
-function normalize<T>(response: ListResponse<T>): T[] {
-  return Array.isArray(response) ? response : response.data ?? response.content ?? [];
-}
-
 export function useDashboardResource<T>(endpoint?: string) {
   const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -25,8 +19,8 @@ export function useDashboardResource<T>(endpoint?: string) {
     setIsLoading(true);
     setError(false);
     try {
-      const response = await apiCaller.get<ListResponse<T>>(endpoint);
-      setItems(normalize(response));
+      const response = await apiCaller.get<T[]>(endpoint);
+      setItems(response);
     } catch {
       setError(true);
     } finally {

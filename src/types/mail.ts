@@ -16,20 +16,18 @@ export interface GmailOAuthCodeRequest {
   state: string;
 }
 
+export interface GmailSendTo {
+  name?: string;
+  to: string;
+}
+
 export interface GmailSendRequest {
-  to: string[];
+  to: GmailSendTo[];
   cc: string[];
   bcc: string[];
   subject: string;
   body: string;
   html: boolean;
-}
-
-export interface GmailSendResponse {
-  googleMessageId: string;
-  threadId: string;
-  labelIds: string[];
-  messageId: string;
 }
 
 export interface GmailMessageListResponse {
@@ -48,6 +46,17 @@ export interface GmailMessageListResponse {
   openedAt: string[];
   openCount: number;
   hasReply: boolean;
+}
+
+export interface GmailBulkMessageListItem {
+  bulkMessageId: string;
+  title: string;
+  description: string;
+  createdAt: string;
+}
+
+export interface GmailBulkMessageDetail extends GmailBulkMessageListItem {
+  messages: GmailMessageListResponse[];
 }
 
 export type GmailMessageDirection = "INCOMING" | "OUTGOING";
@@ -81,7 +90,41 @@ export interface GmailReplySendRequest {
 
 export interface GmailReplySendResponse {
   messageId: string;
+  recipientEmail: string;
   googleMessageId: string;
   threadId: string;
   labelIds: string[];
+}
+
+export interface GmailManageSummaryResponse {
+  totalSentCount: number;
+  openedCount: number;
+  repliedCount: number;
+}
+
+export interface GmailPendingReplyResponse {
+  messageId: string;
+  threadRootMessageId: string;
+  googleMessageId: string;
+  threadId: string;
+  senderEmail: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  body: string;
+  html: boolean;
+  receivedAt: string;
+}
+
+export interface GmailBulkPerformanceResponse {
+  rank: number;
+  bulkMessageId: string;
+  title: string;
+  description: string;
+  totalSentCount: number;
+  openedCount: number;
+  repliedCount: number;
+  openRate: number;
+  replyRate: number;
+  performanceScore: number;
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
-import type { CustomerCreateRequest, CustomerResponse } from "@/types/customer";
+import type { CustomerCreateRequest } from "@/types/customer";
 import { useDashboard } from "../../_context/DashboardContext";
 
 const EMPTY_FORM: CustomerCreateRequest = {
@@ -42,7 +42,7 @@ export function useCreateCustomerForm({ callback, setOpenCreateForm }: UseCreate
         setIsSaving(true);
 
         try {
-            await apiCaller.post<CustomerResponse, CustomerCreateRequest>(
+            await apiCaller.post<void, CustomerCreateRequest>(
                 `/api/customers?teamId=${team.id}`,
                 { ...form, name },
             );

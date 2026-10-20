@@ -53,7 +53,7 @@ export default function GmailConversationPanel({
   const [replyAll, setReplyAll] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [replyError, setReplyError] = useState("");
-  const [replySent, setReplySent] = useState(false);
+  const [replyRecipientCount, setReplyRecipientCount] = useState<number | null>(null);
 
   const messages = useMemo(
     () =>
@@ -78,17 +78,17 @@ export default function GmailConversationPanel({
 
     setIsSending(true);
     setReplyError("");
-    setReplySent(false);
+    setReplyRecipientCount(null);
 
     try {
-      await sendGmailReply(team.id, messageId, {
+      const sentReplies = await sendGmailReply(team.id, messageId, {
         body: trimmedBody,
         html,
         replyAll,
       });
       setBody("");
       setHtml(false);
-      setReplySent(true);
+      setReplyRecipientCount(sentReplies.length);
       await loadConversation();
       await onReplySent?.();
     } catch (sendError) {
@@ -217,7 +217,7 @@ export default function GmailConversationPanel({
               onChange={(event) => {
                 setBody(event.target.value);
                 setReplyError("");
-                setReplySent(false);
+                setReplyRecipientCount(null);
               }}
               disabled={isSending}
               placeholder={html ? "HTML 답장 내용을 입력하세요." : "답장 내용을 입력하세요."}
@@ -262,10 +262,12 @@ export default function GmailConversationPanel({
                 {replyError}
               </p>
             )}
-            {replySent && (
+            {replyRecipientCount !== null && (
               <p role="status" className="mt-3 flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                답장을 보냈습니다.
+                {replyRecipientCount > 1
+                  ? `${replyRecipientCount}명에게 답장을 보냈습니다.`
+                  : "답장을 보냈습니다."}
               </p>
             )}
           </form>
