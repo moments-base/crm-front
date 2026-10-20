@@ -7,6 +7,10 @@ const CUSTOMER_AVATAR_STYLES = [
   "bg-amber-700 text-white",
 ];
 
+export function getCustomerDisplayName(name: string | null | undefined) {
+  return name?.trim() || "이름 없음";
+}
+
 export function getCustomerAvatarClass(name: string) {
   let hash = 0;
 

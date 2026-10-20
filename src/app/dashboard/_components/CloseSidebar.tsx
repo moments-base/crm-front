@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, PanelLeftOpen } from "lucide-react";
-import { SidebarItems } from "./SidebarItem";
+import { getActiveSidebarHref, SidebarItems } from "./SidebarItem";
 
 interface CloseSidebarProps {
   closeMobileSidebar: () => void;
@@ -16,6 +16,7 @@ export default function CloseSidebar({
   setIsOpen,
 }: CloseSidebarProps) {
   const pathname = usePathname();
+  const activeHref = getActiveSidebarHref(pathname);
 
   return (
     <div className="flex h-full w-[60px] shrink-0 flex-col items-center bg-white py-4 text-slate-800 border-r border-primary/10">
@@ -43,10 +44,7 @@ export default function CloseSidebar({
           <div key={group.label || "personal"} className="space-y-1.5">
             {group.items.map((item) => {
               const Icon = item.icon;
-              const active = Boolean(
-                item.href &&
-                (pathname === item.href || pathname.startsWith(`${item.href}/`))
-              );
+              const active = item.href === activeHref;
 
               return (
                 <Link

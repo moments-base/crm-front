@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig, type CreateAxiosDefaults } from "axios";
+import type { UserResponse } from "@/types/auth";
 import { getAuthToken, removeAuthToken, setAuthToken } from "./authToken";
 
 const axiosConfig: CreateAxiosDefaults = {
@@ -87,7 +88,7 @@ async function getNewToken(): Promise<string> {
     refreshPromise = (async () => {
       const refreshInstance = axios.create(axiosConfig);
       try {
-        const refreshResponse = await refreshInstance.post<Record<string, unknown>>(
+        const refreshResponse = await refreshInstance.post<UserResponse>(
           "/api/auth/refresh",
           {}
         );

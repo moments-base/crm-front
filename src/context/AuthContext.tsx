@@ -2,7 +2,12 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { AuthUser, AuthResponse } from "@/types/auth";
+import type {
+  AuthUser,
+  AuthResponse,
+  GoogleAuthPayload,
+  UserResponse,
+} from "@/types/auth";
 import { getGoogleOAuthUrl, getGoogleRedirectUri, validateOAuthState } from "@/lib/auth";
 import { apiCaller } from "@/lib/apiCaller";
 import {
@@ -109,36 +114,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const redirectUri = getGoogleRedirectUri();
         const endpoint = process.env.NEXT_PUBLIC_AUTH_API_ENDPOINT || "/api/auth/google";
 
-        const resData = await apiCaller.post<Record<string, unknown>>(
+        const userResponse = await apiCaller.post<UserResponse, GoogleAuthPayload>(
           endpoint,
           { code, redirectUri }
         );
 
-        const data = (resData?.data as Record<string, unknown>) || resData;
-        const authToken =
-          getAuthToken() ||
-          (data?.accessToken as string) ||
-          (data?.token as string) ||
-          (data?.jwt as string) ||
-          "";
-
-        const userObj = data?.user as Record<string, unknown> | undefined;
-
-        const authUser: AuthUser = userObj
-          ? {
-              id: (userObj.id as string) || (userObj.userId as string),
-              name: (userObj.name as string) || (userObj.userName as string) || "사용자",
-              email: (userObj.email as string) || "",
-              picture: (userObj.picture as string) || (userObj.avatarUrl as string),
-              role: (userObj.role as string) || "USER",
-            }
-          : {
-              id: (data?.userId as string) || (data?.id as string),
-              name: (data?.name as string) || (data?.userName as string) || "사용자",
-              email: (data?.email as string) || "",
-              picture: (data?.picture as string) || (data?.avatarUrl as string),
-              role: (data?.role as string) || "USER",
-            };
+        const authToken = getAuthToken() || "";
+        const authUser: AuthUser = {
+          id: userResponse.id,
+          name: userResponse.name || "사용자",
+          email: userResponse.email,
+          picture: userResponse.picture,
+          role: userResponse.role,
+        };
 
         if (authToken) {
           setToken(authToken);

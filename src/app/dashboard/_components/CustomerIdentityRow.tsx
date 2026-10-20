@@ -47,7 +47,7 @@ export default function CustomerIdentityRow({
         )}
       </div>
       <Link
-        href={{ pathname: "/dashboard/customers", query: { customerId } }}
+        href={{ pathname: "/dashboard/customer", query: { customerId } }}
         className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-primary/15 bg-white px-3 text-xs font-semibold text-primary shadow-2xs transition-colors hover:border-primary/30 hover:bg-slate-50"
       >
         <span>고객 바로가기</span>

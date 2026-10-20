@@ -1,44 +1,52 @@
 "use client";
 
 import { useMemo } from "react";
+import { customerToFunnel } from "@/lib/customerFunnel";
+import type { CustomerListResponse } from "@/types/customer";
 import type { CustomerFunnelResponse, CustomerFunnelStatus } from "@/types/funnel";
 import { DASHBOARD_FUNNEL_STAGES } from "../_constants/funnelStages";
 import { useDashboardResource } from "./useDashboardResource";
 
 export function useHomeFunnels(teamId?: string) {
-  const resource = useDashboardResource<CustomerFunnelResponse>(
-    teamId ? `/api/customer-funnels?teamId=${teamId}` : undefined,
+  const resource = useDashboardResource<CustomerListResponse>(
+    teamId ? `/api/customers?teamId=${encodeURIComponent(teamId)}` : undefined,
+  );
+  const funnels = useMemo(
+    () => resource.items.map(customerToFunnel).filter(
+      (funnel): funnel is CustomerFunnelResponse => funnel !== null,
+    ),
+    [resource.items],
   );
   const stageCounts = useMemo(
     () => Object.fromEntries(
       DASHBOARD_FUNNEL_STAGES.map((stage) => [
         stage.id,
-        resource.items.filter((item) => item.status === stage.id).length,
+        funnels.filter((item) => item.status === stage.id).length,
       ]),
     ) as Record<CustomerFunnelStatus, number>,
-    [resource.items],
+    [funnels],
   );
   const activeFunnels = useMemo(
-    () => resource.items.filter((item) => !["LOYAL", "LOST"].includes(item.status)).length,
-    [resource.items],
+    () => funnels.filter((item) => !["LOYAL", "LOST"].includes(item.status)).length,
+    [funnels],
   );
-  const urgentFunnels = useMemo(
-    () => resource.items
-      .filter((item) => item.priority === "HIGH" && !["LOYAL", "LOST"].includes(item.status))
-      .sort((a, b) => (a.targetDate || "9999").localeCompare(b.targetDate || "9999"))
+  const recentActiveFunnels = useMemo(
+    () => funnels
+      .filter((item) => !["LOYAL", "LOST"].includes(item.status))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .slice(0, 4),
-    [resource.items],
+    [funnels],
   );
-  const conversionRate = resource.items.length
-    ? Math.round(((stageCounts.LOYAL ?? 0) / resource.items.length) * 100)
+  const conversionRate = funnels.length
+    ? Math.round(((stageCounts.LOYAL ?? 0) / funnels.length) * 100)
     : 0;
 
   return {
-    funnelCount: resource.items.length,
+    funnelCount: funnels.length,
     activeFunnels,
     conversionRate,
     stageCounts,
-    urgentFunnels,
+    recentActiveFunnels,
     isLoading: resource.isLoading,
     hasError: resource.error,
     reload: resource.load,

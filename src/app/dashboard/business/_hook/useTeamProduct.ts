@@ -11,6 +11,8 @@ import { useDashboard } from "../../_context/DashboardContext";
 export function useTeamProduct() {
   const { team, isTeamsLoading } = useDashboard();
   const teamId = team?.id;
+  const [productId, setProductId] = useState<string | null>(null);
+  const [productTeamId, setProductTeamId] = useState<string | null>(null);
   const [content, setContent] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -21,6 +23,8 @@ export function useTeamProduct() {
     const requestId = ++requestIdRef.current;
 
     if (!teamId) {
+      setProductId(null);
+      setProductTeamId(null);
       setContent("");
       setError("");
       setIsLoading(isTeamsLoading);
@@ -37,7 +41,10 @@ export function useTeamProduct() {
       );
 
       if (requestId === requestIdRef.current) {
-        setContent(response?.[0]?.summary ?? "");
+        const product = response?.[0];
+        setProductId(product?.id ?? null);
+        setProductTeamId(teamId);
+        setContent(product?.summary ?? "");
       }
     } catch {
       if (requestId === requestIdRef.current) {
@@ -55,7 +62,7 @@ export function useTeamProduct() {
   }, [loadProduct]);
 
   const saveSummary = async (content: string) => {
-    if (!team || isSaving) return false;
+    if (!team || isSaving || isLoading) return false;
 
     const summary = content.trim();
     if (!summary) return false;
@@ -65,15 +72,19 @@ export function useTeamProduct() {
 
     try {
       const request: TeamProductRequest = { summary };
-      await apiCaller.post<
-        TeamProductResponse,
-        TeamProductRequest
-      >(
-        `/api/team-products?teamId=${encodeURIComponent(team.id)}`,
-        request,
-      );
+      const savedProduct = productId && productTeamId === team.id
+        ? await apiCaller.put<TeamProductResponse, TeamProductRequest>(
+            `/api/team-products/${encodeURIComponent(productId)}?teamId=${encodeURIComponent(team.id)}`,
+            request,
+          )
+        : await apiCaller.post<TeamProductResponse, TeamProductRequest>(
+            `/api/team-products?teamId=${encodeURIComponent(team.id)}`,
+            request,
+          );
 
-      setContent(summary);
+      setProductId(savedProduct.id);
+      setProductTeamId(team.id);
+      setContent(savedProduct.summary);
       return true;
     } catch {
       setError("사업 정보를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
