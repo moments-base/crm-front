@@ -7,6 +7,7 @@ import {
   Phone,
   Trash2,
   UserRound,
+  Workflow,
   X,
 } from "lucide-react";
 import CustomerMemoSection from "./CustomerMemoSection";
@@ -14,6 +15,9 @@ import { useCustomersDetail } from "../_hook/useCustomerDetail";
 import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
 import { useDeleteCustomer } from "../_hook/useDeleteCustomer";
 import CharactorButton from "@/app/_components/CharactorButton";
+import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
+import { updateCustomerFunnelStatus } from "@/lib/updateCustomerFunnelStatus";
+import type { CustomerFunnelApiStatus } from "@/types/funnel";
 
 interface CustomerDetailPanelProps {
   customerId: string;
@@ -27,6 +31,9 @@ export default function CustomerDetailPanel({
   onUpdated,
 }: CustomerDetailPanelProps) {
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
+  const [isStageSaving, setIsStageSaving] = useState(false);
+  const [stageError, setStageError] = useState("");
+  const { team } = useDashboard();
   const { customer, isLoading, reloadCustomer } = useCustomersDetail({
     customerId,
     onClose,
@@ -63,6 +70,21 @@ export default function CustomerDetailPanel({
   const handleMemoChanged = async () => {
     await reloadCustomer();
     if (onUpdated) onUpdated();
+  };
+
+  const handleStageChange = async (funnelStatus: CustomerFunnelApiStatus) => {
+    if (!customer || !team) return;
+    setIsStageSaving(true);
+    setStageError("");
+    try {
+      await updateCustomerFunnelStatus(customer.id, team.id, funnelStatus);
+      await reloadCustomer();
+      onUpdated();
+    } catch {
+      setStageError("관계 단계를 변경하지 못했습니다.");
+    } finally {
+      setIsStageSaving(false);
+    }
   };
 
   return (
@@ -114,6 +136,22 @@ export default function CustomerDetailPanel({
               </header>
 
               <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-7 sm:py-7 space-y-6 sm:space-y-7">
+                <section aria-labelledby="relationship-stage-title" className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/5 p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div><p className="flex items-center gap-1.5 text-[11px] font-bold text-brand-teal"><Workflow className="h-3.5 w-3.5" />현재 관계 단계</p><h3 id="relationship-stage-title" className="mt-1 text-sm font-extrabold text-brand-deep">고객과의 다음 행동을 정하세요</h3></div>
+                    {isStageSaving && <span className="text-[10px] font-semibold text-brand-teal/60">저장 중...</span>}
+                  </div>
+                  <select value={customer.funnelStatus ?? "TEMPORARY"} disabled={isStageSaving} onChange={(event) => void handleStageChange(event.target.value as CustomerFunnelApiStatus)} className="mt-3 h-10 w-full rounded-xl border border-brand-teal/15 bg-white px-3 text-xs font-bold text-brand-deep outline-none focus:border-brand-cyan disabled:opacity-50">
+                    <option value="TEMPORARY">임시 · 아직 분류 전</option>
+                    <option value="POTENTIAL">연락 · 첫 접점 생성</option>
+                    <option value="INTERESTED">답장 · 고객 반응 확인</option>
+                    <option value="ACTIVE">검토 · 도입 논의 진행</option>
+                    <option value="LOYAL">계약 · 관계 전환 완료</option>
+                    <option value="LOST">이탈 · 보류 또는 거절</option>
+                  </select>
+                  {stageError && <p role="alert" className="mt-2 text-[11px] font-semibold text-red-600">{stageError}</p>}
+                </section>
+
                 {/* Profile Avatar Card & AI Speech Bubble */}
                 <div className="flex items-start gap-4 pt-1">
                   <div className="shrink-0 pt-0.5">

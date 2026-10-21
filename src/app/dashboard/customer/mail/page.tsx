@@ -63,8 +63,11 @@ function GmailConnectionPageContent() {
   } = useGmailConnection();
   const [isConfirmingDisconnect, setIsConfirmingDisconnect] = useState(false);
   const [messageListVersion, setMessageListVersion] = useState(0);
+  const requestedView = searchParams.get("view");
   const messageHistoryView: MessageHistoryView =
-    searchParams.get("view") === "bulk" ? "bulk" : "individual";
+    requestedView === "bulk" || requestedView === "pending"
+      ? requestedView
+      : "individual";
   const expandedIndividualMessageId = searchParams.get("messageId");
   const expandedBulkMessageId = searchParams.get("bulkMessageId");
   const expandedBulkRecipientMessageId = searchParams.get("recipientMessageId");
@@ -268,6 +271,7 @@ function GmailConnectionPageContent() {
 
             <GmailComposer
               senderEmail={connection?.email ?? null}
+              openOnMount={searchParams.get("compose") === "1"}
               onSent={() => {
                 setMessageListVersion((version) => version + 1);
               }}
@@ -279,7 +283,7 @@ function GmailConnectionPageContent() {
               expandedIndividualMessageId={expandedIndividualMessageId}
               onToggleIndividualMessage={(messageId) =>
                 updateMailUrl({
-                  view: "individual",
+                  view: messageHistoryView === "pending" ? "pending" : "individual",
                   messageId:
                     expandedIndividualMessageId === messageId ? null : messageId,
                   bulkMessageId: null,

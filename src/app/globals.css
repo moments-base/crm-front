@@ -21,6 +21,22 @@
   --brand-teal: #325e6a;
   --brand-cyan: #44a1a4;
   --brand-amber: #ff9a00;
+
+  --surface: #ffffff;
+  --surface-muted: #f4f7f7;
+  --border: rgba(50, 94, 106, 0.14);
+  --shadow-card: 0 4px 20px rgba(34, 66, 72, 0.05);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --surface: #ffffff;
+  --surface-muted: #f4f7f7;
+  --border: rgba(50, 94, 106, 0.14);
+  --shadow-card: 0 4px 20px rgba(34, 66, 72, 0.05);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 @theme inline {
@@ -80,6 +96,52 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-cyan) 28%, transparent);
+  color: var(--brand-deep);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-cyan) 28%, transparent);
+  color: var(--brand-deep);
 }
 
 .no-scrollbar::-webkit-scrollbar {

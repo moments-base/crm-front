@@ -105,6 +105,9 @@ export interface GmailManageSummaryResponse {
 export interface GmailPendingReplyResponse {
   messageId: string;
   threadRootMessageId: string;
+  customerId?: string | null;
+  customerName?: string | null;
+  customerAffiliation?: string | null;
   googleMessageId: string;
   threadId: string;
   senderEmail: string;
@@ -114,6 +117,33 @@ export interface GmailPendingReplyResponse {
   body: string;
   html: boolean;
   receivedAt: string;
+}
+
+export interface ManageHomeResponse {
+  timezone: string;
+  periodStart: string;
+  pendingReplyCount: number;
+  newReplyThreadCount: number;
+  newLeadCount: number;
+  pendingReplies: GmailPendingReplyResponse[];
+}
+
+export interface WeeklyPerformanceItem {
+  weekStart: string;
+  weekEnd: string;
+  totalSentCount: number;
+  openedCount: number;
+  repliedCount: number;
+  openRate: number;
+  replyRate: number;
+}
+
+export interface ManageWeeklyPerformanceResponse {
+  timezone: string;
+  cohortType: string;
+  from: string;
+  to: string;
+  weeks: WeeklyPerformanceItem[];
 }
 
 export interface GmailBulkPerformanceResponse {

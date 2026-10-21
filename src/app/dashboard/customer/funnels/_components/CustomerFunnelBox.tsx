@@ -13,10 +13,10 @@ interface StageDisplayConfig {
 }
 
 export const STAGES: StageDisplayConfig[] = [
-  { id: "POTENTIAL", label: "신규 · 잠재 고객", lineClass: "bg-primary", pillClass: "bg-primary/10 text-primary" },
-  { id: "INTERESTED", label: "관심 고객", lineClass: "bg-sub", pillClass: "bg-sub/10 text-sub" },
-  { id: "ACTIVE", label: "활성 고객", lineClass: "bg-accent", pillClass: "bg-accent/15 text-primary" },
-  { id: "LOYAL", label: "충성 고객", lineClass: "bg-highlight", pillClass: "bg-highlight/15 text-highlight" },
+  { id: "POTENTIAL", label: "연락", lineClass: "bg-primary", pillClass: "bg-primary/10 text-primary" },
+  { id: "INTERESTED", label: "답장", lineClass: "bg-sub", pillClass: "bg-sub/10 text-sub" },
+  { id: "ACTIVE", label: "검토", lineClass: "bg-accent", pillClass: "bg-accent/15 text-primary" },
+  { id: "LOYAL", label: "계약", lineClass: "bg-highlight", pillClass: "bg-highlight/15 text-highlight" },
 ];
 
 interface CustomerFunnelBoxProps {

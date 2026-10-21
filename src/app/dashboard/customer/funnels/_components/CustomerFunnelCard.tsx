@@ -90,7 +90,7 @@ export default function CustomerFunnelCard({
       <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-400">
         {isLoyal ? (
           <span className="inline-flex items-center gap-1 font-bold text-highlight">
-            <Check className="h-3.5 w-3.5 text-highlight" strokeWidth={2.5} /> 충성 고객
+            <Check className="h-3.5 w-3.5 text-highlight" strokeWidth={2.5} /> 계약 단계
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 font-medium text-slate-500">

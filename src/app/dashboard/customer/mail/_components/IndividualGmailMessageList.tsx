@@ -86,12 +86,12 @@ export default function IndividualGmailMessageList({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-brand-deep">개인 발송 내역</h2>
+              <h2 className="text-sm font-bold text-brand-deep">개별 이메일 대화</h2>
               {!isLoading && !error && (
                 <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500">{messages.length}</span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-xs text-brand-teal/60">개별 메일의 열람 여부와 대화 내용을 확인합니다.</p>
+            <p className="mt-0.5 truncate text-xs text-brand-teal/60">개별 메일의 열람 추정치와 전체 대화 내용을 확인합니다.</p>
           </div>
         </div>
         <button type="button" onClick={() => void loadMessages()} disabled={isLoading} aria-label="개인 발송 내역 새로고침" className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-brand-teal/15 px-3 text-xs font-semibold text-brand-teal transition-colors hover:border-brand-cyan/40 hover:bg-brand-cyan/5 disabled:opacity-50">
@@ -113,7 +113,7 @@ export default function IndividualGmailMessageList({
           </div>
         </div>
       ) : sortedMessages.length === 0 ? (
-        <ListState icon={<Inbox className="h-5 w-5 text-slate-400" />} title="아직 개인 발송 내역이 없어요" text="한 명에게 보낸 메일이 여기에 표시됩니다." />
+        <ListState icon={<Inbox className="h-5 w-5 text-slate-400" />} title="아직 개별 대화가 없어요" text="고객에게 보낸 메일과 이어진 대화가 여기에 표시됩니다." />
       ) : (
         <ul className="divide-y divide-slate-100">
           {sortedMessages.map((message) => {
