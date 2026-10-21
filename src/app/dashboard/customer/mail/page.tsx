@@ -182,7 +182,7 @@ function GmailConnectionPageContent() {
                   <ShieldCheck className="h-4 w-4 text-brand-cyan" />
                   <h2 className="text-xs font-bold text-brand-deep">안전한 계정 연결</h2>
                 </div>
-                <ul className="mt-4 space-y-3 text-[11px] leading-5 text-brand-teal/70">
+                <ul className="mt-4 space-y-3 text-mini leading-5 text-brand-teal/70">
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-cyan" />
                     비밀번호는 MomentsBase에 전달되거나 저장되지 않습니다.
@@ -203,14 +203,14 @@ function GmailConnectionPageContent() {
                   <LockKeyhole className="h-4 w-4 text-brand-teal" />
                   <h2 className="text-xs font-bold text-brand-deep">연결에 문제가 있나요?</h2>
                 </div>
-                <p className="mt-2 text-[11px] leading-5 text-brand-teal/60">
+                <p className="mt-2 text-mini leading-5 text-brand-teal/60">
                   상태를 새로 확인한 뒤에도 문제가 계속되면 Google 계정의 앱 권한을 확인해 주세요.
                 </p>
                 <button
                   type="button"
                   onClick={() => void loadConnection()}
                   disabled={Boolean(pendingAction)}
-                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-teal transition-colors hover:text-brand-cyan disabled:opacity-50"
+                  className="mt-3 inline-flex items-center gap-1.5 text-mini font-bold text-brand-teal transition-colors hover:text-brand-cyan disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   연결 상태 새로고침
@@ -229,12 +229,12 @@ function GmailConnectionPageContent() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h2 className="text-xs font-bold text-brand-deep">Google Gmail</h2>
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-mini font-bold text-emerald-700 ring-1 ring-emerald-200">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         연결됨
                       </span>
                     </div>
-                    <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                    <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-mini">
                       <span className="truncate font-semibold text-brand-deep">
                         {connection?.email || "이메일 정보 없음"}
                       </span>
@@ -251,7 +251,7 @@ function GmailConnectionPageContent() {
                     type="button"
                     onClick={() => void startConnection()}
                     disabled={Boolean(pendingAction)}
-                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-brand-teal/20 bg-white px-3 text-[11px] font-semibold text-brand-deep transition-all hover:border-brand-cyan/50 hover:bg-brand-cyan/5 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-brand-teal/20 bg-white px-3 text-mini font-semibold text-brand-deep transition-all hover:border-brand-cyan/50 hover:bg-brand-cyan/5 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isConnecting ? <LoaderCircle className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
                     계정 변경
@@ -260,7 +260,7 @@ function GmailConnectionPageContent() {
                     type="button"
                     onClick={() => setIsConfirmingDisconnect(true)}
                     disabled={Boolean(pendingAction)}
-                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-[11px] font-semibold text-red-600 transition-all hover:bg-red-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-mini font-semibold text-red-600 transition-all hover:bg-red-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Unplug className="h-3 w-3" />
                     연결 해제

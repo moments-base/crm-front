@@ -49,7 +49,7 @@ export default function GmailConnectionPrompt({
 
       <div className="grid gap-3 border-t border-brand-teal/10 bg-brand-cyan/[0.035] px-6 py-5 sm:grid-cols-3 sm:px-8">
         {connectionBenefits.map((benefit) => (
-          <div key={benefit} className="flex items-start gap-2 text-[11px] leading-5 text-brand-teal/70">
+          <div key={benefit} className="flex items-start gap-2 text-mini leading-5 text-brand-teal/70">
             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-cyan" />
             <span>{benefit}</span>
           </div>

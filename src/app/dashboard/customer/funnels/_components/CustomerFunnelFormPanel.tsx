@@ -81,7 +81,7 @@ export default function CustomerFunnelFormPanel({
         {/* Header */}
         <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER FUNNEL</p>
+            <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER FUNNEL</p>
             <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
               {funnel ? "고객 퍼널 상세 및 수정" : "새 고객 퍼널 등록"}
             </h2>
@@ -186,7 +186,7 @@ export default function CustomerFunnelFormPanel({
 }
 
 const INPUT_CLASS =
-  "h-10 w-full rounded-xl border border-primary/15 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent";
+  "h-10 w-full rounded-xl border border-primary/15 bg-white px-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent";
 
 function Field({
   label,

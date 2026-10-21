@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight, MailWarning } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { GmailPendingReplyResponse } from "@/types/mail";
 import { getCustomerAvatarClass } from "../../_lib/customerPresentation";
 
@@ -32,93 +36,75 @@ function formatReceivedAt(value: string) {
   return Number.isNaN(date.getTime()) ? value : receivedAtFormatter.format(date);
 }
 
-export default function PendingGmailReplies({
-  replies,
-  isLoading,
-  hasError,
-}: PendingGmailRepliesProps) {
+export default function PendingGmailReplies({ replies, isLoading, hasError }: PendingGmailRepliesProps) {
   return (
-    <section className="rounded-2xl border border-brand-teal/15 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.05)]">
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <Card className="h-full">
+      <CardHeader className="flex-row items-start justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-bold text-brand-deep">
-            <MailWarning className="h-4 w-4 text-brand-cyan" />
-            답장 대기 중인 고객
-          </h2>
-          <p className="mt-1 text-[11px] text-brand-teal/60">
-            고객의 마지막 답장과 요청을 확인하고 바로 이어서 답장하세요.
-          </p>
+          <div className="flex items-center gap-2">
+            <CardTitle>답장 대기</CardTitle>
+            {!isLoading && !hasError && <Badge variant="secondary">{replies.length}건</Badge>}
+          </div>
+          <CardDescription className="mt-1">고객이 기다리는 대화를 먼저 확인하세요.</CardDescription>
         </div>
-        <Link
-          href="/dashboard/customer/mail?view=pending"
-          className="shrink-0 text-[11px] font-semibold text-brand-teal hover:text-brand-deep"
-        >
-          전체 보기
-        </Link>
-      </div>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/dashboard/customer/mail?view=pending">전체 보기 <ArrowUpRight /></Link>
+        </Button>
+      </CardHeader>
 
-      {isLoading ? (
-        <div className="space-y-2" aria-label="답장이 필요한 Gmail을 불러오는 중">
-          {[0, 1, 2].map((item) => (
-            <div key={item} className="h-14 animate-pulse rounded-xl bg-brand-teal/5" />
-          ))}
-        </div>
-      ) : hasError ? (
-        <div className="rounded-xl bg-slate-50 px-4 py-8 text-center">
-          <MailWarning className="mx-auto h-5 w-5 text-brand-teal/40" />
-          <p className="mt-2 text-xs font-semibold text-brand-teal/65">
-            답장이 필요한 메일을 불러오지 못했어요.
-          </p>
-          <p className="mt-1 text-[11px] text-brand-teal/50">Gmail 연결 상태를 확인해 주세요.</p>
-        </div>
-      ) : replies.length ? (
-        <ul className="space-y-1">
-          {replies.map((reply) => {
-            const senderLabel = reply.customerName?.trim() || getSenderLabel(reply.senderEmail);
-            const preview = getBodyPreview(reply.body, reply.html);
+      <CardContent className="pt-4">
+        {isLoading ? (
+          <div className="space-y-2" aria-label="답장이 필요한 Gmail을 불러오는 중">
+            {[0, 1, 2].map((item) => <Skeleton key={item} className="h-[76px] rounded-xl" />)}
+          </div>
+        ) : hasError ? (
+          <EmptyState title="답장이 필요한 메일을 불러오지 못했어요." description="Gmail 연결 상태를 확인해 주세요." />
+        ) : replies.length ? (
+          <ul className="divide-y divide-slate-100">
+            {replies.slice(0, 4).map((reply) => {
+              const senderLabel = reply.customerName?.trim() || getSenderLabel(reply.senderEmail);
+              const preview = getBodyPreview(reply.body, reply.html);
 
-            return (
-              <li key={reply.messageId}>
-                <Link
-                  href={`/dashboard/customer/mail?view=pending&messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
-                  className="group grid gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-brand-cyan/15 hover:bg-brand-cyan/5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
-                >
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-extrabold ${getCustomerAvatarClass(senderLabel)}`}>
-                    {senderLabel.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-bold text-brand-deep">
-                      {senderLabel}
+              return (
+                <li key={reply.messageId}>
+                  <Link
+                    href={`/dashboard/customer/mail?view=pending&messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
+                    className="group -mx-2 grid gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-slate-50 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
+                  >
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold ${getCustomerAvatarClass(senderLabel)}`}>
+                      {senderLabel.slice(0, 1).toUpperCase()}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] font-medium text-brand-teal/65">
-                      {reply.customerAffiliation || reply.senderEmail}
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2">
+                        <span className="truncate text-xs font-medium text-slate-950">{senderLabel}</span>
+                        <time className="ml-auto shrink-0 text-mini text-slate-400 sm:hidden" dateTime={reply.receivedAt}>{formatReceivedAt(reply.receivedAt)}</time>
+                      </span>
+                      <span className="mt-0.5 block truncate text-mini text-slate-500">{reply.customerAffiliation || reply.senderEmail}</span>
+                      <span className="mt-1 block truncate text-mini text-slate-400"><strong className="font-medium text-slate-600">{reply.subject || "제목 없음"}</strong> · {preview}</span>
                     </span>
-                    <span className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-brand-teal/50">
-                      <span className="truncate font-semibold">{reply.subject || "제목 없음"}</span>
-                      <span aria-hidden="true">·</span>
-                      <time className="shrink-0" dateTime={reply.receivedAt}>
-                        {formatReceivedAt(reply.receivedAt)}
-                      </time>
+                    <span className="hidden min-w-20 text-right sm:block">
+                      <time className="block text-mini text-slate-400" dateTime={reply.receivedAt}>{formatReceivedAt(reply.receivedAt)}</time>
+                      <span className="mt-2 inline-flex items-center gap-1 text-mini font-medium text-slate-700 opacity-0 transition-opacity group-hover:opacity-100">답장하기 <ArrowUpRight className="size-3" /></span>
                     </span>
-                    <span className="mt-1 block truncate text-[11px] text-slate-500">{preview}</span>
-                  </span>
-                  <span className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-brand-deep px-3 text-[11px] font-bold text-white transition group-hover:bg-brand-teal">
-                    답장하기 <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <div className="rounded-xl bg-slate-50 px-4 py-8 text-center">
-          <MailWarning className="mx-auto h-5 w-5 text-brand-teal/40" />
-          <p className="mt-2 text-xs font-semibold text-brand-teal/65">
-            현재 답장할 이메일이 없어요.
-          </p>
-          <p className="mt-1 text-[11px] text-brand-teal/50">새 답장이 도착하면 고객과 대화가 여기에 표시됩니다.</p>
-        </div>
-      )}
-    </section>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyState title="현재 답장할 이메일이 없어요." description="새 답장이 도착하면 고객과의 대화가 여기에 표시됩니다." />
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function EmptyState({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-10 text-center">
+      <span className="mx-auto grid size-9 place-items-center rounded-md border border-slate-200 bg-white text-slate-400"><MailWarning className="size-4" /></span>
+      <p className="mt-3 text-xs font-medium text-slate-900">{title}</p>
+      <p className="mt-1 text-mini text-slate-500">{description}</p>
+    </div>
   );
 }

@@ -21,7 +21,7 @@ export default function GmailComposerLauncher({
           <h2 className="text-sm font-bold text-brand-deep">
             고객에게 메일 보내기
           </h2>
-          <p className="mt-1 truncate text-[11px] text-brand-teal/60">
+          <p className="mt-1 truncate text-mini text-brand-teal/60">
             보내는 사람{" "}
             <span className="font-semibold text-brand-deep">
               {senderEmail || "연결된 Gmail 계정"}

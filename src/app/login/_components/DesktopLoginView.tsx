@@ -27,7 +27,7 @@ export default function DesktopLoginView({
             <Link href="/" className="mb-6 inline-flex items-center gap-2.5">
               <HeroDots />
             </Link>
-            <h1 className="text-3xl font-bold tracking-[-0.04em] text-slate-950 sm:text-[34px]">
+            <h1 className="text-3xl font-bold tracking-[-0.04em] text-slate-950 sm:text-3xl">
               다시 오신 것을 환영해요 :)
             </h1>
             <p className="mt-3 text-sm leading-6 text-slate-500">
@@ -70,7 +70,7 @@ export default function DesktopLoginView({
             <GoogleSignInButton handleGoogleLogin={onGoogleLogin} />
           )}
 
-          <p className="mt-6 text-center text-[11px] leading-5 text-slate-400">
+          <p className="mt-6 text-center text-mini leading-5 text-slate-400">
             로그인하면 MomentsBase의{` `}
             <Link
               href="/terms"

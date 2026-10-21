@@ -65,7 +65,7 @@ export default function CustomerFunnelBox({
         >
           <span>전체</span>
           <span
-            className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold ${
+            className={`rounded-full px-1.5 py-0.2 text-mini font-extrabold ${
               mobileActiveStage === "ALL" ? "bg-white/20 text-white" : "bg-slate-100 text-sub"
             }`}
           >
@@ -89,7 +89,7 @@ export default function CustomerFunnelBox({
             >
               <span>{stage.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold ${
+                className={`rounded-full px-1.5 py-0.2 text-mini font-extrabold ${
                   isActive ? "bg-white/20 text-white" : stage.pillClass
                 }`}
               >
@@ -111,14 +111,14 @@ export default function CustomerFunnelBox({
                 <div className="flex items-center gap-2">
                   <span className={`h-2.5 w-2.5 rounded-full ${stage.lineClass}`} />
                   <h2 className="text-xs font-bold text-primary">{stage.label}</h2>
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${stage.pillClass}`}>
+                  <span className={`rounded-full px-1.5 py-0.5 text-mini font-bold ${stage.pillClass}`}>
                     {items.length}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenCreate(stage.id)}
-                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-semibold text-primary border border-primary/15 shadow-2xs hover:bg-slate-50"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-white px-2 text-mini font-semibold text-primary border border-primary/15 shadow-2xs hover:bg-slate-50"
                 >
                   <Plus className="h-3 w-3" /> 추가
                 </button>
@@ -183,7 +183,7 @@ export default function CustomerFunnelBox({
                     <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
                       {stage.label}
                     </h2>
-                    <span className={`grid h-5 min-w-[20px] place-items-center rounded-full px-1.5 text-[11px] font-bold ${stage.pillClass}`}>
+                    <span className={`grid h-5 min-w-[20px] place-items-center rounded-full px-1.5 text-mini font-bold ${stage.pillClass}`}>
                       {items.length}
                     </span>
                   </div>

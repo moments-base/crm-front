@@ -29,7 +29,7 @@ export default function LostCustomerFunnelPanel({
       >
         <header className="flex items-start justify-between border-b border-brand-teal/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-brand-teal">
+            <p className="flex items-center gap-1.5 text-mini font-bold tracking-wider text-brand-teal">
               <UserMinus className="h-3.5 w-3.5" /> LOST CUSTOMERS
             </p>
             <h2 className="mt-1 text-lg font-bold text-brand-deep">이탈 고객</h2>
@@ -61,13 +61,13 @@ export default function LostCustomerFunnelPanel({
                     {funnel.customerName?.slice(0, 1) || "고"}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-bold text-brand-deep">
+                    <span className="block truncate text-xs font-bold text-brand-deep">
                       {funnel.customerName}
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-brand-teal/65">
                       {funnel.customerAffiliation || funnel.customerEmail || "소속 정보 없음"}
                     </span>
-                    <span className="mt-1.5 flex items-center gap-1 text-[10px] font-medium text-brand-teal/50">
+                    <span className="mt-1.5 flex items-center gap-1 text-mini font-medium text-brand-teal/50">
                       <CalendarDays className="h-3 w-3" />
                       {formatDate(funnel.createdAt)} 등록
                     </span>

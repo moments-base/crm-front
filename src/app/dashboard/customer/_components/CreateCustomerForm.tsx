@@ -43,7 +43,7 @@ export default function CreateCustomerForm({
         {/* Header */}
         <header className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER REGISTRATION</p>
+            <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER REGISTRATION</p>
             <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
               새 고객 등록
             </h2>
@@ -79,7 +79,7 @@ export default function CreateCustomerForm({
                 value={form.name}
                 onChange={(event) => updateForm("name", event.target.value)}
                 placeholder="고객 또는 담당자 이름 (예: 박모니)"
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
               />
             </label>
 
@@ -97,7 +97,7 @@ export default function CreateCustomerForm({
                 )}
                 <span>{showDetails ? "세부 정보 접기" : "세부 정보 추가 (선택)"}</span>
                 {hasDetailedInfo && !showDetails && (
-                  <span className="ml-1 rounded-md bg-sub/10 px-1.5 py-0.5 text-[10px] font-bold text-sub">
+                  <span className="ml-1 rounded-md bg-sub/10 px-1.5 py-0.5 text-mini font-bold text-sub">
                     작성 중
                   </span>
                 )}
@@ -182,7 +182,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
+        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
     </label>
   );

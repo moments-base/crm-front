@@ -39,7 +39,7 @@ export default function EmailActivitySummary({
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-brand-deep">이메일 성과</h2>
-          <p className="mt-1 text-[11px] text-brand-teal/60">
+          <p className="mt-1 text-mini text-brand-teal/60">
             Gmail 발송 이후 고객 반응을 한눈에 확인하세요.
           </p>
         </div>

@@ -52,7 +52,7 @@ export default function MobileLoginView({
           <GoogleSignInButton handleGoogleLogin={onGoogleLogin} />
         )}
 
-        <p className="mt-4 text-center text-[10px] leading-5 text-slate-400">
+        <p className="mt-4 text-center text-mini leading-5 text-slate-400">
           로그인하면{` `}
           <Link href="/terms" className="underline underline-offset-2">
             이용약관

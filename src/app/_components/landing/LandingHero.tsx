@@ -23,7 +23,7 @@ export function LandingHero() {
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
+          <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.2] break-keep">
             나의 비즈니스를 알고,{" "}
             <br className="hidden sm:inline" />
             <span className="text-primary">나의 고객을 이해</span>하세요.

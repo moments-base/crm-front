@@ -140,7 +140,7 @@ function CustomerFunnelsPageContent() {
             >
               <UserMinus className="h-4 w-4" />
               {lostFunnels.length > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-brand-amber px-1 text-[9px] font-bold leading-none text-white">
+                <span className="absolute -right-1.5 -top-1.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-brand-amber px-1 text-mini font-bold leading-none text-white">
                   {lostFunnels.length}
                 </span>
               )}
@@ -164,7 +164,7 @@ function CustomerFunnelsPageContent() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="퍼널 활동 또는 고객 검색"
-              className="h-9 w-full rounded-xl border border-primary/15 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+              className="h-9 w-full rounded-xl border border-primary/15 bg-white pl-9 pr-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
             />
           </label>
         </div>

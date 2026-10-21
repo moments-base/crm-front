@@ -41,7 +41,7 @@ export default function CustomerIdentityRow({
       <div className="flex min-w-0 flex-1 items-center gap-1.5">
         <p className="truncate text-sm font-bold text-primary">{displayName}</p>
         {affiliation && (
-          <span className="max-w-[120px] truncate rounded-md border border-sub/20 bg-sub/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+          <span className="max-w-[120px] truncate rounded-md border border-sub/20 bg-sub/15 px-1.5 py-0.5 text-mini font-semibold text-primary">
             {affiliation}
           </span>
         )}

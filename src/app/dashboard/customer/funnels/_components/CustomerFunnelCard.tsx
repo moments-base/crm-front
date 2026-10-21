@@ -48,17 +48,17 @@ export default function CustomerFunnelCard({
     >
       {/* Customer */}
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[13px] sm:text-[14px] font-bold text-primary leading-snug tracking-tight group-hover:text-sub transition-colors">
+        <h3 className="text-xs sm:text-sm font-bold text-primary leading-snug tracking-tight group-hover:text-sub transition-colors">
           {funnel.customerName}
         </h3>
       </div>
 
       {funnel.customerEmail ? (
-        <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-slate-600">
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
           {funnel.customerEmail}
         </p>
       ) : (
-        <p className="mt-1.5 text-[12px] text-slate-400 italic">
+        <p className="mt-1.5 text-xs text-slate-400 italic">
           {funnel.customerAffiliation ? `${funnel.customerAffiliation} 연계 고객` : "퍼널 진행 중"}
         </p>
       )}
@@ -67,7 +67,7 @@ export default function CustomerFunnelCard({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {funnel.customerAffiliation && (
-            <span className="truncate rounded-lg bg-sub/10 px-2 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[120px]">
+            <span className="truncate rounded-lg bg-sub/10 px-2 py-0.5 text-mini font-semibold text-primary border border-sub/20 max-w-[120px]">
               {funnel.customerAffiliation}
             </span>
           )}
@@ -76,7 +76,7 @@ export default function CustomerFunnelCard({
         {/* Right: Avatar Circle + Customer Name */}
         <div className="flex items-center gap-1.5 shrink-0">
           <span
-            className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[10px] font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
+            className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-mini font-bold ring-2 ring-white shadow-xs ${avatarColor}`}
           >
             {funnel.customerName ? funnel.customerName.slice(0, 1) : "고"}
           </span>
@@ -87,7 +87,7 @@ export default function CustomerFunnelCard({
       </div>
 
       {/* Bottom Metadata Bar */}
-      <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-400">
+      <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3 text-mini text-slate-400">
         {isLoyal ? (
           <span className="inline-flex items-center gap-1 font-bold text-highlight">
             <Check className="h-3.5 w-3.5 text-highlight" strokeWidth={2.5} /> 계약 단계
