@@ -24,7 +24,7 @@ export default function DashboardHeader({
         <h1 className="text-2xl font-extrabold tracking-tight text-brand-deep sm:text-2xl">
           {title}
         </h1>
-        <p className="mt-1.5 text-xs text-brand-teal/75">{description}</p>
+        <p className="mt-1.5 text-sm text-brand-teal/75">{description}</p>
       </div>
       {actions && <div className="self-start sm:self-auto">{actions}</div>}
     </header>

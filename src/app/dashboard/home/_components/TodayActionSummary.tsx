@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, GitBranch, Inbox, Mail, RefreshCw, UserPlus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowUpRight, GitBranch, Inbox, Mail, UserPlus } from "lucide-react";
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ManageHomeResponse } from "@/types/mail";
 
@@ -9,33 +8,12 @@ type TodayActionSummaryProps = {
   home: ManageHomeResponse;
   activeFunnels: number;
   isLoading: boolean;
-  onRefresh: () => void;
 };
 
-function formatPeriodStart(value: string, timezone: string) {
-  if (!value) return "오늘 0시 이후";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "오늘 집계";
-  return `${new Intl.DateTimeFormat("ko-KR", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: timezone || "Asia/Seoul",
-  }).format(date)} 이후`;
-}
-
-export default function TodayActionSummary({ home, activeFunnels, isLoading, onRefresh }: TodayActionSummaryProps) {
-  const periodLabel = formatPeriodStart(home.periodStart, home.timezone);
-
+export default function TodayActionSummary({ home, activeFunnels, isLoading }: TodayActionSummaryProps) {
   return (
     <section aria-label="오늘의 주요 지표">
-      <div className="mb-2 flex items-center justify-end">
-        <Button type="button" variant="ghost" size="sm" onClick={onRefresh} disabled={isLoading}>
-          <RefreshCw className={isLoading ? "animate-spin" : ""} /> {periodLabel}
-        </Button>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           title="답장 대기"
           description="바로 확인할 고객 대화"
@@ -44,7 +22,7 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading, onR
           icon={Mail}
           isLoading={isLoading}
           href="/dashboard/customer/mail?view=pending"
-          accent="teal"
+          accent="deep"
         />
         <MetricCard
           title="새로 도착한 답장"
@@ -53,7 +31,8 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading, onR
           unit="건"
           icon={Inbox}
           isLoading={isLoading}
-          accent="cyan"
+          accent="teal"
+          dividerClass="border-t border-brand-teal/10 sm:border-l sm:border-t-0"
         />
         <MetricCard
           title="새 리드"
@@ -62,7 +41,8 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading, onR
           unit="명"
           icon={UserPlus}
           isLoading={isLoading}
-          accent="amber"
+          accent="cyan"
+          dividerClass="border-t border-brand-teal/10 xl:border-l xl:border-t-0"
         />
         <MetricCard
           title="진행 중인 관계"
@@ -71,7 +51,8 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading, onR
           unit="명"
           icon={GitBranch}
           isLoading={isLoading}
-          accent="deep"
+          accent="amber"
+          dividerClass="border-t border-brand-teal/10 sm:border-l xl:border-t-0"
         />
       </div>
     </section>
@@ -87,6 +68,7 @@ type MetricCardProps = {
   isLoading: boolean;
   href?: string;
   accent: "teal" | "cyan" | "amber" | "deep";
+  dividerClass?: string;
 };
 
 const ACCENT_CLASS = {
@@ -96,13 +78,13 @@ const ACCENT_CLASS = {
   deep: "bg-brand-deep/8 text-brand-deep",
 };
 
-function MetricCard({ title, description, value, unit, icon: Icon, isLoading, href, accent }: MetricCardProps) {
+function MetricCard({ title, description, value, unit, icon: Icon, isLoading, href, accent, dividerClass = "" }: MetricCardProps) {
   const content = (
-    <Card className="h-full transition-colors hover:border-brand-teal/25">
+    <article className={`h-full ${dividerClass}`}>
       <CardHeader className="flex-row items-start justify-between gap-3 p-4 pb-1">
         <div>
-          <CardTitle className="text-xs">{title}</CardTitle>
-          <CardDescription className="mt-0.5 leading-4">{description}</CardDescription>
+          <CardTitle className="text-sm">{title}</CardTitle>
+          <CardDescription className="mt-0.5 text-xs leading-4">{description}</CardDescription>
         </div>
         <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${ACCENT_CLASS[accent]}`}>
           <Icon className="size-3.5" />
@@ -116,8 +98,8 @@ function MetricCard({ title, description, value, unit, icon: Icon, isLoading, hr
         )}
         {href && <ArrowUpRight className="size-4 text-brand-teal/40" />}
       </CardContent>
-    </Card>
+    </article>
   );
 
-  return href ? <Link href={href} aria-label={`${title} ${value}${unit} 확인`}>{content}</Link> : content;
+  return href ? <Link href={href} aria-label={`${title} ${value}${unit} 확인`} className="block h-full">{content}</Link> : content;
 }

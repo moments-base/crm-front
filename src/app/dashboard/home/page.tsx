@@ -23,7 +23,7 @@ export default function DashboardHomePage() {
     isLoading: areFunnelsLoading,
     hasError: hasFunnelsError,
   } = useHomeFunnels(team?.id);
-  const { home, isLoading: isHomeLoading, error: homeError, loadHome } =
+  const { home, isLoading: isHomeLoading, error: homeError } =
     useManageHome(team?.id);
   const {
     performance,
@@ -51,7 +51,7 @@ export default function DashboardHomePage() {
       />
 
       {(hasError || homeError || performanceError) && (
-        <Card role="alert" className="mb-5 border-red-200 bg-red-50 shadow-none">
+        <Card role="alert" className="mb-5">
           <CardContent className="flex items-center gap-2 px-4 py-3 text-xs text-red-700">
             <CircleAlert className="h-4 w-4 shrink-0" />
             {homeError || performanceError || "홈 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
@@ -62,7 +62,6 @@ export default function DashboardHomePage() {
       <TodayActionSummary
         home={home}
         isLoading={areMetricsLoading}
-        onRefresh={() => void loadHome()}
         activeFunnels={activeFunnels}
       />
 
