@@ -90,7 +90,7 @@ export default function GmailComposerDialog({
               </h2>
               <p
                 id="gmail-composer-description"
-                className="mt-0.5 truncate text-[11px] text-brand-teal/60"
+                className="mt-0.5 truncate text-mini text-brand-teal/60"
               >
                 보내는 사람 {senderEmail || "연결된 Gmail 계정"}
               </p>
@@ -119,7 +119,7 @@ export default function GmailComposerDialog({
                     <h3 className="text-xs font-bold text-brand-deep">
                       수신자 · {form.recipients.length}명
                     </h3>
-                    <p className="mt-1 text-[10px] leading-4 text-brand-teal/55">
+                    <p className="mt-1 text-mini leading-4 text-brand-teal/55">
                       입력한 수신자에게 같은 내용을 한 번에 발송합니다.
                     </p>
                   </div>
@@ -127,7 +127,7 @@ export default function GmailComposerDialog({
                 <button
                   type="button"
                   onClick={onAddRecipient}
-                  className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-brand-cyan/25 bg-white px-3 text-[11px] font-bold text-brand-deep transition-colors hover:border-brand-cyan/50 hover:bg-brand-cyan/5"
+                  className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-brand-cyan/25 bg-white px-3 text-mini font-bold text-brand-deep transition-colors hover:border-brand-cyan/50 hover:bg-brand-cyan/5"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   수신자 추가
@@ -141,7 +141,7 @@ export default function GmailComposerDialog({
                     className="grid gap-2 rounded-xl border border-slate-200/80 bg-white p-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)_36px] sm:items-end"
                   >
                     <label className="block">
-                      <span className="mb-1.5 block text-[11px] font-semibold text-brand-deep">
+                      <span className="mb-1.5 block text-mini font-semibold text-brand-deep">
                         이름
                       </span>
                       <input
@@ -152,11 +152,11 @@ export default function GmailComposerDialog({
                         }
                         placeholder="홍길동"
                         aria-label={`${index + 1}번째 수신자 이름`}
-                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-[11px] font-semibold text-brand-deep">
+                      <span className="mb-1.5 block text-mini font-semibold text-brand-deep">
                         이메일 <span className="font-bold text-red-500">*</span>
                       </span>
                       <input
@@ -168,7 +168,7 @@ export default function GmailComposerDialog({
                         }
                         placeholder="customer@example.com"
                         aria-label={`${index + 1}번째 수신자 이메일`}
-                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+                        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
                       />
                     </label>
                     <button
@@ -221,7 +221,7 @@ export default function GmailComposerDialog({
                 placeholder={
                   form.html ? "HTML 내용을 입력하세요." : "메일 내용을 입력하세요."
                 }
-                className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-[13px] leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+                className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
               />
             </label>
 
@@ -248,7 +248,7 @@ export default function GmailComposerDialog({
           )}
 
           <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[11px] leading-5 text-brand-teal/55">
+            <p className="text-mini leading-5 text-brand-teal/55">
               첨부파일은 현재 지원하지 않습니다. 전송 전 수신자와 내용을 확인해
               주세요.
             </p>

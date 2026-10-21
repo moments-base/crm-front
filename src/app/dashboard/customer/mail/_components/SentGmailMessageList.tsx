@@ -140,7 +140,7 @@ function HistoryTab({
       <Icon className={`h-4 w-4 shrink-0 ${active ? "text-brand-cyan" : "text-brand-teal/60"}`} />
       <span>
         <span className="block text-xs font-bold">{label}</span>
-        <span className={`mt-0.5 block text-[10px] ${active ? "text-white/60" : "text-brand-teal/50"}`}>
+        <span className={`mt-0.5 block text-mini ${active ? "text-white/60" : "text-brand-teal/50"}`}>
           {description}
         </span>
       </span>
@@ -252,7 +252,7 @@ function GmailBulkMessageList({
                 >
                   <span className="min-w-0">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-cyan/10 px-2 py-0.5 text-[10px] font-bold text-brand-teal">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-cyan/10 px-2 py-0.5 text-mini font-bold text-brand-teal">
                         <Send className="h-3 w-3" />
                         캠페인
                       </span>

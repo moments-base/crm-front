@@ -80,7 +80,7 @@ export default function CustomerMemoSection({
             고객 메모 및 상담 일지
           </h3>
         </div>
-        <span className="rounded-full bg-sub/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
+        <span className="rounded-full bg-sub/10 px-2.5 py-0.5 text-mini font-bold text-primary">
           {memos.length}
         </span>
       </div>
@@ -95,10 +95,10 @@ export default function CustomerMemoSection({
           onChange={(event) => setContent(event.target.value)}
           placeholder="예: 감자탕을 무지 좋아함"
           aria-label="새 고객 메모"
-          className="min-h-28 w-full resize-none bg-transparent p-4 text-[13px] leading-relaxed text-slate-800 outline-none placeholder:text-slate-400"
+          className="min-h-28 w-full resize-none bg-transparent p-4 text-xs leading-relaxed text-slate-800 outline-none placeholder:text-slate-400"
         />
         <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-4 py-3">
-          <span className="text-[11px] tabular-nums text-slate-400">
+          <span className="text-mini tabular-nums text-slate-400">
             {content.length}/{MAX_MEMO_LENGTH}
           </span>
           <button
@@ -197,7 +197,7 @@ function MemoItem({
             maxLength={MAX_MEMO_LENGTH}
             onChange={(event) => onEditingContentChange(event.target.value)}
             aria-label="고객 메모 수정"
-            className="min-h-24 w-full resize-y rounded-xl border border-slate-200 bg-white p-3.5 text-[13px] leading-relaxed text-slate-800 outline-none focus:border-accent"
+            className="min-h-24 w-full resize-y rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-800 outline-none focus:border-accent"
           />
           <div className="mt-2.5 flex justify-end gap-1.5">
             <IconButton label="수정 취소" onClick={onCancel} disabled={disabled}>

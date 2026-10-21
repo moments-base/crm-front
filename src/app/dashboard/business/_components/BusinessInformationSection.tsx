@@ -59,7 +59,7 @@ export default function BusinessInformationSection() {
           <Building2 className="h-4.5 w-4.5" />
         </span>
         <div>
-          <p className="text-[10px] font-bold tracking-wider text-brand-cyan">
+          <p className="text-mini font-bold tracking-wider text-brand-cyan">
             BUSINESS INFORMATION
           </p>
           <h2 className="mt-0.5 text-lg font-bold text-brand-deep">
@@ -82,7 +82,7 @@ export default function BusinessInformationSection() {
                 <Building2 className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold tracking-wider text-brand-cyan">
+                <p className="text-mini font-bold tracking-wider text-brand-cyan">
                   TEAM PROFILE
                 </p>
                 <h3 className="mt-0.5 text-sm font-bold text-brand-deep">
@@ -113,9 +113,9 @@ export default function BusinessInformationSection() {
               placeholder={
                 team ? "팀명을 입력해 주세요." : "팀을 먼저 선택해 주세요."
               }
-              className="h-11 w-full rounded-xl border border-brand-teal/20 bg-brand-cyan/5 px-3.5 text-[13px] font-semibold text-brand-deep outline-none transition-all placeholder:font-normal placeholder:text-brand-teal/45 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-11 w-full rounded-xl border border-brand-teal/20 bg-brand-cyan/5 px-3.5 text-xs font-semibold text-brand-deep outline-none transition-all placeholder:font-normal placeholder:text-brand-teal/45 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
             />
-            <p className="mt-2 text-[11px] leading-5 text-brand-teal/60">
+            <p className="mt-2 text-mini leading-5 text-brand-teal/60">
               사이드바와 고객 관리 화면에 표시되는 팀 이름입니다.
             </p>
           </section>
@@ -125,7 +125,7 @@ export default function BusinessInformationSection() {
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
               <div>
                 <h3 className="text-xs font-bold text-brand-deep">작성 가이드</h3>
-                <p className="mt-1 text-[11px] leading-5 text-brand-teal/70">
+                <p className="mt-1 text-mini leading-5 text-brand-teal/70">
                   주요 제품, 제공 가치, 핵심 고객군과 차별점을 구체적으로
                   작성하면 팀이 비즈니스를 빠르게 이해할 수 있어요.
                 </p>
@@ -144,12 +144,12 @@ export default function BusinessInformationSection() {
                 <h3 className="text-sm font-bold text-brand-deep">
                   제품 및 서비스 정보
                 </h3>
-                <p className="mt-0.5 text-[11px] text-brand-teal/60">
+                <p className="mt-0.5 text-mini text-brand-teal/60">
                   팀이 제공하는 가치를 자유롭게 기록하세요.
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-medium text-brand-teal/45">
+            <span className="text-mini font-medium text-brand-teal/45">
               {content.length.toLocaleString()}자
             </span>
           </div>
@@ -171,7 +171,7 @@ export default function BusinessInformationSection() {
                   ? "예) 누구를 위한 제품인지, 어떤 문제를 해결하는지, 핵심 기능과 차별점은 무엇인지 작성해 주세요."
                   : "팀을 먼저 선택해 주세요."
               }
-              className="min-h-80 flex-1 resize-none rounded-xl border border-brand-teal/15 bg-brand-cyan/[0.025] p-4 text-[13px] leading-7 text-brand-deep outline-none transition-all placeholder:text-brand-teal/40 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-80 flex-1 resize-none rounded-xl border border-brand-teal/15 bg-brand-cyan/[0.025] p-4 text-xs leading-7 text-brand-deep outline-none transition-all placeholder:text-brand-teal/40 focus:border-brand-cyan focus:bg-white focus:ring-3 focus:ring-brand-cyan/10 disabled:cursor-not-allowed disabled:opacity-50"
             />
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

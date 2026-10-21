@@ -29,10 +29,10 @@ export default function GmailComposerField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
+        className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
       />
       {helper && (
-        <span className="mt-1.5 block text-[10px] text-brand-teal/50">
+        <span className="mt-1.5 block text-mini text-brand-teal/50">
           {helper}
         </span>
       )}

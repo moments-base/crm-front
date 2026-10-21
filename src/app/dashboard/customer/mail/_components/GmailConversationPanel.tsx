@@ -110,7 +110,7 @@ export default function GmailConversationPanel({
           <MessagesSquare className="h-4 w-4 text-brand-cyan" />
           <h3 className="text-xs font-bold text-brand-deep">메일 대화</h3>
           {!isLoading && !error && (
-            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">
+            <span className="rounded-full bg-white px-2 py-0.5 text-mini font-bold text-slate-500 ring-1 ring-slate-200">
               {messages.length}
             </span>
           )}
@@ -169,7 +169,7 @@ export default function GmailConversationPanel({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        <span className={`rounded-full px-2 py-0.5 text-mini font-bold ${
                           outgoing
                             ? "bg-brand-cyan/10 text-brand-teal"
                             : "bg-amber-100 text-amber-800"
@@ -177,17 +177,17 @@ export default function GmailConversationPanel({
                           {outgoing ? "보냄" : "받음"}
                         </span>
                         {message.html && (
-                          <span className="text-[10px] font-bold text-slate-400">HTML</span>
+                          <span className="text-mini font-bold text-slate-400">HTML</span>
                         )}
                       </div>
                       <p className="mt-2 break-all text-xs font-semibold text-brand-deep">
                         {message.from}
                       </p>
-                      <p className="mt-0.5 break-all text-[10px] text-slate-500">
+                      <p className="mt-0.5 break-all text-mini text-slate-500">
                         받는 사람 {recipientSummary(message)}
                       </p>
                     </div>
-                    <time className="shrink-0 text-[10px] text-slate-400" dateTime={message.sentAt}>
+                    <time className="shrink-0 text-mini text-slate-400" dateTime={message.sentAt}>
                       {formatDate(message.sentAt)}
                     </time>
                   </div>
@@ -224,7 +224,7 @@ export default function GmailConversationPanel({
               className="mt-3 w-full resize-y rounded-xl border border-slate-200 px-3.5 py-3 text-xs leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15 disabled:opacity-60"
             />
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-4 text-[11px] text-brand-teal/70">
+              <div className="flex flex-wrap items-center gap-4 text-mini text-brand-teal/70">
                 <label className="flex cursor-pointer items-center gap-2">
                   <input
                     type="checkbox"

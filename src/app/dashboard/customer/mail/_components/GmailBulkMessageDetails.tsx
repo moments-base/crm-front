@@ -97,7 +97,7 @@ export default function GmailBulkMessageDetails({
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold text-brand-teal/60">수신자별 발송 결과</p>
+        <p className="text-mini font-semibold text-brand-teal/60">수신자별 발송 결과</p>
         <button type="button" onClick={() => void loadDetail()} disabled={isLoading} aria-label="수신자별 발송 결과 새로고침" className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white hover:text-brand-teal disabled:opacity-50">
           <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
         </button>
@@ -128,16 +128,16 @@ export default function GmailBulkMessageDetails({
                     <span className="flex items-center gap-2">
                       <Mail className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />
                       <span className="truncate text-xs font-semibold text-brand-deep">{getRecipientSummary(message)}</span>
-                      {hasReply && <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">답장 있음</span>}
+                      {hasReply && <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-mini font-bold text-amber-700">답장 있음</span>}
                     </span>
-                    <span className="mt-1 block truncate pl-5 text-[10px] text-slate-400">{message.subject || "제목 없음"}</span>
+                    <span className="mt-1 block truncate pl-5 text-mini text-slate-400">{message.subject || "제목 없음"}</span>
                   </span>
                   <span className="flex items-center justify-between gap-3 sm:justify-end">
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-mini font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
                       <Eye className="h-3 w-3" />
                       {message.opened ? `${message.openCount}회 열람` : "미열람"}
                     </span>
-                    <time className="text-[10px] text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
+                    <time className="text-mini text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
                     <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform ${expanded ? "rotate-180" : ""}`} />
                   </span>
                 </button>
@@ -196,7 +196,7 @@ function SummaryCard({ icon: Icon, label, value, tone = "default" }: SummaryCard
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div>
-        <p className="text-[10px] text-slate-400">{label}</p>
+        <p className="text-mini text-slate-400">{label}</p>
         <p className="mt-0.5 text-xs font-bold text-brand-deep">{value}</p>
       </div>
     </div>

@@ -17,8 +17,8 @@ export default function SidebarTeamList() {
                     className="bg-primary text-primary-foreground flex h-12 w-full items-center gap-2.5 px-3 text-left transition-opacity hover:opacity-90"
                 >
                     <span className="min-w-0 flex-1">
-                        <span className="text-primary-foreground/60 block text-[10px] font-medium leading-3">Team</span>
-                        <span className="text-primary-foreground block truncate text-[13px] font-bold">
+                        <span className="text-primary-foreground/60 block text-mini font-medium leading-3">Team</span>
+                        <span className="text-primary-foreground block truncate text-xs font-bold">
                             {activeTeam}
                         </span>
                     </span>
@@ -32,7 +32,7 @@ export default function SidebarTeamList() {
                                 key={team}
                                 type="button"
                                 onClick={() => setActiveTeam(team)}
-                                className="text-foreground hover:bg-primary/5 flex h-9 w-full items-center gap-2.5 rounded-[7px] px-2 text-left text-[12px] font-semibold transition-colors"
+                                className="text-foreground hover:bg-primary/5 flex h-9 w-full items-center gap-2.5 rounded-[7px] px-2 text-left text-xs font-semibold transition-colors"
                             >
                                 <span className="flex-1">{team}</span>
                                 {activeTeam === team && (
@@ -43,7 +43,7 @@ export default function SidebarTeamList() {
 
                         <button
                             type="button"
-                            className="border-primary/10 text-foreground/60 hover:text-primary mt-1 flex h-9 w-full items-center gap-2.5 border-t px-1.5 pt-1 text-left text-[12px] font-medium transition-colors"
+                            className="border-primary/10 text-foreground/60 hover:text-primary mt-1 flex h-9 w-full items-center gap-2.5 border-t px-1.5 pt-1 text-left text-xs font-medium transition-colors"
                         >
                             <span className="border-foreground/30 grid h-6 w-6 place-items-center rounded-[6px] border border-dashed">
                                 <Plus className="h-3.5 w-3.5" />

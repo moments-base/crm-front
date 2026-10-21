@@ -8,6 +8,23 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Build policy
+
+- Do not run a production build by default.
+- Run a build only when it is necessary to validate the requested change or when the user explicitly asks for it.
+
+## Brand color policy
+
+- Always preserve and use the existing brand colors when responding to design modification requests.
+- Treat the following CSS custom properties as the source of truth for brand colors:
+
+```css
+--brand-deep: #224248;
+--brand-teal: #325e6a;
+--brand-cyan: #44a1a4;
+--brand-amber: #ff9a00;
+```
+
 ## Backend API documentation
 
 - The local backend exposes Swagger UI at `http://localhost:8080/swagger-ui/index.html`.

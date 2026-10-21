@@ -1,71 +1,89 @@
 "use client";
 
-import { CircleAlert, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { CircleAlert, MailPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import DashboardHeader from "../_components/DashboardHeader";
 import { useDashboard } from "../_context/DashboardContext";
-import FunnelSummary from "./_components/FunnelSummary";
 import GmailBulkPerformanceRanking from "./_components/GmailBulkPerformanceRanking";
 import PendingGmailReplies from "./_components/PendingGmailReplies";
 import TodayActionSummary from "./_components/TodayActionSummary";
+import WeeklyPerformanceOverview from "./_components/WeeklyPerformanceOverview";
 import { useHomeFunnels } from "./_hook/useHomeFunnels";
 import { useHomeGmailBulkPerformance } from "./_hook/useHomeGmailBulkPerformance";
 import { useManageHome } from "./_hook/useManageHome";
+import { useWeeklyPerformance } from "../analytics/_hook/useWeeklyPerformance";
 import { formatDashboardDate } from "./_lib/dashboardFormatters";
 
 export default function DashboardHomePage() {
   const { team } = useDashboard();
   const {
-    funnelCount,
     activeFunnels,
-    stageCounts,
     isLoading: areFunnelsLoading,
     hasError: hasFunnelsError,
   } = useHomeFunnels(team?.id);
   const { home, isLoading: isHomeLoading, error: homeError, loadHome } =
     useManageHome(team?.id);
   const {
-    rankings: gmailBulkPerformanceRankings,
-    isLoading: isGmailBulkPerformanceLoading,
-    hasError: hasGmailBulkPerformanceError,
+    performance,
+    isLoading: isPerformanceLoading,
+    error: performanceError,
+  } = useWeeklyPerformance(team?.id);
+  const {
+    rankings,
+    isLoading: areRankingsLoading,
+    hasError: hasRankingsError,
   } = useHomeGmailBulkPerformance(team?.id);
-  const isLoading = areFunnelsLoading;
+  const areMetricsLoading = isHomeLoading || areFunnelsLoading;
   const hasError = hasFunnelsError;
   const dateLabel = formatDashboardDate();
   return (
-    <main className="w-full pb-10">
+    <main className="w-full pb-12">
       <DashboardHeader
-        eyebrow={<><Sparkles className="h-3.5 w-3.5" />오늘의 비즈니스 브리핑</>}
-        title="오늘 할 일을 먼저 확인하세요."
-        description={<><span suppressHydrationWarning>{dateLabel}</span> · {team?.name ?? "팀"}의 답장과 고객 관계를 정리했어요.</>}
+        title="오늘 할 일"
+        description={<><span suppressHydrationWarning>{dateLabel}</span> · {team?.name ?? "팀"}에서 지금 확인할 업무를 모았어요.</>}
+        actions={
+          <Button asChild>
+            <Link href="/dashboard/customer/mail?compose=1"><MailPlus /> 새 이메일</Link>
+          </Button>
+        }
       />
 
-      {(hasError || homeError) && <div role="alert" className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"><CircleAlert className="h-4 w-4" />{homeError || "홈 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}</div>}
+      {(hasError || homeError || performanceError) && (
+        <Card role="alert" className="mb-5 border-red-200 bg-red-50 shadow-none">
+          <CardContent className="flex items-center gap-2 px-4 py-3 text-xs text-red-700">
+            <CircleAlert className="h-4 w-4 shrink-0" />
+            {homeError || performanceError || "홈 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
+          </CardContent>
+        </Card>
+      )}
 
       <TodayActionSummary
         home={home}
-        isLoading={isHomeLoading}
+        isLoading={areMetricsLoading}
         onRefresh={() => void loadHome()}
+        activeFunnels={activeFunnels}
       />
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
+      <div className="mt-5 grid items-stretch gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.45fr)]">
+        <WeeklyPerformanceOverview
+          performance={performance}
+          isLoading={isPerformanceLoading}
+          hasError={Boolean(performanceError)}
+        />
         <PendingGmailReplies
           replies={home.pendingReplies}
           isLoading={isHomeLoading}
           hasError={Boolean(homeError)}
         />
-        <GmailBulkPerformanceRanking
-          rankings={gmailBulkPerformanceRankings}
-          isLoading={isGmailBulkPerformanceLoading}
-          hasError={hasGmailBulkPerformanceError}
-        />
       </div>
 
       <div className="mt-5">
-        <FunnelSummary
-          funnelCount={funnelCount}
-          activeFunnels={activeFunnels}
-          stageCounts={stageCounts}
-          isLoading={isLoading}
+        <GmailBulkPerformanceRanking
+          rankings={rankings}
+          isLoading={areRankingsLoading}
+          hasError={hasRankingsError}
         />
       </div>
     </main>

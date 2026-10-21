@@ -115,7 +115,7 @@ function CustomersPageContent() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="고객 이름, 소속, 이메일 검색"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
             />
           </label>
         </div>
@@ -179,7 +179,7 @@ function CustomersPageContent() {
                               {customerName}
                             </h3>
                             {customer.affiliation && (
-                              <span className="mt-0.5 inline-block truncate rounded-md bg-sub/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary border border-sub/20 max-w-[160px]">
+                              <span className="mt-0.5 inline-block truncate rounded-md bg-sub/10 px-1.5 py-0.5 text-mini font-semibold text-primary border border-sub/20 max-w-[160px]">
                                 {customer.affiliation}
                               </span>
                             )}
@@ -187,7 +187,7 @@ function CustomersPageContent() {
                         </div>
 
                         <div className="flex items-center gap-1 text-xs text-slate-400 shrink-0">
-                          {customer.funnelStatus && <span className="rounded-full bg-brand-cyan/10 px-2 py-1 text-[10px] font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                          {customer.funnelStatus && <span className="rounded-full bg-brand-cyan/10 px-2 py-1 text-mini font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
                           <span className="hidden sm:inline">
                             {new Intl.DateTimeFormat("ko-KR", {
                               month: "short",
@@ -198,7 +198,7 @@ function CustomersPageContent() {
                       </div>
 
                       {(customer.email || customer.phoneNumber) && (
-                        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-600">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                           {customer.email && (
                             <span className="inline-flex items-center gap-1">
                               <Mail className="h-3 w-3 text-slate-400" />
@@ -220,8 +220,8 @@ function CustomersPageContent() {
 
               {/* Desktop / Tablet View: Wide Data Table */}
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full min-w-[760px] table-fixed text-left text-[13px]">
-                  <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-sub">
+                <table className="w-full min-w-[760px] table-fixed text-left text-xs">
+                  <thead className="border-b border-slate-100 bg-slate-50/70 text-mini font-bold uppercase tracking-wider text-sub">
                     <tr>
                       <th className="w-[24%] px-5 py-3.5">고객명</th>
                       <th className="w-[20%] py-3.5">소속 / 회사</th>
@@ -250,13 +250,13 @@ function CustomersPageContent() {
                                 <span className="block truncate font-bold text-primary">
                                   {customerName}
                                 </span>
-                                {customer.funnelStatus && <span className="mt-0.5 inline-block rounded-full bg-brand-cyan/10 px-1.5 py-0.5 text-[9px] font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                                {customer.funnelStatus && <span className="mt-0.5 inline-block rounded-full bg-brand-cyan/10 px-1.5 py-0.5 text-mini font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
                               </button>
                             </div>
                           </td>
                           <td className="pr-4">
                             {customer.affiliation ? (
-                              <span className="inline-block truncate rounded-lg bg-sub/10 px-2.5 py-1 text-[11px] font-semibold text-primary border border-sub/20 max-w-[180px]">
+                              <span className="inline-block truncate rounded-lg bg-sub/10 px-2.5 py-1 text-mini font-semibold text-primary border border-sub/20 max-w-[180px]">
                                 {customer.affiliation}
                               </span>
                             ) : (
@@ -265,7 +265,7 @@ function CustomersPageContent() {
                           </td>
                           <td className="pr-4">
                             {customer.email ? (
-                              <span className="inline-flex items-center gap-1.5 text-[12px] text-slate-600">
+                              <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
                                 <Mail className="h-3.5 w-3.5 text-slate-400" />
                                 <span className="truncate">{customer.email}</span>
                               </span>
@@ -275,7 +275,7 @@ function CustomersPageContent() {
                           </td>
                           <td className="pr-4">
                             {customer.phoneNumber ? (
-                              <span className="inline-flex items-center gap-1.5 text-[12px] text-slate-600">
+                              <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
                                 <Phone className="h-3.5 w-3.5 text-slate-400" />
                                 <span>{customer.phoneNumber}</span>
                               </span>

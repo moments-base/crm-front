@@ -112,7 +112,7 @@ export default function CustomerDetailPanel({
             <div className="flex h-full flex-col overflow-hidden">
               <header className="flex items-start justify-between border-b border-primary/10 px-6 py-5 sm:px-7 sm:py-6">
                 <div className="flex-1 mr-3">
-                  <p className="text-[10px] font-bold tracking-wider text-sub">CUSTOMER DETAILS</p>
+                  <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER DETAILS</p>
                   <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
                     <input
                       name="name"
@@ -138,8 +138,8 @@ export default function CustomerDetailPanel({
               <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-7 sm:py-7 space-y-6 sm:space-y-7">
                 <section aria-labelledby="relationship-stage-title" className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/5 p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <div><p className="flex items-center gap-1.5 text-[11px] font-bold text-brand-teal"><Workflow className="h-3.5 w-3.5" />현재 관계 단계</p><h3 id="relationship-stage-title" className="mt-1 text-sm font-extrabold text-brand-deep">고객과의 다음 행동을 정하세요</h3></div>
-                    {isStageSaving && <span className="text-[10px] font-semibold text-brand-teal/60">저장 중...</span>}
+                    <div><p className="flex items-center gap-1.5 text-mini font-bold text-brand-teal"><Workflow className="h-3.5 w-3.5" />현재 관계 단계</p><h3 id="relationship-stage-title" className="mt-1 text-sm font-extrabold text-brand-deep">고객과의 다음 행동을 정하세요</h3></div>
+                    {isStageSaving && <span className="text-mini font-semibold text-brand-teal/60">저장 중...</span>}
                   </div>
                   <select value={customer.funnelStatus ?? "TEMPORARY"} disabled={isStageSaving} onChange={(event) => void handleStageChange(event.target.value as CustomerFunnelApiStatus)} className="mt-3 h-10 w-full rounded-xl border border-brand-teal/15 bg-white px-3 text-xs font-bold text-brand-deep outline-none focus:border-brand-cyan disabled:opacity-50">
                     <option value="TEMPORARY">임시 · 아직 분류 전</option>
@@ -149,7 +149,7 @@ export default function CustomerDetailPanel({
                     <option value="LOYAL">계약 · 관계 전환 완료</option>
                     <option value="LOST">이탈 · 보류 또는 거절</option>
                   </select>
-                  {stageError && <p role="alert" className="mt-2 text-[11px] font-semibold text-red-600">{stageError}</p>}
+                  {stageError && <p role="alert" className="mt-2 text-mini font-semibold text-red-600">{stageError}</p>}
                 </section>
 
                 {/* Profile Avatar Card & AI Speech Bubble */}
@@ -181,7 +181,7 @@ export default function CustomerDetailPanel({
 
                     {!isSummaryOpen ? (
                       <div className="space-y-1.5">
-                        <p className="text-[13px] leading-relaxed text-slate-700 line-clamp-3">
+                        <p className="text-xs leading-relaxed text-slate-700 line-clamp-3">
                           {customer?.aiSummary?.aiSummary ||
                             "아직 작성된 요약이 없습니다. 메모를 등록하면 AI 분석이 생성됩니다."}
                         </p>
@@ -324,7 +324,7 @@ function FieldRow({ icon: Icon, label, name, defaultValue, type = "text" }: Fiel
         type={type}
         defaultValue={defaultValue}
         placeholder={`${label}을(를) 입력하세요`}
-        className="h-10.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
+        className="h-10.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
       />
     </label>
   );

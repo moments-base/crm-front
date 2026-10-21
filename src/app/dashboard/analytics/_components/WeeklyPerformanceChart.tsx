@@ -24,7 +24,7 @@ function formatWeek(value: string) {
     : new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric" }).format(date);
 }
 
-export default function WeeklyPerformanceChart({ weeks }: { weeks: WeeklyPerformanceItem[] }) {
+export default function WeeklyPerformanceChart({ weeks, variant = "line" }: { weeks: WeeklyPerformanceItem[]; variant?: "line" | "bar" }) {
   const [metric, setMetric] = useState<Metric>("sent");
   const currentMetric = METRICS.find((item) => item.id === metric) ?? METRICS[0];
   const values = weeks.map((week) => valueFor(week, metric));
@@ -56,7 +56,7 @@ export default function WeeklyPerformanceChart({ weeks }: { weeks: WeeklyPerform
     <div>
       <div role="tablist" aria-label="성과 지표 선택" className="inline-flex rounded-xl bg-slate-100 p-1">
         {METRICS.map((item) => (
-          <button key={item.id} type="button" role="tab" aria-selected={metric === item.id} onClick={() => setMetric(item.id)} className={`h-8 rounded-lg px-3 text-[11px] font-bold transition ${metric === item.id ? "bg-white text-brand-deep shadow-sm" : "text-brand-teal/60 hover:text-brand-deep"}`}>
+          <button key={item.id} type="button" role="tab" aria-selected={metric === item.id} onClick={() => setMetric(item.id)} className={`h-8 rounded-lg px-3 text-mini font-bold transition ${metric === item.id ? "bg-white text-brand-deep shadow-sm" : "text-brand-teal/60 hover:text-brand-deep"}`}>
             {item.label}
           </button>
         ))}
@@ -78,42 +78,50 @@ export default function WeeklyPerformanceChart({ weeks }: { weeks: WeeklyPerform
             />
           ))}
 
-          <svg
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full overflow-visible"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-          >
-            <polyline
-              points={linePoints}
-              fill="none"
-              stroke="var(--color-brand-teal)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
+          {variant === "line" && (
+            <svg
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full overflow-visible"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <polyline
+                points={linePoints}
+                fill="none"
+                stroke="var(--color-brand-teal)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          )}
 
           {points.map(({ week, value, x, y }) => (
             <div
               key={`${week.weekStart}-${metric}`}
               aria-hidden="true"
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${x}%`, top: `${y}%` }}
+              className={variant === "bar" ? "absolute bottom-0 w-12 -translate-x-1/2" : "absolute -translate-x-1/2 -translate-y-1/2"}
+              style={variant === "bar"
+                ? { left: `${x}%`, height: `${Math.max((value / maxValue) * 76, value ? 3 : 0)}%` }
+                : { left: `${x}%`, top: `${y}%` }}
             >
-              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-black text-brand-deep">
+              <span className={variant === "bar" ? "absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap text-xs font-black text-brand-deep" : "absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-black text-brand-deep"}>
                 {value.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}
                 {currentMetric.suffix}
               </span>
-              <span className="block h-3.5 w-3.5 rounded-full border-[3px] border-white bg-brand-cyan shadow-[0_0_0_2px_var(--color-brand-teal)]" />
+              {variant === "bar" ? (
+                <span className="block h-full w-full rounded-t-md bg-brand-teal/85 transition-[height]" />
+              ) : (
+                <span className="block h-3.5 w-3.5 rounded-full border-[3px] border-white bg-brand-cyan shadow-[0_0_0_2px_var(--color-brand-teal)]" />
+              )}
             </div>
           ))}
         </div>
 
         <div className="grid" style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
           {weeks.map((week) => (
-            <span key={week.weekStart} className="mt-3 truncate text-center text-[10px] font-semibold text-brand-teal/60">
+            <span key={week.weekStart} className="mt-3 truncate text-center text-mini font-semibold text-brand-teal/60">
               {formatWeek(week.weekStart)} 주
             </span>
           ))}

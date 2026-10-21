@@ -40,7 +40,7 @@ export default function AnalyticsPage() {
       <section className="rounded-2xl border border-brand-teal/15 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.05)] sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div><h2 className="text-sm font-extrabold text-brand-deep">최근 4주 성과</h2><p className="mt-1 text-xs text-brand-teal/60">주차별 발송 수, 열람률, 답장률을 전환해 비교합니다.</p></div>
-          <span className="w-fit rounded-full bg-brand-cyan/10 px-3 py-1 text-[10px] font-bold text-brand-teal">월요일–일요일</span>
+          <span className="w-fit rounded-full bg-brand-cyan/10 px-3 py-1 text-mini font-bold text-brand-teal">월요일–일요일</span>
         </div>
         <div className="mt-6">{isLoading ? <div className="h-72 animate-pulse rounded-2xl bg-slate-100" /> : <WeeklyPerformanceChart weeks={performance.weeks} />}</div>
       </section>
@@ -65,5 +65,5 @@ export default function AnalyticsPage() {
 }
 
 function Summary({ label, value, change }: { label: string; value: string; change: string }) {
-  return <div className="rounded-2xl border border-brand-teal/10 bg-white p-4 shadow-[0_4px_18px_rgba(34,66,72,0.035)]"><p className="text-[11px] font-semibold text-brand-teal/60">{label}</p><p className="mt-1 text-2xl font-black text-brand-deep">{value}</p><p className="mt-2 text-[10px] font-semibold text-brand-teal/55">지난주 대비 {change}</p></div>;
+  return <div className="rounded-2xl border border-brand-teal/10 bg-white p-4 shadow-[0_4px_18px_rgba(34,66,72,0.035)]"><p className="text-mini font-semibold text-brand-teal/60">{label}</p><p className="mt-1 text-2xl font-black text-brand-deep">{value}</p><p className="mt-2 text-mini font-semibold text-brand-teal/55">지난주 대비 {change}</p></div>;
 }

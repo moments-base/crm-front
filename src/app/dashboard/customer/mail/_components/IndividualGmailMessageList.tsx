@@ -127,12 +127,12 @@ export default function IndividualGmailMessageList({
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
                       <span className="truncate text-xs font-bold text-brand-deep">{message.subject || "제목 없음"}</span>
-                      {hasReply && <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">답장 있음</span>}
+                      {hasReply && <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-mini font-bold text-amber-700">답장 있음</span>}
                     </span>
                     <span className="mt-1 block truncate text-xs text-slate-500">{getRecipientSummary(message)}<span className="mx-1.5 text-slate-300">·</span>{getBodyPreview(message.body, message.html)}</span>
                   </span>
                   <span className="flex items-center justify-between gap-3 sm:justify-end">
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}><Eye className="h-3 w-3" />{message.opened ? `${message.openCount}회 열람` : "미열람"}</span>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-mini font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}><Eye className="h-3 w-3" />{message.opened ? `${message.openCount}회 열람` : "미열람"}</span>
                     <time className="text-xs text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
                     <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform ${expanded ? "rotate-180" : ""}`} />
                   </span>

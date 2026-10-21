@@ -27,7 +27,7 @@ export default function OpenSidebar({
           className="flex items-center gap-2.5 group"
         >
           <div className="flex items-center gap-1.5">
-            <h2 className="font-sans text-[18px] font-extrabold tracking-tight text-primary">
+            <h2 className="font-sans text-base font-extrabold tracking-tight text-primary">
               MomentsBase
             </h2>
           </div>
@@ -62,10 +62,10 @@ export default function OpenSidebar({
           <section key={group.label || "personal"}>
             {group.label && (
               <div className="mb-1.5 flex items-center justify-between px-2">
-                <p className="text-[11px] font-bold tracking-wider uppercase text-sub">
+                <p className="text-mini font-bold tracking-wider uppercase text-sub">
                   {group.label}
                 </p>
-                <span className="text-[10px] text-slate-300">−</span>
+                <span className="text-mini text-slate-300">−</span>
               </div>
             )}
             <nav className="space-y-1">
@@ -78,7 +78,7 @@ export default function OpenSidebar({
                     key={`${group.label}-${item.label}`}
                     href={item.href}
                     onClick={closeMobileSidebar}
-                    className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-[13px] font-semibold transition-all ${active
+                    className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-xs font-semibold transition-all ${active
                       ? "bg-primary text-white shadow-xs font-bold"
                       : "text-slate-600 hover:bg-slate-100/80 hover:text-primary"
                       }`}
