@@ -5,16 +5,16 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { ManageWeeklyPerformanceResponse } from "@/types/mail";
+import type { ManageDailyPerformanceResponse } from "@/types/mail";
 
 type WeeklyPerformanceOverviewProps = {
-  performance: ManageWeeklyPerformanceResponse;
+  performance: ManageDailyPerformanceResponse;
   isLoading: boolean;
   hasError: boolean;
 };
 
 function formatRange(from: string, to: string) {
-  if (!from || !to) return "최근 4주";
+  if (!from || !to) return "최근 14일";
   const formatter = new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric" });
   const start = new Date(`${from}T00:00:00`);
   const end = new Date(`${to}T00:00:00`);
@@ -33,8 +33,8 @@ export default function WeeklyPerformanceOverview({ performance, isLoading, hasE
             <BarChart3 className="size-4" />
           </span>
           <div>
-            <CardTitle>주간 영업 성과</CardTitle>
-            <CardDescription className="mt-1">발송 수, 열람률, 답장률의 최근 변화를 비교하세요.</CardDescription>
+            <CardTitle>최근 14일 영업 성과</CardTitle>
+            <CardDescription className="mt-1">발송 수, 열람률, 답장률의 일별 변화를 비교하세요.</CardDescription>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
@@ -55,7 +55,7 @@ export default function WeeklyPerformanceOverview({ performance, isLoading, hasE
             </div>
           </div>
         ) : (
-          <WeeklyPerformanceChart weeks={performance.weeks} variant="line" />
+          <WeeklyPerformanceChart days={performance.days} />
         )}
       </CardContent>
     </Card>

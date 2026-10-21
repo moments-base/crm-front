@@ -8,7 +8,7 @@ import WeeklyPerformanceChart from "./_components/WeeklyPerformanceChart";
 import { useWeeklyPerformance } from "./_hook/useWeeklyPerformance";
 
 function formatRange(from: string, to: string) {
-  if (!from || !to) return "최근 4주";
+  if (!from || !to) return "최근 14일";
   const formatter = new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric" });
   const start = new Date(`${from}T00:00:00`);
   const end = new Date(`${to}T00:00:00`);
@@ -20,8 +20,8 @@ function formatRange(from: string, to: string) {
 export default function AnalyticsPage() {
   const { team } = useDashboard();
   const { performance, isLoading, error, loadPerformance } = useWeeklyPerformance(team?.id);
-  const latest = performance.weeks.at(-1);
-  const previous = performance.weeks.at(-2);
+  const latest = performance.days.at(-1);
+  const previous = performance.days.at(-2);
   const sentChange = latest && previous ? latest.totalSentCount - previous.totalSentCount : null;
   const openChange = latest && previous ? latest.openRate - previous.openRate : null;
   const replyChange = latest && previous ? latest.replyRate - previous.replyRate : null;
@@ -29,7 +29,7 @@ export default function AnalyticsPage() {
   return (
     <main className="w-full pb-10">
       <DashboardHeader
-        eyebrow={<><BarChart3 className="h-3.5 w-3.5" />주간 성과</>}
+        eyebrow={<><BarChart3 className="h-3.5 w-3.5" />일별 성과</>}
         title="영업 방식의 변화를 확인하세요."
         description={`${formatRange(performance.from, performance.to)} · 발송 코호트 기준 · ${performance.timezone || "Asia/Seoul"}`}
         actions={<button type="button" onClick={() => void loadPerformance()} disabled={isLoading} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-brand-teal/15 bg-white px-3.5 text-xs font-bold text-brand-teal shadow-2xs hover:bg-brand-cyan/5 disabled:opacity-40"><RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />새로고침</button>}
@@ -39,10 +39,10 @@ export default function AnalyticsPage() {
 
       <section className="rounded-2xl border border-brand-teal/15 bg-white p-5 shadow-[0_4px_20px_rgba(34,66,72,0.05)] sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-          <div><h2 className="text-sm font-extrabold text-brand-deep">최근 4주 성과</h2><p className="mt-1 text-xs text-brand-teal/60">주차별 발송 수, 열람률, 답장률을 전환해 비교합니다.</p></div>
+          <div><h2 className="text-sm font-extrabold text-brand-deep">최근 14일 성과</h2><p className="mt-1 text-xs text-brand-teal/60">최근 14일의 발송 수, 열람률, 답장률을 함께 비교합니다.</p></div>
           <span className="w-fit rounded-full bg-brand-cyan/10 px-3 py-1 text-mini font-bold text-brand-teal">월요일–일요일</span>
         </div>
-        <div className="mt-6">{isLoading ? <div className="h-72 animate-pulse rounded-2xl bg-slate-100" /> : <WeeklyPerformanceChart weeks={performance.weeks} />}</div>
+        <div className="mt-6">{isLoading ? <div className="h-72 animate-pulse rounded-2xl bg-slate-100" /> : <WeeklyPerformanceChart days={performance.days} />}</div>
       </section>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3">

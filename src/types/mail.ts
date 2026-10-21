@@ -128,9 +128,8 @@ export interface ManageHomeResponse {
   pendingReplies: GmailPendingReplyResponse[];
 }
 
-export interface WeeklyPerformanceItem {
-  weekStart: string;
-  weekEnd: string;
+export interface DailyPerformanceItem {
+  date: string;
   totalSentCount: number;
   openedCount: number;
   repliedCount: number;
@@ -138,12 +137,12 @@ export interface WeeklyPerformanceItem {
   replyRate: number;
 }
 
-export interface ManageWeeklyPerformanceResponse {
+export interface ManageDailyPerformanceResponse {
   timezone: string;
   cohortType: string;
   from: string;
   to: string;
-  weeks: WeeklyPerformanceItem[];
+  days: DailyPerformanceItem[];
 }
 
 export interface GmailBulkPerformanceResponse {
