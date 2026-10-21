@@ -22,5 +22,6 @@ export function useHomeGmailPendingReplies(teamId?: string) {
     pendingReplies,
     isLoading: resource.isLoading,
     hasError: resource.error,
+    reload: resource.load,
   };
 }

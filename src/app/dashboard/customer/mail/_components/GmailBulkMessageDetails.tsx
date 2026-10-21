@@ -109,7 +109,7 @@ export default function GmailBulkMessageDetails({
 
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         <SummaryCard icon={Users} label="전체 발송" value={`${messages.length}명`} />
-        <SummaryCard icon={Eye} label="열람" value={`${openedCount}명 · ${openRate}%`} tone="emerald" />
+        <SummaryCard icon={Eye} label="열람 추정" value={`${openedCount}명 · ${openRate}%`} tone="emerald" />
         <SummaryCard icon={MessageCircleReply} label="답장" value={`${replyCount}명`} tone="amber" />
       </div>
 

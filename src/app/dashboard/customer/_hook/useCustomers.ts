@@ -9,6 +9,7 @@ export function useCustomers() {
   const [customers, setCustomers] = useState<CustomerListResponse[]>([]);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
   const { team, isTeamsLoading } = useDashboard();
 
   const loadCustomers = useCallback(async () => {
@@ -22,6 +23,7 @@ export function useCustomers() {
       return;
     }
     setIsLoading(true);
+    setError("");
 
     try {
       const response = await apiCaller.get<CustomerListResponse[]>(
@@ -30,6 +32,7 @@ export function useCustomers() {
       setCustomers(response);
     } catch {
       setCustomers([]);
+      setError("고객 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
       setIsLoading(false);
     }
@@ -61,5 +64,6 @@ export function useCustomers() {
     loadCustomers,
     team,
     isTeamsLoading,
+    error,
   };
 }

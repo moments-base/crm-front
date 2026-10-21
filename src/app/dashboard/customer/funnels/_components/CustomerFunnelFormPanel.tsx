@@ -135,11 +135,11 @@ export default function CustomerFunnelFormPanel({
                 onChange={(event) => setStatus(event.target.value as CustomerFunnelStatus)}
                 className={INPUT_CLASS}
               >
-                <option value="POTENTIAL">신규 · 잠재 고객</option>
-                <option value="INTERESTED">관심 고객</option>
-                <option value="ACTIVE">활성 고객</option>
-                <option value="LOYAL">충성 고객</option>
-                <option value="LOST">이탈 고객</option>
+                <option value="POTENTIAL">연락 · 첫 접점 생성</option>
+                <option value="INTERESTED">답장 · 고객 반응 확인</option>
+                <option value="ACTIVE">검토 · 도입 논의 진행</option>
+                <option value="LOYAL">계약 · 관계 전환 완료</option>
+                <option value="LOST">이탈 · 보류 또는 거절</option>
               </select>
             </Field>
 

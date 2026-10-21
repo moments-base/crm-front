@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   Filter,
   LayoutDashboard,
   Mail,
@@ -23,9 +24,19 @@ export const SidebarItems: Array<SidebarItemType> = [
     label: "",
     items: [
       {
-        label: "홈",
+        label: "오늘 할 일",
         icon: LayoutDashboard,
         href: "/dashboard/home"
+      },
+      {
+        label: "이메일",
+        icon: Mail,
+        href: "/dashboard/customer/mail"
+      },
+      {
+        label: "성과 분석",
+        icon: BarChart3,
+        href: "/dashboard/analytics"
       },
     ],
   },
@@ -38,12 +49,7 @@ export const SidebarItems: Array<SidebarItemType> = [
         href: "/dashboard/customer"
       },
       {
-        label: "이메일 관리",
-        icon: Mail,
-        href: "/dashboard/customer/mail"
-      },
-      {
-        label: "고객 퍼널",
+        label: "관계 단계",
         icon: Filter,
         href: "/dashboard/customer/funnels"
       },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, MailWarning } from "lucide-react";
+import { ArrowUpRight, MailWarning } from "lucide-react";
 import type { GmailPendingReplyResponse } from "@/types/mail";
 import { getCustomerAvatarClass } from "../../_lib/customerPresentation";
 
@@ -20,6 +20,13 @@ function getSenderLabel(senderEmail: string) {
   return senderEmail.split("@", 1)[0]?.trim() || "보낸 사람 없음";
 }
 
+function getBodyPreview(body: string, html: boolean) {
+  const plain = html
+    ? body.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ")
+    : body;
+  return plain.replace(/\s+/g, " ").trim() || "내용 미리보기가 없습니다.";
+}
+
 function formatReceivedAt(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : receivedAtFormatter.format(date);
@@ -36,14 +43,14 @@ export default function PendingGmailReplies({
         <div>
           <h2 className="flex items-center gap-2 text-sm font-bold text-brand-deep">
             <MailWarning className="h-4 w-4 text-brand-cyan" />
-            답장이 필요한 메일
+            답장 대기 중인 고객
           </h2>
           <p className="mt-1 text-[11px] text-brand-teal/60">
-            최근 도착한 Gmail 답장을 확인해 보세요.
+            고객의 마지막 답장과 요청을 확인하고 바로 이어서 답장하세요.
           </p>
         </div>
         <Link
-          href="/dashboard/customer/mail?view=individual"
+          href="/dashboard/customer/mail?view=pending"
           className="shrink-0 text-[11px] font-semibold text-brand-teal hover:text-brand-deep"
         >
           전체 보기
@@ -67,13 +74,14 @@ export default function PendingGmailReplies({
       ) : replies.length ? (
         <ul className="space-y-1">
           {replies.map((reply) => {
-            const senderLabel = getSenderLabel(reply.senderEmail);
+            const senderLabel = reply.customerName?.trim() || getSenderLabel(reply.senderEmail);
+            const preview = getBodyPreview(reply.body, reply.html);
 
             return (
               <li key={reply.messageId}>
                 <Link
-                  href={`/dashboard/customer/mail?view=individual&messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
-                  className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-brand-cyan/5"
+                  href={`/dashboard/customer/mail?view=pending&messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
+                  className="group grid gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-brand-cyan/15 hover:bg-brand-cyan/5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
                 >
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-extrabold ${getCustomerAvatarClass(senderLabel)}`}>
                     {senderLabel.slice(0, 1).toUpperCase()}
@@ -82,18 +90,21 @@ export default function PendingGmailReplies({
                     <span className="block truncate text-xs font-bold text-brand-deep">
                       {senderLabel}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] text-brand-teal/60">
-                      {reply.senderEmail}
+                    <span className="mt-0.5 block truncate text-[11px] font-medium text-brand-teal/65">
+                      {reply.customerAffiliation || reply.senderEmail}
                     </span>
                     <span className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-brand-teal/50">
-                      <span className="truncate">{reply.subject || "제목 없음"}</span>
+                      <span className="truncate font-semibold">{reply.subject || "제목 없음"}</span>
                       <span aria-hidden="true">·</span>
                       <time className="shrink-0" dateTime={reply.receivedAt}>
                         {formatReceivedAt(reply.receivedAt)}
                       </time>
                     </span>
+                    <span className="mt-1 block truncate text-[11px] text-slate-500">{preview}</span>
                   </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-brand-teal/30 group-hover:text-brand-deep" />
+                  <span className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-brand-deep px-3 text-[11px] font-bold text-white transition group-hover:bg-brand-teal">
+                    답장하기 <ArrowUpRight className="h-3 w-3" />
+                  </span>
                 </Link>
               </li>
             );
@@ -103,9 +114,9 @@ export default function PendingGmailReplies({
         <div className="rounded-xl bg-slate-50 px-4 py-8 text-center">
           <MailWarning className="mx-auto h-5 w-5 text-brand-teal/40" />
           <p className="mt-2 text-xs font-semibold text-brand-teal/65">
-            지금은 답장이 필요한 메일이 없어요.
+            현재 답장할 이메일이 없어요.
           </p>
-          <p className="mt-1 text-[11px] text-brand-teal/50">새 답장이 도착하면 여기에 표시됩니다.</p>
+          <p className="mt-1 text-[11px] text-brand-teal/50">새 답장이 도착하면 고객과 대화가 여기에 표시됩니다.</p>
         </div>
       )}
     </section>

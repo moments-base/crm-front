@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Mail,
   Phone,
@@ -8,16 +9,35 @@ import {
   Search,
   UserRound,
   Users,
+  CircleAlert,
+  RefreshCw,
 } from "lucide-react";
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
+import CustomerDetailPanel from "./_components/CustomerDetailPanel";
 import DashboardHeader from "../_components/DashboardHeader";
 import {
   getCustomerAvatarClass,
   getCustomerDisplayName,
 } from "../_lib/customerPresentation";
 
+const STAGE_LABELS: Record<string, string> = {
+  TEMPORARY: "임시",
+  POTENTIAL: "연락",
+  INTERESTED: "답장",
+  ACTIVE: "검토",
+  LOYAL: "계약",
+  LOST: "이탈",
+};
+
 export default function CustomersPage() {
+  return <Suspense fallback={null}><CustomersPageContent /></Suspense>;
+}
+
+function CustomersPageContent() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [openCreateForm, setOpenCreateForm] = useState<boolean>(false);
   const autoOpenedTeamIdRef = useRef<string | null>(null);
 
@@ -29,17 +49,30 @@ export default function CustomersPage() {
     isLoading,
     loadCustomers,
     team,
+    error,
   } = useCustomers();
+  const selectedCustomerId = searchParams.get("customerId");
+  const openCustomer = useCallback((customerId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("customerId", customerId);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  }, [pathname, router, searchParams]);
+  const closeCustomer = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("customerId");
+    const queryString = params.toString();
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
+  }, [pathname, router, searchParams]);
 
   // 고객이 한 명도 존재하지 않을 때 자동으로 고객 등록 팝업 띄우기
   useEffect(() => {
-    if (!isLoading && team && customers.length === 0) {
+    if (!isLoading && !error && team && customers.length === 0) {
       if (autoOpenedTeamIdRef.current !== team.id) {
         autoOpenedTeamIdRef.current = team.id;
         setOpenCreateForm(true);
       }
     }
-  }, [isLoading, team, customers.length]);
+  }, [error, isLoading, team, customers.length]);
 
   return (
     <div className="min-h-screen">
@@ -59,6 +92,13 @@ export default function CustomersPage() {
             </button>
           </div>}
         />
+
+        {error && (
+          <div role="alert" className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+            <span className="flex items-center gap-2"><CircleAlert className="h-4 w-4 shrink-0" />{error}</span>
+            <button type="button" onClick={() => void loadCustomers()} className="inline-flex shrink-0 items-center gap-1.5 font-bold"><RefreshCw className="h-3.5 w-3.5" />다시 시도</button>
+          </div>
+        )}
 
         {/* Search Filter Bar */}
         <div className="mb-4 flex flex-col items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-3">
@@ -82,7 +122,13 @@ export default function CustomersPage() {
 
         {/* Customer Content Section */}
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
-          {customers.length === 0 && !isLoading ? (
+          {isLoading ? (
+            <div aria-busy="true" aria-label="고객 목록 불러오는 중" className="space-y-px bg-slate-100">
+              {[0, 1, 2, 3].map((item) => <div key={item} className="h-16 animate-pulse bg-white p-4"><div className="h-8 rounded-xl bg-slate-100" /></div>)}
+            </div>
+          ) : error ? (
+            <div className="grid min-h-48 place-items-center px-6 text-center text-xs text-slate-400">목록을 다시 불러오면 고객 정보가 표시됩니다.</div>
+          ) : customers.length === 0 ? (
             <div className="px-6 py-14 text-center sm:py-20">
               <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-sub/10 text-sub shadow-2xs">
                 <UserRound className="h-6 w-6" />
@@ -115,9 +161,11 @@ export default function CustomersPage() {
                   const customerName = getCustomerDisplayName(customer.name);
                   const avatarColor = getCustomerAvatarClass(customerName);
                   return (
-                    <article
+                    <button
+                      type="button"
                       key={customer.id}
-                      className="p-4"
+                      onClick={() => openCustomer(customer.id)}
+                      className="w-full p-4 text-left transition-colors hover:bg-brand-cyan/5 focus-visible:bg-brand-cyan/5 focus-visible:outline-none"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -139,7 +187,8 @@ export default function CustomersPage() {
                         </div>
 
                         <div className="flex items-center gap-1 text-xs text-slate-400 shrink-0">
-                          <span>
+                          {customer.funnelStatus && <span className="rounded-full bg-brand-cyan/10 px-2 py-1 text-[10px] font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                          <span className="hidden sm:inline">
                             {new Intl.DateTimeFormat("ko-KR", {
                               month: "short",
                               day: "numeric",
@@ -164,7 +213,7 @@ export default function CustomersPage() {
                           )}
                         </div>
                       )}
-                    </article>
+                    </button>
                   );
                 })}
               </div>
@@ -197,11 +246,12 @@ export default function CustomersPage() {
                               >
                                 {customerName.slice(0, 1)}
                               </span>
-                              <div className="min-w-0 flex-1">
-                                <span className="truncate font-bold text-primary">
+                              <button type="button" onClick={() => openCustomer(customer.id)} className="min-w-0 flex-1 text-left hover:text-brand-teal focus-visible:rounded focus-visible:outline-2 focus-visible:outline-brand-cyan">
+                                <span className="block truncate font-bold text-primary">
                                   {customerName}
                                 </span>
-                              </div>
+                                {customer.funnelStatus && <span className="mt-0.5 inline-block rounded-full bg-brand-cyan/10 px-1.5 py-0.5 text-[9px] font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                              </button>
                             </div>
                           </td>
                           <td className="pr-4">
@@ -258,6 +308,15 @@ export default function CustomersPage() {
         <CreateCustomerForm
           setOpenCreateForm={setOpenCreateForm}
           reload={loadCustomers}
+        />
+      )}
+
+      {selectedCustomerId && (
+        <CustomerDetailPanel
+          key={selectedCustomerId}
+          customerId={selectedCustomerId}
+          onClose={closeCustomer}
+          onUpdated={loadCustomers}
         />
       )}
 

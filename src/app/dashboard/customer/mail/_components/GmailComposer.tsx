@@ -15,6 +15,7 @@ import { useDashboard } from "../../../_context/DashboardContext";
 interface GmailComposerProps {
   senderEmail: string | null;
   onSent?: () => void;
+  openOnMount?: boolean;
 }
 
 const EMPTY_FORM: GmailComposerFormValue = {
@@ -43,7 +44,7 @@ function findInvalidAddress(fields: string[][]) {
   return fields.flat().find((address) => !EMAIL_PATTERN.test(address));
 }
 
-export default function GmailComposer({ senderEmail, onSent }: GmailComposerProps) {
+export default function GmailComposer({ senderEmail, onSent, openOnMount = false }: GmailComposerProps) {
   const { team } = useDashboard();
   const [form, setForm] = useState<GmailComposerFormValue>(EMPTY_FORM);
   const [isOpen, setIsOpen] = useState(false);
@@ -53,6 +54,16 @@ export default function GmailComposer({ senderEmail, onSent }: GmailComposerProp
   const isSendingRef = useRef(isSending);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const openedFromRouteRef = useRef(false);
+
+  useEffect(() => {
+    if (!openOnMount || openedFromRouteRef.current) return;
+    openedFromRouteRef.current = true;
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    setForm(EMPTY_FORM);
+    setIsOpen(true);
+  }, [openOnMount]);
 
   useEffect(() => {
     isSendingRef.current = isSending;

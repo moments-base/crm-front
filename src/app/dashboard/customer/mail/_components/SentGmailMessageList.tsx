@@ -11,10 +11,12 @@ import {
   Send,
   UserRound,
   UsersRound,
+  MessageCircleReply,
 } from "lucide-react";
 import { useGmailBulkMessages } from "../_hook/useGmailBulkMessages";
 import GmailBulkMessageDetails from "./GmailBulkMessageDetails";
 import IndividualGmailMessageList from "./IndividualGmailMessageList";
+import PendingGmailReplyList from "./PendingGmailReplyList";
 
 interface SentGmailMessageListProps {
   refreshKey?: number;
@@ -41,7 +43,7 @@ function formatDate(value: string) {
   return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
 }
 
-export type MessageHistoryView = "individual" | "bulk";
+export type MessageHistoryView = "pending" | "individual" | "bulk";
 
 export default function SentGmailMessageList({
   refreshKey = 0,
@@ -59,25 +61,37 @@ export default function SentGmailMessageList({
       <nav
         role="tablist"
         aria-label="이메일 발송 내역 구분"
-        className="mt-5 grid rounded-2xl border border-brand-teal/15 bg-white p-1.5 shadow-[0_4px_20px_rgba(34,66,72,0.05)] sm:w-fit sm:grid-cols-2"
+        className="mt-5 grid rounded-2xl border border-brand-teal/15 bg-white p-1.5 shadow-[0_4px_20px_rgba(34,66,72,0.05)] sm:w-fit sm:grid-cols-3"
       >
+        <HistoryTab
+          active={view === "pending"}
+          icon={MessageCircleReply}
+          label="답장 필요"
+          description="지금 처리할 대화"
+          onClick={() => onViewChange("pending")}
+        />
         <HistoryTab
           active={view === "individual"}
           icon={UserRound}
-          label="개인 발송"
-          description="한 명에게 보낸 메일"
+          label="개별 대화"
+          description="수신·발신 스레드"
           onClick={() => onViewChange("individual")}
         />
         <HistoryTab
           active={view === "bulk"}
           icon={UsersRound}
-          label="묶음 발송"
-          description="여러 명에게 보낸 캠페인"
+          label="캠페인"
+          description="일괄 발송과 성과"
           onClick={() => onViewChange("bulk")}
         />
       </nav>
 
-      {view === "individual" ? (
+      {view === "pending" ? (
+        <PendingGmailReplyList
+          expandedMessageId={expandedIndividualMessageId}
+          onToggleMessage={onToggleIndividualMessage}
+        />
+      ) : view === "individual" ? (
         <IndividualGmailMessageList
           refreshKey={refreshKey}
           expandedMessageId={expandedIndividualMessageId}
@@ -170,7 +184,7 @@ function GmailBulkMessageList({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-brand-deep">묶음 발송 내역</h2>
+              <h2 className="text-sm font-bold text-brand-deep">캠페인 발송 내역</h2>
               {!isLoading && !error && (
                 <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500">
                   {bulkMessages.length}
@@ -178,7 +192,7 @@ function GmailBulkMessageList({
               )}
             </div>
             <p className="mt-0.5 truncate text-xs text-brand-teal/60">
-              발송 묶음별 결과와 수신자별 열람·답장 상태를 확인합니다.
+              캠페인별 결과와 수신자별 열람 추정치·답장 상태를 확인합니다.
             </p>
           </div>
         </div>
@@ -219,7 +233,7 @@ function GmailBulkMessageList({
               <Inbox className="h-5 w-5" />
             </span>
             <p className="mt-3 text-sm font-bold text-brand-deep">아직 발송 내역이 없어요</p>
-            <p className="mt-1 text-xs text-brand-teal/55">메일을 보내면 발송 묶음이 여기에 표시됩니다.</p>
+            <p className="mt-1 text-xs text-brand-teal/55">일괄 메일을 보내면 캠페인이 여기에 표시됩니다.</p>
           </div>
         </div>
       ) : (
@@ -240,7 +254,7 @@ function GmailBulkMessageList({
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-cyan/10 px-2 py-0.5 text-[10px] font-bold text-brand-teal">
                         <Send className="h-3 w-3" />
-                        일괄 발송
+                        캠페인
                       </span>
                       <span className="truncate text-xs font-bold text-brand-deep">
                         {bulkMessage.title || "제목 없음"}

@@ -128,8 +128,8 @@ function CustomerFunnelsPageContent() {
       <main className="w-full">
         <DashboardHeader
           eyebrow={<><TrendingUp className="h-3.5 w-3.5" />영업 파이프라인</>}
-          title="고객 퍼널을 단계별로 관리하세요."
-          description="고객 관계의 진행 상태와 우선순위를 확인하고 다음 행동을 계획하세요."
+          title="고객 관계를 다음 단계로 이어가세요."
+          description="연락, 답장, 검토, 계약의 흐름으로 진행 상태와 다음 행동을 확인하세요."
           actions={<div className="flex items-center gap-2">
             <button
               type="button"
@@ -151,7 +151,7 @@ function CustomerFunnelsPageContent() {
               className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" />
-              고객 퍼널 추가
+              관계 단계 추가
             </button>
           </div>}
         />
