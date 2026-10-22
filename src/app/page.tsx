@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import { LandingHero } from "./_components/landing/LandingHero";
 import { LandingPhilosophy } from "./_components/landing/LandingPhilosophy";
-import { LandingManifesto } from "./_components/landing/LandingManifesto";
 import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingComparison } from "./_components/landing/LandingComparison";
 import { LandingCta } from "./_components/landing/LandingCta";
 
-const title = "고객과 비즈니스를 이해하는 고객 관리 | MomentsBase";
+const title = "이메일 영업의 답장과 고객 관리를 한곳에서 | MomentsBase";
 const description =
-  "고객의 기록과 목소리를 하나의 맥락으로 정리해 고객을 이해하고, 다음 행동과 비즈니스의 방향을 선명하게 만드는 간편한 고객 관리 서비스입니다.";
+  "Gmail과 연결해 영업 이메일 발송, 답장 확인, 고객별 영업 단계와 퍼널을 한곳에서 관리하세요.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   keywords: [
-    "고객관리프로그램",
-    "무료 고객관리",
-    "영업관리프로그램",
-    "고객관리노트",
-    "간편한 고객관리",
+    "이메일 영업 관리",
+    "Gmail CRM",
+    "답장 관리",
+    "영업 퍼널",
+    "소규모 영업팀",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "고객을 기억하고 다음 행동을 추천하는 MomentsBase 고객 관리 서비스",
+        alt: "이메일 이후의 영업 진행을 관리하는 MomentsBase",
       },
     ],
   },
@@ -55,12 +54,12 @@ const homepageJsonLd = {
       url: "https://momentsbase.com",
       logo: "https://momentsbase.com/icon.png",
       description:
-        "고객의 기록을 바탕으로 고객과 비즈니스의 방향을 이해하도록 돕는 고객 관리 서비스",
+        "Gmail과 연결해 이메일 이후의 영업 진행을 관리하도록 돕는 서비스",
       knowsAbout: [
-        "고객관리",
-        "고객관계관리",
+        "이메일 영업 관리",
+        "답장 관리",
         "영업 파이프라인",
-        "고객 퍼널",
+        "Gmail CRM",
       ],
     },
     {
@@ -92,9 +91,9 @@ const homepageJsonLd = {
         priceCurrency: "KRW",
       },
       featureList: [
-        "고객 기록 자동 요약",
-        "다음 영업 행동 추천",
-        "고객 퍼널 및 영업 파이프라인 관리",
+        "Gmail 연동 이메일 발송",
+        "영업 이메일 답장 확인",
+        "고객별 영업 단계와 퍼널 관리",
       ],
     },
   ],
@@ -114,7 +113,6 @@ export default function LandingPage() {
       />
       <LandingHero />
       <LandingPhilosophy />
-      <LandingManifesto />
       <LandingFeatures />
       <LandingComparison />
       <LandingCta />

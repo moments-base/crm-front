@@ -31,7 +31,7 @@ export const SidebarItems: Array<SidebarItemType> = [
       {
         label: "이메일",
         icon: Mail,
-        href: "/dashboard/customer/mail"
+        href: "/dashboard/mail/pending"
       },
       {
         label: "성과 분석",

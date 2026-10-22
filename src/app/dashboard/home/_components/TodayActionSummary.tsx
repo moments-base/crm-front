@@ -21,7 +21,7 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading }: T
           unit="건"
           icon={Mail}
           isLoading={isLoading}
-          href="/dashboard/customer/mail?view=pending"
+          href="/dashboard/mail/pending"
           accent="deep"
         />
         <MetricCard

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { CircleAlert, Inbox, LoaderCircle, RefreshCw } from "lucide-react";
+import { ChevronRight, CircleAlert, Inbox, LoaderCircle, RefreshCw } from "lucide-react";
 import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
 import { getCustomerAvatarClass } from "@/app/dashboard/_lib/customerPresentation";
 import { useHomeGmailPendingReplies } from "@/app/dashboard/home/_hook/useHomeGmailPendingReplies";
-import GmailConversationPanel from "./GmailConversationPanel";
+import GmailMessageDetailPanel from "./GmailMessageDetailPanel";
 
 type PendingGmailReplyListProps = {
   expandedMessageId: string | null;
@@ -32,7 +32,12 @@ export default function PendingGmailReplyList({ expandedMessageId, onToggleMessa
   const { team } = useDashboard();
   const { pendingReplies, isLoading, hasError, reload } = useHomeGmailPendingReplies(team?.id);
 
+  const selectedReply = pendingReplies.find(
+    (reply) => reply.threadRootMessageId === expandedMessageId,
+  );
+
   return (
+    <>
     <section className="mt-3 overflow-hidden rounded-2xl border border-brand-teal/15 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.05)]">
       <div className="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4 sm:px-6">
         <div>
@@ -51,21 +56,36 @@ export default function PendingGmailReplyList({ expandedMessageId, onToggleMessa
       ) : (
         <ul className="divide-y divide-slate-100">
           {pendingReplies.map((reply) => {
-            const expanded = expandedMessageId === reply.threadRootMessageId;
             const name = reply.customerName?.trim() || reply.senderEmail.split("@", 1)[0] || "고객";
             return (
               <li key={reply.messageId}>
-                <button type="button" aria-expanded={expanded} aria-controls={`pending-message-${reply.messageId}`} onClick={() => onToggleMessage(reply.threadRootMessageId)} className="group grid w-full gap-3 px-5 py-4 text-left hover:bg-brand-cyan/5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:px-6">
+                <button type="button" aria-haspopup="dialog" onClick={() => onToggleMessage(reply.threadRootMessageId)} className="group grid w-full gap-3 px-5 py-4 text-left hover:bg-brand-cyan/5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:px-6">
                   <span className={`grid h-10 w-10 place-items-center rounded-full text-xs font-extrabold ${getCustomerAvatarClass(name)}`}>{name.slice(0, 1).toUpperCase()}</span>
                   <span className="min-w-0"><span className="flex items-center gap-2"><strong className="truncate text-xs text-brand-deep">{name}</strong>{reply.customerAffiliation && <span className="truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-mini font-semibold text-slate-500">{reply.customerAffiliation}</span>}</span><span className="mt-1 block truncate text-xs font-semibold text-brand-teal/70">{reply.subject || "제목 없음"}</span><span className="mt-0.5 block truncate text-mini text-slate-500">{preview(reply.body, reply.html)}</span></span>
-                  <span className="text-mini font-medium text-brand-teal/50">{formatDate(reply.receivedAt)}</span>
+                  <span className="flex items-center justify-between gap-3 text-mini font-medium text-brand-teal/50 sm:justify-end">
+                    {formatDate(reply.receivedAt)}
+                    <ChevronRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-cyan" />
+                  </span>
                 </button>
-                {expanded && <div id={`pending-message-${reply.messageId}`} className="border-t border-slate-100 bg-slate-50/60 px-5 py-5 sm:px-6"><GmailConversationPanel messageId={reply.threadRootMessageId} onReplySent={() => void reload()} /></div>}
               </li>
             );
           })}
         </ul>
       )}
     </section>
+    {selectedReply && (
+      <GmailMessageDetailPanel
+        messageId={selectedReply.threadRootMessageId}
+        subject={selectedReply.subject}
+        senderEmail={selectedReply.senderEmail}
+        recipients={selectedReply.to}
+        cc={selectedReply.cc}
+        timestamp={selectedReply.receivedAt}
+        timestampLabel="받은 시각"
+        onClose={() => onToggleMessage(selectedReply.threadRootMessageId)}
+        onReplySent={() => void reload()}
+      />
+    )}
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { CheckCircle2, LoaderCircle } from "lucide-react";
+import { CheckCircle2, LoaderCircle } from 'lucide-react';
 import GoogleLogo from "./GoogleLogo";
 
 interface GmailConnectionPromptProps {

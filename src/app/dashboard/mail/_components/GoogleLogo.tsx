@@ -1,4 +1,4 @@
-type GoogleLogoProps = {
+export type GoogleLogoProps = {
   className?: string;
 };
 

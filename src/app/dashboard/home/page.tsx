@@ -45,7 +45,7 @@ export default function DashboardHomePage() {
         description={<><span suppressHydrationWarning>{dateLabel}</span> · {team?.name ?? "팀"}에서 지금 확인할 업무를 모았어요.</>}
         actions={
           <Button asChild>
-            <Link href="/dashboard/customer/mail?compose=1"><MailPlus /> 새 이메일</Link>
+            <Link href="/dashboard/mail/individual?compose=1"><MailPlus /> 새 이메일</Link>
           </Button>
         }
       />

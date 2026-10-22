@@ -48,7 +48,7 @@ export default function PendingGmailReplies({ replies, isLoading, hasError }: Pe
           <CardDescription className="mt-1">고객이 기다리는 대화를 먼저 확인하세요.</CardDescription>
         </div>
         <Button asChild variant="ghost" size="sm">
-          <Link href="/dashboard/customer/mail?view=pending">전체 보기 <ArrowUpRight /></Link>
+          <Link href="/dashboard/mail/pending">전체 보기 <ArrowUpRight /></Link>
         </Button>
       </CardHeader>
 
@@ -68,7 +68,7 @@ export default function PendingGmailReplies({ replies, isLoading, hasError }: Pe
               return (
                 <li key={reply.messageId}>
                   <Link
-                    href={`/dashboard/customer/mail?view=pending&messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
+                    href={`/dashboard/mail/pending?messageId=${encodeURIComponent(reply.threadRootMessageId)}`}
                     className="group -mx-2 grid gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-slate-50 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
                   >
                     <span className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold ${getCustomerAvatarClass(senderLabel)}`}>

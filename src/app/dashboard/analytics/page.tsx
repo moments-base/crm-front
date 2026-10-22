@@ -58,7 +58,7 @@ export default function AnalyticsPage() {
           <li>열람률은 이미지 차단이나 메일 프록시의 영향으로 실제 읽음과 다를 수 있습니다.</li>
           <li>답장률은 성공 발송 수신자 대비 유효 답장 수신자의 비율이며, 발송 코호트의 성과는 시간이 지나며 바뀔 수 있습니다.</li>
         </ul>
-        <Link href="/dashboard/customer/mail?view=bulk" className="mt-4 inline-flex items-center gap-1.5 font-extrabold text-brand-teal hover:text-brand-deep">캠페인별 성과 보기 <ArrowRight className="h-3.5 w-3.5" /></Link>
+        <Link href="/dashboard/mail/campaigns" className="mt-4 inline-flex items-center gap-1.5 font-extrabold text-brand-teal hover:text-brand-deep">캠페인별 성과 보기 <ArrowRight className="h-3.5 w-3.5" /></Link>
       </section>
     </main>
   );

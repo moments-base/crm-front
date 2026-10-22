@@ -26,7 +26,7 @@ export function SiteFooter() {
             <span className="font-bold text-base text-primary">MomentsBase</span>
             <span className="text-slate-300">·</span>
             <span className="text-xs sm:text-sm font-medium text-slate-500">
-              고객을 기억하고 소통하는 B2B 세일즈 솔루션
+              이메일로 시작된 영업을 관리하는 솔루션
             </span>
           </div>
         </div>

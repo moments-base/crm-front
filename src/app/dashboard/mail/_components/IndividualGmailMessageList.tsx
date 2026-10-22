@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
 import { useMemo, useState } from "react";
 import {
-  ChevronDown,
+  ChevronRight,
   CircleAlert,
   Eye,
   Inbox,
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { GmailMessageListResponse } from "@/types/mail";
 import { useSentGmailMessages } from "../_hook/useSentGmailMessages";
-import GmailConversationPanel from "./GmailConversationPanel";
+import GmailMessageDetailPanel from "./GmailMessageDetailPanel";
 
 interface IndividualGmailMessageListProps {
   refreshKey?: number;
@@ -28,16 +28,9 @@ const sentAtFormatter = new Intl.DateTimeFormat("ko-KR", {
   minute: "2-digit",
 });
 
-const openedAtFormatter = new Intl.DateTimeFormat("ko-KR", {
-  month: "short",
-  day: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-
-function formatDate(value: string, formatter = sentAtFormatter) {
+function formatDate(value: string) {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : formatter.format(date);
+  return Number.isNaN(date.getTime()) ? value : sentAtFormatter.format(date);
 }
 
 function getRecipientSummary(message: GmailMessageListResponse) {
@@ -77,7 +70,12 @@ export default function IndividualGmailMessageList({
     [messages],
   );
 
+  const selectedMessage = sortedMessages.find(
+    (message) => message.messageId === expandedMessageId,
+  );
+
   return (
+    <>
     <section className="mt-3 overflow-hidden rounded-2xl border border-brand-teal/15 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.05)]">
       <div className="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
@@ -117,13 +115,11 @@ export default function IndividualGmailMessageList({
       ) : (
         <ul className="divide-y divide-slate-100">
           {sortedMessages.map((message) => {
-            const expanded = expandedMessageId === message.messageId;
             const hasReply = message.hasReply || repliedMessageIds.has(message.messageId);
-            const openedAt = Array.isArray(message.openedAt) ? message.openedAt : [];
 
             return (
               <li key={message.messageId}>
-                <button type="button" aria-expanded={expanded} aria-controls={`individual-message-${message.messageId}`} onClick={() => onToggleMessage(message.messageId)} className="group grid w-full gap-2 px-5 py-4 text-left hover:bg-slate-50/80 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-6">
+                <button type="button" aria-haspopup="dialog" onClick={() => onToggleMessage(message.messageId)} className="group grid w-full gap-2 px-5 py-4 text-left hover:bg-slate-50/80 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-6">
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
                       <span className="truncate text-xs font-bold text-brand-deep">{message.subject || "제목 없음"}</span>
@@ -134,34 +130,31 @@ export default function IndividualGmailMessageList({
                   <span className="flex items-center justify-between gap-3 sm:justify-end">
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-mini font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}><Eye className="h-3 w-3" />{message.opened ? `${message.openCount}회 열람` : "미열람"}</span>
                     <time className="text-xs text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
-                    <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                    <ChevronRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-cyan" />
                   </span>
                 </button>
-
-                {expanded && (
-                  <article id={`individual-message-${message.messageId}`} className="border-t border-slate-100 bg-slate-50/60 px-5 py-5 sm:px-6">
-                    <dl className="grid gap-x-6 gap-y-3 text-xs sm:grid-cols-[80px_minmax(0,1fr)]">
-                      <MessageMeta label="보낸 사람" values={[message.senderEmail]} />
-                      <MessageMeta label="받는 사람" values={message.to} />
-                      {message.cc.length > 0 && <MessageMeta label="참조" values={message.cc} />}
-                      {message.bcc.length > 0 && <MessageMeta label="숨은 참조" values={message.bcc} />}
-                      <dt className="font-semibold text-brand-teal/60">보낸 시각</dt>
-                      <dd className="text-slate-700">{formatDate(message.sentAt)}</dd>
-                    </dl>
-                    {openedAt.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                        {openedAt.map((date, index) => <span key={`${date}-${index}`} className="rounded-lg bg-emerald-50 px-2 py-1 text-emerald-700">{formatDate(date, openedAtFormatter)}</span>)}
-                      </div>
-                    )}
-                    <GmailConversationPanel messageId={message.messageId} onReplySent={() => setRepliedMessageIds((current) => new Set(current).add(message.messageId))} />
-                  </article>
-                )}
               </li>
             );
           })}
         </ul>
       )}
     </section>
+    {selectedMessage && (
+      <GmailMessageDetailPanel
+        messageId={selectedMessage.messageId}
+        subject={selectedMessage.subject}
+        senderEmail={selectedMessage.senderEmail}
+        recipients={selectedMessage.to}
+        cc={selectedMessage.cc}
+        bcc={selectedMessage.bcc}
+        timestamp={selectedMessage.sentAt}
+        timestampLabel="보낸 시각"
+        openedAt={Array.isArray(selectedMessage.openedAt) ? selectedMessage.openedAt : []}
+        onClose={() => onToggleMessage(selectedMessage.messageId)}
+        onReplySent={() => setRepliedMessageIds((current) => new Set(current).add(selectedMessage.messageId))}
+      />
+    )}
+    </>
   );
 }
 
@@ -169,6 +162,3 @@ function ListState({ icon, title, text }: { icon: React.ReactNode; title?: strin
   return <div className="grid min-h-48 place-items-center px-5 py-10 text-center"><div><span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-slate-100">{icon}</span>{title && <p className="mt-3 text-sm font-bold text-brand-deep">{title}</p>}<p className={`${title ? "mt-1" : "mt-3"} text-xs text-brand-teal/55`}>{text}</p></div></div>;
 }
 
-function MessageMeta({ label, values }: { label: string; values: string[] }) {
-  return <><dt className="font-semibold text-brand-teal/60">{label}</dt><dd className="flex flex-wrap gap-1.5 text-slate-700">{values.length > 0 ? values.map((value) => <span key={value} className="break-all rounded-md bg-white px-2 py-1 ring-1 ring-slate-200">{value}</span>) : <span className="text-slate-400">없음</span>}</dd></>;
-}

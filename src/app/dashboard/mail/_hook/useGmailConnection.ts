@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GmailConnectionResponse } from "@/types/mail";
@@ -9,7 +9,7 @@ import {
   getGmailConnection,
   getGmailOAuthErrorMessage,
 } from "../_lib/gmailOAuth";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 type PendingAction = "connect" | "disconnect" | null;
 
@@ -69,7 +69,7 @@ export function useGmailConnection() {
       const oauthError = searchParams.get("error");
 
       if (oauthError) {
-        window.history.replaceState(null, "", "/dashboard/customer/mail");
+        window.history.replaceState(null, "", "/dashboard/mail/pending");
         const loaded = await loadConnection();
         if (loaded) {
           setError("Google 계정 연결이 취소되었거나 승인되지 않았습니다.");
@@ -83,7 +83,7 @@ export function useGmailConnection() {
       }
 
       if (!code || !state) {
-        window.history.replaceState(null, "", "/dashboard/customer/mail");
+        window.history.replaceState(null, "", "/dashboard/mail/pending");
         const loaded = await loadConnection();
         if (loaded) {
           setError("Google 인증 정보가 올바르지 않습니다. 다시 연결해 주세요.");
@@ -94,13 +94,13 @@ export function useGmailConnection() {
       setPendingAction("connect");
       try {
         setConnection(await connectGmail(teamId, { code, state }));
-        window.history.replaceState(null, "", "/dashboard/customer/mail");
+        window.history.replaceState(null, "", "/dashboard/mail/pending");
       } catch (connectError) {
         const connectionError = getGmailOAuthErrorMessage(
           connectError,
           "Gmail 계정을 연결하지 못했습니다. 다시 시도해 주세요.",
         );
-        window.history.replaceState(null, "", "/dashboard/customer/mail");
+        window.history.replaceState(null, "", "/dashboard/mail/pending");
         try {
           setConnection(await getGmailConnection(teamId));
           setError(connectionError);

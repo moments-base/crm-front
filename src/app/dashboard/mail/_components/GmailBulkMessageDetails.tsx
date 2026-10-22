@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
 import { useMemo, useState } from "react";
 import {
-  ChevronDown,
+  ChevronRight,
   CircleAlert,
   Eye,
   LoaderCircle,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import type { GmailMessageListResponse } from "@/types/mail";
 import { useGmailBulkMessageDetail } from "../_hook/useGmailBulkMessages";
-import GmailConversationPanel from "./GmailConversationPanel";
+import GmailMessageDetailPanel from "./GmailMessageDetailPanel";
 
 interface GmailBulkMessageDetailsProps {
   bulkMessageId: string;
@@ -69,6 +69,9 @@ export default function GmailBulkMessageDetails({
   const openRate = messages.length
     ? Math.round((openedCount / messages.length) * 100)
     : 0;
+  const selectedMessage = messages.find(
+    (message) => message.messageId === expandedMessageId,
+  );
 
   if (isLoading && !detail) {
     return (
@@ -95,6 +98,7 @@ export default function GmailBulkMessageDetails({
   }
 
   return (
+    <>
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-mini font-semibold text-brand-teal/60">수신자별 발송 결과</p>
@@ -118,12 +122,11 @@ export default function GmailBulkMessageDetails({
       ) : (
         <ul className="mt-4 space-y-2">
           {messages.map((message) => {
-            const expanded = expandedMessageId === message.messageId;
             const hasReply = message.hasReply || repliedMessageIds.has(message.messageId);
 
             return (
               <li key={message.messageId} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <button type="button" aria-expanded={expanded} aria-controls={`recipient-message-${message.messageId}`} onClick={() => onToggleMessage(message.messageId)} className="group grid w-full gap-2 px-4 py-3 text-left hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+                <button type="button" aria-haspopup="dialog" onClick={() => onToggleMessage(message.messageId)} className="group grid w-full gap-2 px-4 py-3 text-left hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
                       <Mail className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />
@@ -138,41 +141,33 @@ export default function GmailBulkMessageDetails({
                       {message.opened ? `${message.openCount}회 열람` : "미열람"}
                     </span>
                     <time className="text-mini text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
-                    <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                    <ChevronRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-cyan" />
                   </span>
                 </button>
-
-                {expanded && (
-                  <article id={`recipient-message-${message.messageId}`} className="border-t border-slate-100 bg-slate-50/70 px-4 py-4">
-                    <dl className="grid gap-x-5 gap-y-2 text-xs sm:grid-cols-[72px_minmax(0,1fr)]">
-                      <MessageMeta label="보낸 사람" values={[message.senderEmail]} />
-                      <MessageMeta label="받는 사람" values={message.to} />
-                      {message.cc.length > 0 && <MessageMeta label="참조" values={message.cc} />}
-                      {message.bcc.length > 0 && <MessageMeta label="숨은 참조" values={message.bcc} />}
-                      <dt className="font-semibold text-brand-teal/60">보낸 시각</dt>
-                      <dd className="text-slate-700">{formatDate(message.sentAt)}</dd>
-                    </dl>
-                    <div className="mt-4 whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-white p-4 text-xs leading-6 text-slate-700">
-                      {message.body || "내용 없음"}
-                    </div>
-                    <GmailConversationPanel
-                      messageId={message.messageId}
-                      onReplySent={() => {
-                        setRepliedMessageIds((current) => {
-                          const next = new Set(current);
-                          next.add(message.messageId);
-                          return next;
-                        });
-                      }}
-                    />
-                  </article>
-                )}
               </li>
             );
           })}
         </ul>
       )}
     </div>
+    {selectedMessage && (
+      <GmailMessageDetailPanel
+        messageId={selectedMessage.messageId}
+        subject={selectedMessage.subject}
+        senderEmail={selectedMessage.senderEmail}
+        recipients={selectedMessage.to}
+        cc={selectedMessage.cc}
+        bcc={selectedMessage.bcc}
+        timestamp={selectedMessage.sentAt}
+        timestampLabel="보낸 시각"
+        openedAt={Array.isArray(selectedMessage.openedAt) ? selectedMessage.openedAt : []}
+        onClose={() => onToggleMessage(selectedMessage.messageId)}
+        onReplySent={() => {
+          setRepliedMessageIds((current) => new Set(current).add(selectedMessage.messageId));
+        }}
+      />
+    )}
+    </>
   );
 }
 
@@ -203,19 +198,3 @@ function SummaryCard({ icon: Icon, label, value, tone = "default" }: SummaryCard
   );
 }
 
-function MessageMeta({ label, values }: { label: string; values: string[] }) {
-  return (
-    <>
-      <dt className="font-semibold text-brand-teal/60">{label}</dt>
-      <dd className="flex flex-wrap gap-1.5 text-slate-700">
-        {values.length > 0 ? (
-          values.map((value) => (
-            <span key={value} className="break-all rounded-md bg-white px-2 py-1 ring-1 ring-slate-200">{value}</span>
-          ))
-        ) : (
-          <span className="text-slate-400">없음</span>
-        )}
-      </dd>
-    </>
-  );
-}

@@ -1,6 +1,7 @@
-"use client";
+'use client';
 
 import { useMemo } from "react";
+import Link from "next/link";
 import {
   ChevronDown,
   CircleAlert,
@@ -21,7 +22,6 @@ import PendingGmailReplyList from "./PendingGmailReplyList";
 interface SentGmailMessageListProps {
   refreshKey?: number;
   view: MessageHistoryView;
-  onViewChange: (view: MessageHistoryView) => void;
   expandedIndividualMessageId: string | null;
   onToggleIndividualMessage: (messageId: string) => void;
   expandedBulkMessageId: string | null;
@@ -48,7 +48,6 @@ export type MessageHistoryView = "pending" | "individual" | "bulk";
 export default function SentGmailMessageList({
   refreshKey = 0,
   view,
-  onViewChange,
   expandedIndividualMessageId,
   onToggleIndividualMessage,
   expandedBulkMessageId,
@@ -68,21 +67,21 @@ export default function SentGmailMessageList({
           icon={MessageCircleReply}
           label="답장 필요"
           description="지금 처리할 대화"
-          onClick={() => onViewChange("pending")}
+          href="/dashboard/mail/pending"
         />
         <HistoryTab
           active={view === "individual"}
           icon={UserRound}
           label="개별 대화"
           description="수신·발신 스레드"
-          onClick={() => onViewChange("individual")}
+          href="/dashboard/mail/individual"
         />
         <HistoryTab
           active={view === "bulk"}
           icon={UsersRound}
           label="캠페인"
           description="일괄 발송과 성과"
-          onClick={() => onViewChange("bulk")}
+          href="/dashboard/mail/campaigns"
         />
       </nav>
 
@@ -115,7 +114,7 @@ interface HistoryTabProps {
   icon: typeof UserRound;
   label: string;
   description: string;
-  onClick: () => void;
+  href: string;
 }
 
 function HistoryTab({
@@ -123,14 +122,13 @@ function HistoryTab({
   icon: Icon,
   label,
   description,
-  onClick,
+  href,
 }: HistoryTabProps) {
   return (
-    <button
-      type="button"
+    <Link
+      href={href}
       role="tab"
       aria-selected={active}
-      onClick={onClick}
       className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors ${
         active
           ? "bg-brand-deep text-white shadow-sm"
@@ -144,7 +142,7 @@ function HistoryTab({
           {description}
         </span>
       </span>
-    </button>
+    </Link>
   );
 }
 

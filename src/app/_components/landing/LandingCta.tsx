@@ -1,44 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export function LandingCta() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <section id="cta" className="relative py-24 px-6 bg-background border-t border-primary/10 overflow-hidden">
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[280px] bg-accent/10 blur-[100px] pointer-events-none -z-10 rounded-full" />
-      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[300px] h-[200px] bg-primary/10 blur-[90px] pointer-events-none -z-10 rounded-full" />
+    <section id="cta" className="relative overflow-hidden px-5 py-20 sm:px-6 sm:py-28">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[130px]" />
+      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 text-center text-white shadow-2xl shadow-primary/20 sm:px-12 sm:py-20">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[48px] border-white/[0.04]" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-accent/10 blur-2xl" />
 
-      <div className="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-primary via-primary/95 to-primary/90 p-8 sm:p-14 text-center text-white shadow-2xl shadow-primary/20 space-y-7 relative overflow-hidden">
-        {/* Background glow highlights */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-accent/20 rounded-full blur-[90px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-highlight/15 rounded-full blur-[90px] pointer-events-none" />
+        <div className="relative">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-highlight"><HeartHandshake className="h-6 w-6" /></span>
+          <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.2em] text-accent">Our philosophy</p>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">모든 비즈니스는 관계에서 시작됩니다.</h2>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
+            첫 이메일부터 첫 답장, 그리고 첫 계약까지.<br className="hidden sm:block" />
+            고객과 나눈 작은 순간이 하나의 관계가 됩니다.<br className="hidden sm:block" />
+            MomentsBase는 그 순간을 놓치지 않도록 돕습니다.
+          </p>
 
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-accent text-xs font-bold backdrop-blur-xs border border-white/10">
-          나의 비즈니스를 알고, 나의 고객을 이해하는 CRM
-        </div>
-
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug break-keep">
-          고객의 목소리를 이해하고,{" "}
-          <br className="hidden sm:inline" />
-          비즈니스의 다음 방향을 발견하세요.
-        </h2>
-
-        <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-xl mx-auto leading-relaxed break-keep">
-          고객의 기록을 하나의 맥락으로 정리하고, 다음 행동과 전체 고객 흐름을 확인해 우리가 개선할 지점을 발견할 수 있습니다.
-        </p>
-
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <Link
             href={isAuthenticated ? "/dashboard/home" : "/login"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-highlight hover:bg-highlight/90 transition-all shadow-md shadow-highlight/25 group"
+            className="group mx-auto mt-9 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-highlight px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-highlight/90 sm:w-auto"
           >
-            <span>무료로 시작하기</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            지금 무료로 시작하기
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

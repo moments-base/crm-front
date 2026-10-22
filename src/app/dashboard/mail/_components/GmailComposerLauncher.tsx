@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { RefObject } from 'react';
 import { CheckCircle2, MailPlus } from "lucide-react";
 
 interface GmailComposerLauncherProps {

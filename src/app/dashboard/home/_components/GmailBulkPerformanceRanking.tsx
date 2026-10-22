@@ -25,7 +25,7 @@ export default function GmailBulkPerformanceRanking({ rankings, isLoading, hasEr
           <CardDescription className="mt-1">최근 일괄 발송의 고객 반응을 비교하세요.</CardDescription>
         </div>
         <Button asChild variant="ghost" size="sm">
-          <Link href="/dashboard/customer/mail?view=bulk">전체 보기 <ArrowUpRight /></Link>
+          <Link href="/dashboard/mail/campaigns">전체 보기 <ArrowUpRight /></Link>
         </Button>
       </CardHeader>
 
@@ -41,7 +41,7 @@ export default function GmailBulkPerformanceRanking({ rankings, isLoading, hasEr
             {rankings.slice(0, 4).map((performance, index) => (
               <li key={performance.bulkMessageId}>
                 <Link
-                  href={`/dashboard/customer/mail?view=bulk&bulkMessageId=${encodeURIComponent(performance.bulkMessageId)}`}
+                  href={`/dashboard/mail/campaigns?bulkMessageId=${encodeURIComponent(performance.bulkMessageId)}`}
                   className="group flex h-full min-h-[180px] flex-col rounded-lg border border-slate-200/90 bg-white p-4 transition hover:border-brand-teal/30 hover:shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-3">

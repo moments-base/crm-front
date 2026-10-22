@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
 import type { GmailSendRequest } from "@/types/mail";
@@ -10,7 +10,7 @@ import GmailComposerDialog, {
   type GmailComposerFormValue,
 } from "./GmailComposerDialog";
 import GmailComposerLauncher from "./GmailComposerLauncher";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 interface GmailComposerProps {
   senderEmail: string | null;

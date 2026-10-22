@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { FormEvent, useMemo, useState } from "react";
 import {
@@ -16,7 +16,7 @@ import {
   getGmailMessageErrorMessage,
   sendGmailReply,
 } from "../_lib/gmailMessages";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 interface GmailConversationPanelProps {
   messageId: string;

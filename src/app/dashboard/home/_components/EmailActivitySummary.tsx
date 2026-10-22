@@ -44,7 +44,7 @@ export default function EmailActivitySummary({
           </p>
         </div>
         <Link
-          href="/dashboard/customer/mail"
+          href="/dashboard/mail/individual"
           aria-label="이메일 관리 보기"
           className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-brand-teal/55 transition-colors hover:bg-brand-cyan/8 hover:text-brand-deep"
         >

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useCallback, useEffect, useState } from "react";
 import type {
@@ -10,7 +10,7 @@ import {
   getGmailBulkMessages,
   getGmailMessageErrorMessage,
 } from "../_lib/gmailMessages";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 export function useGmailBulkMessages(refreshKey = 0) {
   const { team, isTeamsLoading } = useDashboard();
