@@ -29,9 +29,12 @@ export function useManageHome(teamId?: string) {
     setIsLoading(true);
     setError("");
     try {
-      const response = await apiCaller.get<ManageHomeResponse>("/api/manage/home", {
-        params: { teamId },
-      });
+      const response = await apiCaller.get<ManageHomeResponse>(
+        "/api/manage/home",
+        {
+          params: { teamId },
+        },
+      );
       setHome({
         timezone: response.timezone || "Asia/Seoul",
         periodStart: response.periodStart || "",

@@ -98,7 +98,9 @@
   background-color: #f1f5f9;
   padding: 0.2rem 0.4rem;
   color: #224248;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   font-size: 0.875em;
 }
 

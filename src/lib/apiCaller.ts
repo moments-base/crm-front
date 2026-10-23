@@ -1,13 +1,8 @@
-import type {
-  AxiosRequestConfig,
-} from "axios";
+import type { AxiosRequestConfig } from "axios";
 import { apiInstance } from "./apiProvider";
 
 export const apiCaller = {
-  async get<T = unknown>(
-    url: string,
-    config?: AxiosRequestConfig
-  ): Promise<T> {
+  async get<T = unknown>(url: string, config?: AxiosRequestConfig): Promise<T> {
     const response = await apiInstance.get<T>(url, config);
     return response.data;
   },
@@ -15,7 +10,7 @@ export const apiCaller = {
   async post<T = unknown, D = unknown>(
     url: string,
     data?: D,
-    config?: AxiosRequestConfig
+    config?: AxiosRequestConfig,
   ): Promise<T> {
     const response = await apiInstance.post<T>(url, data, config);
     return response.data;
@@ -24,7 +19,7 @@ export const apiCaller = {
   async put<T = unknown, D = unknown>(
     url: string,
     data?: D,
-    config?: AxiosRequestConfig
+    config?: AxiosRequestConfig,
   ): Promise<T> {
     const response = await apiInstance.put<T>(url, data, config);
     return response.data;
@@ -33,7 +28,7 @@ export const apiCaller = {
   async patch<T = unknown, D = unknown>(
     url: string,
     data?: D,
-    config?: AxiosRequestConfig
+    config?: AxiosRequestConfig,
   ): Promise<T> {
     const response = await apiInstance.patch<T>(url, data, config);
     return response.data;
@@ -41,7 +36,7 @@ export const apiCaller = {
 
   async delete<T = unknown>(
     url: string,
-    config?: AxiosRequestConfig
+    config?: AxiosRequestConfig,
   ): Promise<T> {
     const response = await apiInstance.delete<T>(url, config);
     return response.data;

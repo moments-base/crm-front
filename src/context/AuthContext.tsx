@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 import { useRouter } from "next/navigation";
 import type {
   AuthUser,
@@ -8,13 +14,13 @@ import type {
   GoogleAuthPayload,
   UserResponse,
 } from "@/types/auth";
-import { getGoogleOAuthUrl, getGoogleRedirectUri, validateOAuthState } from "@/lib/auth";
-import { apiCaller } from "@/lib/apiCaller";
 import {
-  getAuthToken,
-  removeAuthToken,
-  setAuthToken,
-} from "@/lib/authToken";
+  getGoogleOAuthUrl,
+  getGoogleRedirectUri,
+  validateOAuthState,
+} from "@/lib/auth";
+import { apiCaller } from "@/lib/apiCaller";
+import { getAuthToken, removeAuthToken, setAuthToken } from "@/lib/authToken";
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -22,7 +28,10 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   loginWithGoogle: () => void;
-  handleGoogleCallback: (code: string, state?: string | null) => Promise<AuthResponse>;
+  handleGoogleCallback: (
+    code: string,
+    state?: string | null,
+  ) => Promise<AuthResponse>;
   logout: () => void;
   setUser: (user: AuthUser | null) => void;
 }
@@ -112,12 +121,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       try {
         const redirectUri = getGoogleRedirectUri();
-        const endpoint = process.env.NEXT_PUBLIC_AUTH_API_ENDPOINT || "/api/auth/google";
+        const endpoint =
+          process.env.NEXT_PUBLIC_AUTH_API_ENDPOINT || "/api/auth/google";
 
-        const userResponse = await apiCaller.post<UserResponse, GoogleAuthPayload>(
-          endpoint,
-          { code, redirectUri }
-        );
+        const userResponse = await apiCaller.post<
+          UserResponse,
+          GoogleAuthPayload
+        >(endpoint, { code, redirectUri });
 
         const authToken = getAuthToken() || "";
         const authUser: AuthUser = {
@@ -148,7 +158,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
   // 5. 로그아웃 처리

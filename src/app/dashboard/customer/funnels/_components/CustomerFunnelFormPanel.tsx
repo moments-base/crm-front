@@ -1,12 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import {
-  Layers,
-  Trash2,
-  User,
-  X,
-} from "lucide-react";
+import { Layers, Trash2, User, X } from "lucide-react";
 import type { CustomerListResponse } from "@/types/customer";
 import type {
   CustomerFunnelRequest,
@@ -23,7 +18,10 @@ interface CustomerFunnelFormPanelProps {
   error: string;
   onClose: () => void;
   onCreate: (request: CustomerFunnelRequest) => Promise<boolean>;
-  onUpdate: (funnelId: string, request: CustomerFunnelRequest) => Promise<boolean>;
+  onUpdate: (
+    funnelId: string,
+    request: CustomerFunnelRequest,
+  ) => Promise<boolean>;
   onDelete: (funnelId: string) => Promise<boolean>;
 }
 
@@ -38,13 +36,16 @@ export default function CustomerFunnelFormPanel({
   onUpdate,
   onDelete,
 }: CustomerFunnelFormPanelProps) {
-  const [status, setStatus] = useState<CustomerFunnelStatus>(funnel?.status ?? initialStatus);
+  const [status, setStatus] = useState<CustomerFunnelStatus>(
+    funnel?.status ?? initialStatus,
+  );
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
-    funnel?.customerId ?? (customers[0]?.id || "")
+    funnel?.customerId ?? (customers[0]?.id || ""),
   );
 
   const selectedCustomer = customers.find((c) => c.id === selectedCustomerId);
-  const customerDisplayName = funnel?.customerName || selectedCustomer?.name || "고객";
+  const customerDisplayName =
+    funnel?.customerName || selectedCustomer?.name || "고객";
   const customerAffiliation =
     funnel?.customerAffiliation || selectedCustomer?.affiliation;
 
@@ -64,7 +65,11 @@ export default function CustomerFunnelFormPanel({
 
   const remove = async () => {
     if (!funnel) return;
-    if (window.confirm("이 고객을 퍼널에서 제외하시겠습니까? 고객 정보는 삭제되지 않습니다.")) {
+    if (
+      window.confirm(
+        "이 고객을 퍼널에서 제외하시겠습니까? 고객 정보는 삭제되지 않습니다.",
+      )
+    ) {
       if (await onDelete(funnel.id)) onClose();
     }
   };
@@ -81,7 +86,9 @@ export default function CustomerFunnelFormPanel({
         {/* Header */}
         <header className="flex items-start justify-between border-b border-primary/10 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER FUNNEL</p>
+            <p className="text-mini font-bold tracking-wider text-sub">
+              CUSTOMER FUNNEL
+            </p>
             <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
               {funnel ? "고객 퍼널 상세 및 수정" : "새 고객 퍼널 등록"}
             </h2>
@@ -96,7 +103,10 @@ export default function CustomerFunnelFormPanel({
           </button>
         </header>
 
-        <form onSubmit={submit} className="flex flex-1 flex-col overflow-hidden">
+        <form
+          onSubmit={submit}
+          className="flex flex-1 flex-col overflow-hidden"
+        >
           <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:space-y-5 sm:px-6 sm:py-6">
             {/* Customer Profile Banner Card */}
             {(funnel || selectedCustomer) && (
@@ -132,7 +142,9 @@ export default function CustomerFunnelFormPanel({
             <Field label="퍼널 단계" required icon={Layers}>
               <select
                 value={status}
-                onChange={(event) => setStatus(event.target.value as CustomerFunnelStatus)}
+                onChange={(event) =>
+                  setStatus(event.target.value as CustomerFunnelStatus)
+                }
                 className={INPUT_CLASS}
               >
                 <option value="POTENTIAL">연락 · 첫 접점 생성</option>
@@ -144,7 +156,10 @@ export default function CustomerFunnelFormPanel({
             </Field>
 
             {error && (
-              <p role="alert" className="rounded-xl border border-red-200 bg-red-50/70 p-3 text-xs text-red-700">
+              <p
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50/70 p-3 text-xs text-red-700"
+              >
                 {error}
               </p>
             )}
@@ -176,7 +191,11 @@ export default function CustomerFunnelFormPanel({
               disabled={isSaving || customers.length === 0}
               className="h-10 rounded-xl bg-primary px-5 text-xs font-semibold text-white hover:bg-primary/90 disabled:opacity-40 shadow-2xs transition-colors"
             >
-              {isSaving ? "저장 중..." : funnel ? "변경사항 저장" : "고객 퍼널 등록"}
+              {isSaving
+                ? "저장 중..."
+                : funnel
+                  ? "변경사항 저장"
+                  : "고객 퍼널 등록"}
             </button>
           </footer>
         </form>

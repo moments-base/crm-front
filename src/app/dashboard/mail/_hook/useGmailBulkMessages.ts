@@ -10,12 +10,14 @@ import {
   getGmailBulkMessages,
   getGmailMessageErrorMessage,
 } from "../_lib/gmailMessages";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 export function useGmailBulkMessages(refreshKey = 0) {
   const { team, isTeamsLoading } = useDashboard();
   const teamId = team?.id;
-  const [bulkMessages, setBulkMessages] = useState<GmailBulkMessageListItem[]>([]);
+  const [bulkMessages, setBulkMessages] = useState<GmailBulkMessageListItem[]>(
+    [],
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 

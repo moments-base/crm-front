@@ -23,8 +23,11 @@ export default function DashboardHomePage() {
     isLoading: areFunnelsLoading,
     hasError: hasFunnelsError,
   } = useHomeFunnels(team?.id);
-  const { home, isLoading: isHomeLoading, error: homeError } =
-    useManageHome(team?.id);
+  const {
+    home,
+    isLoading: isHomeLoading,
+    error: homeError,
+  } = useManageHome(team?.id);
   const {
     performance,
     isLoading: isPerformanceLoading,
@@ -42,10 +45,17 @@ export default function DashboardHomePage() {
     <main className="w-full pb-12">
       <DashboardHeader
         title="오늘 할 일"
-        description={<><span suppressHydrationWarning>{dateLabel}</span> · {team?.name ?? "팀"}에서 지금 확인할 업무를 모았어요.</>}
+        description={
+          <>
+            <span suppressHydrationWarning>{dateLabel}</span> ·{" "}
+            {team?.name ?? "팀"}에서 지금 확인할 업무를 모았어요.
+          </>
+        }
         actions={
           <Button asChild>
-            <Link href="/dashboard/customer/mail?compose=1"><MailPlus /> 새 이메일</Link>
+            <Link href="/dashboard/mail/individual?compose=1">
+              <MailPlus /> 새 이메일
+            </Link>
           </Button>
         }
       />
@@ -54,7 +64,9 @@ export default function DashboardHomePage() {
         <Card role="alert" className="mb-5">
           <CardContent className="flex items-center gap-2 px-4 py-3 text-xs text-red-700">
             <CircleAlert className="h-4 w-4 shrink-0" />
-            {homeError || performanceError || "홈 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
+            {homeError ||
+              performanceError ||
+              "홈 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
           </CardContent>
         </Card>
       )}

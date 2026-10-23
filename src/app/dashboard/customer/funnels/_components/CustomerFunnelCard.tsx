@@ -43,8 +43,9 @@ export default function CustomerFunnelCard({
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onClick={onOpen}
-      className={`group relative cursor-pointer rounded-2xl border border-primary/15 bg-white p-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sub/40 hover:shadow-sm active:scale-[0.99] md:cursor-grab md:p-4 md:active:cursor-grabbing ${isDragging ? "opacity-30 scale-95" : ""
-        }`}
+      className={`group relative cursor-pointer rounded-2xl border border-primary/15 bg-white p-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sub/40 hover:shadow-sm active:scale-[0.99] md:cursor-grab md:p-4 md:active:cursor-grabbing ${
+        isDragging ? "opacity-30 scale-95" : ""
+      }`}
     >
       {/* Customer */}
       <div className="flex items-start justify-between gap-2">
@@ -59,7 +60,9 @@ export default function CustomerFunnelCard({
         </p>
       ) : (
         <p className="mt-1.5 text-xs text-slate-400 italic">
-          {funnel.customerAffiliation ? `${funnel.customerAffiliation} 연계 고객` : "퍼널 진행 중"}
+          {funnel.customerAffiliation
+            ? `${funnel.customerAffiliation} 연계 고객`
+            : "퍼널 진행 중"}
         </p>
       )}
 
@@ -90,7 +93,8 @@ export default function CustomerFunnelCard({
       <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3 text-mini text-slate-400">
         {isLoyal ? (
           <span className="inline-flex items-center gap-1 font-bold text-highlight">
-            <Check className="h-3.5 w-3.5 text-highlight" strokeWidth={2.5} /> 계약 단계
+            <Check className="h-3.5 w-3.5 text-highlight" strokeWidth={2.5} />{" "}
+            계약 단계
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 font-medium text-slate-500">
@@ -105,9 +109,10 @@ export default function CustomerFunnelCard({
 
 function formatDate(value: string) {
   try {
-    return new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric" }).format(
-      new Date(value)
-    );
+    return new Intl.DateTimeFormat("ko-KR", {
+      month: "short",
+      day: "numeric",
+    }).format(new Date(value));
   } catch {
     return value;
   }

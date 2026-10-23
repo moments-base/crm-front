@@ -1,4 +1,8 @@
-import axios, { AxiosError, InternalAxiosRequestConfig, type CreateAxiosDefaults } from "axios";
+import axios, {
+  AxiosError,
+  InternalAxiosRequestConfig,
+  type CreateAxiosDefaults,
+} from "axios";
 import type { UserResponse } from "@/types/auth";
 import { getAuthToken, removeAuthToken, setAuthToken } from "./authToken";
 
@@ -78,7 +82,7 @@ apiInstance.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 let refreshPromise: Promise<string> | null = null;
@@ -90,9 +94,11 @@ async function getNewToken(): Promise<string> {
       try {
         const refreshResponse = await refreshInstance.post<UserResponse>(
           "/api/auth/refresh",
-          {}
+          {},
         );
-        const rawToken = (refreshResponse.headers.authorization as string | undefined)
+        const rawToken = (
+          refreshResponse.headers.authorization as string | undefined
+        )
           ?.replace(/^Bearer\s+/i, "")
           .trim();
 

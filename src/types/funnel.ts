@@ -1,9 +1,5 @@
 export type CustomerFunnelStatus =
-  | "POTENTIAL"
-  | "INTERESTED"
-  | "ACTIVE"
-  | "LOYAL"
-  | "LOST";
+  "POTENTIAL" | "INTERESTED" | "ACTIVE" | "LOYAL" | "LOST";
 
 export type CustomerFunnelApiStatus = CustomerFunnelStatus | "TEMPORARY";
 

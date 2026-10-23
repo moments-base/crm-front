@@ -55,28 +55,58 @@ export default function OpenSidebar({ closeMobileSidebar }: OpenSidebarProps) {
             <nav className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = item.href === activeHref;
+                const hasChildren = "items" in item;
+                const active = hasChildren
+                  ? item.items.some((child) => child.href === activeHref)
+                  : item.href === activeHref;
 
                 return (
-                  <Link
-                    key={`${group.label}-${item.label}`}
-                    href={item.href}
-                    onClick={closeMobileSidebar}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex h-9 w-full items-center rounded-lg px-2.5 text-xs font-medium transition-all ${active
-                      ? "bg-brand-deep font-semibold text-white shadow-sm"
-                      : "text-brand-teal hover:bg-brand-cyan/8 hover:text-brand-deep"
+                  <div key={`${group.label}-${item.label}`}>
+                    <Link
+                      href={item.href}
+                      onClick={closeMobileSidebar}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex h-9 w-full items-center rounded-lg px-2.5 text-sm font-medium transition-all ${
+                        active
+                          ? "bg-brand-deep font-semibold text-white shadow-sm"
+                          : "text-brand-teal hover:bg-brand-cyan/8 hover:text-brand-deep"
                       }`}
-                  >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <Icon
-                        className={`h-3.5 w-3.5 shrink-0 ${active ? "text-white" : "text-brand-teal/60"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <Icon
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            active ? "text-white" : "text-brand-teal/60"
                           }`}
-                        strokeWidth={active ? 2.2 : 1.8}
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                  </Link>
+                          strokeWidth={active ? 2.2 : 1.8}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                    </Link>
+
+                    {hasChildren && (
+                      <div className="ml-4 border-l border-brand-teal/15 py-1 pl-2">
+                        {item.items.map((child) => {
+                          const childActive = child.href === activeHref;
+
+                          return (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={closeMobileSidebar}
+                              aria-current={childActive ? "page" : undefined}
+                              className={`flex h-8 items-center gap-2 rounded-md px-2 text-xm font-medium transition-colors ${
+                                childActive
+                                  ? "bg-brand-cyan/12 text-brand-deep"
+                                  : "text-brand-teal/75 hover:bg-brand-cyan/8 hover:text-brand-deep"
+                              }`}
+                            >
+                              <span className="truncate">{child.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </nav>
@@ -91,7 +121,10 @@ export default function OpenSidebar({ closeMobileSidebar }: OpenSidebarProps) {
           onClick={closeMobileSidebar}
           className="flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-brand-teal/10 bg-white/80 px-3 text-xs font-medium text-brand-deep/70 shadow-[0_1px_4px_rgba(34,66,72,0.03)] transition-all hover:bg-white hover:text-brand-deep"
         >
-          <LogOut className="h-3.5 w-3.5 shrink-0 text-brand-teal/65" strokeWidth={1.8} />
+          <LogOut
+            className="h-3.5 w-3.5 shrink-0 text-brand-teal/65"
+            strokeWidth={1.8}
+          />
           <span>나가기</span>
         </Link>
       </div>

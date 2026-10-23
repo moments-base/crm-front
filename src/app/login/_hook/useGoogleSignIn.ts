@@ -14,7 +14,7 @@ export default function useGoogleSignIn() {
   const handleGoogleLogin = () => {
     if (!clientIdConfigured) {
       alert(
-        "Google Client ID가 설정되지 않았습니다.\n.env.local 파일에 NEXT_PUBLIC_GOOGLE_CLIENT_ID를 입력해주세요."
+        "Google Client ID가 설정되지 않았습니다.\n.env.local 파일에 NEXT_PUBLIC_GOOGLE_CLIENT_ID를 입력해주세요.",
       );
       return;
     }

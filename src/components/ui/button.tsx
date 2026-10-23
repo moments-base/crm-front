@@ -10,7 +10,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-brand-teal text-white shadow-sm hover:bg-brand-deep",
         secondary: "bg-brand-cyan/10 text-brand-deep hover:bg-brand-cyan/20",
-        outline: "border border-brand-teal/20 bg-white text-brand-deep shadow-sm hover:bg-brand-cyan/5",
+        outline:
+          "border border-brand-teal/20 bg-white text-brand-deep shadow-sm hover:bg-brand-cyan/5",
         ghost: "text-brand-teal hover:bg-brand-cyan/8 hover:text-brand-deep",
         inverse: "bg-white text-brand-deep shadow-sm hover:bg-brand-cyan/10",
       },

@@ -1,4 +1,4 @@
-interface GmailComposerFieldProps {
+export interface GmailComposerFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;

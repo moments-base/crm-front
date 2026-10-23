@@ -32,7 +32,9 @@ export default function LostCustomerFunnelPanel({
             <p className="flex items-center gap-1.5 text-mini font-bold tracking-wider text-brand-teal">
               <UserMinus className="h-3.5 w-3.5" /> LOST CUSTOMERS
             </p>
-            <h2 className="mt-1 text-lg font-bold text-brand-deep">이탈 고객</h2>
+            <h2 className="mt-1 text-lg font-bold text-brand-deep">
+              이탈 고객
+            </h2>
             <p className="mt-1 text-xs text-brand-teal/65">
               이탈한 고객 퍼널을 확인하고 다시 수정할 수 있어요.
             </p>
@@ -57,7 +59,9 @@ export default function LostCustomerFunnelPanel({
                   onClick={() => onSelect(funnel)}
                   className="group flex w-full items-center gap-3 rounded-2xl border border-brand-teal/15 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-brand-cyan/40 hover:bg-brand-cyan/5 hover:shadow-sm"
                 >
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white shadow-xs ${getCustomerAvatarClass(funnel.customerName || "고객")}`}>
+                  <span
+                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-xs font-bold ring-2 ring-white shadow-xs ${getCustomerAvatarClass(funnel.customerName || "고객")}`}
+                  >
                     {funnel.customerName?.slice(0, 1) || "고"}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -65,7 +69,9 @@ export default function LostCustomerFunnelPanel({
                       {funnel.customerName}
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-brand-teal/65">
-                      {funnel.customerAffiliation || funnel.customerEmail || "소속 정보 없음"}
+                      {funnel.customerAffiliation ||
+                        funnel.customerEmail ||
+                        "소속 정보 없음"}
                     </span>
                     <span className="mt-1.5 flex items-center gap-1 text-mini font-medium text-brand-teal/50">
                       <CalendarDays className="h-3 w-3" />
@@ -82,8 +88,12 @@ export default function LostCustomerFunnelPanel({
                 <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-teal/8 text-brand-teal/50">
                   <UserMinus className="h-5 w-5" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-brand-deep">이탈 고객이 없습니다</p>
-                <p className="mt-1 text-xs text-brand-teal/60">이탈 단계로 이동한 고객이 여기에 표시됩니다.</p>
+                <p className="mt-3 text-sm font-bold text-brand-deep">
+                  이탈 고객이 없습니다
+                </p>
+                <p className="mt-1 text-xs text-brand-teal/60">
+                  이탈 단계로 이동한 고객이 여기에 표시됩니다.
+                </p>
               </div>
             </div>
           )}
@@ -95,9 +105,11 @@ export default function LostCustomerFunnelPanel({
 
 function formatDate(value: string) {
   try {
-    return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "short", day: "numeric" }).format(
-      new Date(value),
-    );
+    return new Intl.DateTimeFormat("ko-KR", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(new Date(value));
   } catch {
     return value;
   }

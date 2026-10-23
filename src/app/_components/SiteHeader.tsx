@@ -12,10 +12,11 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
-  { href: "/#philosophy", title: "서비스 철학" },
-  { href: "/#features", title: "핵심 기능" },
+  { href: "/#problem", title: "이메일 영업의 문제" },
+  { href: "/#how-it-works", title: "작동 방식" },
+  { href: "/#difference", title: "서비스 차이" },
   { href: "/#cta", title: "무료로 시작하기" },
-  { href: "/blog", title: "블로그" }
+  { href: "/blog", title: "블로그" },
 ];
 
 export function SiteHeader() {
@@ -24,10 +25,7 @@ export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isLoginPage = pathname === "/login";
 
-  if (
-    pathname === "/dashboard" ||
-    pathname.startsWith("/dashboard/")
-  ) {
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
     return null;
   }
 
@@ -95,7 +93,7 @@ export function SiteHeader() {
                 href="/login"
                 className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
-                <span>시작하기</span>
+                <span>무료로 시작하기</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </>

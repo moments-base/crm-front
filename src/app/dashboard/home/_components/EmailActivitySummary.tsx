@@ -44,7 +44,7 @@ export default function EmailActivitySummary({
           </p>
         </div>
         <Link
-          href="/dashboard/customer/mail"
+          href="/dashboard/mail/individual"
           aria-label="이메일 관리 보기"
           className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-brand-teal/55 transition-colors hover:bg-brand-cyan/8 hover:text-brand-deep"
         >
@@ -53,16 +53,26 @@ export default function EmailActivitySummary({
       </div>
 
       {hasError ? (
-        <p role="alert" className="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-xs text-brand-teal/65">
+        <p
+          role="alert"
+          className="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-xs text-brand-teal/65"
+        >
           이메일 통계를 불러오지 못했어요. Gmail 연결 상태를 확인해 주세요.
         </p>
       ) : (
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {metrics.map(({ label, value, icon: Icon, tone }) => (
-            <div key={label} className="rounded-xl border border-brand-teal/10 bg-slate-50/55 p-4">
+            <div
+              key={label}
+              className="rounded-xl border border-brand-teal/10 bg-slate-50/55 p-4"
+            >
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-semibold text-brand-teal/75">{label}</p>
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${tone}`}>
+                <p className="text-xs font-semibold text-brand-teal/75">
+                  {label}
+                </p>
+                <span
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${tone}`}
+                >
                   <Icon className="h-4 w-4" />
                 </span>
               </div>
@@ -72,7 +82,9 @@ export default function EmailActivitySummary({
                 ) : (
                   <>
                     {value.toLocaleString("ko-KR")}
-                    <span className="ml-1 text-xs font-semibold text-brand-teal/55">건</span>
+                    <span className="ml-1 text-xs font-semibold text-brand-teal/55">
+                      건
+                    </span>
                   </>
                 )}
               </p>

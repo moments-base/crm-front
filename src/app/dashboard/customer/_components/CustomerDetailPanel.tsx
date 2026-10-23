@@ -57,7 +57,11 @@ export default function CustomerDetailPanel({
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("이 고객을 삭제하시겠습니까? 삭제한 고객은 복구할 수 없습니다.")) {
+    if (
+      !window.confirm(
+        "이 고객을 삭제하시겠습니까? 삭제한 고객은 복구할 수 없습니다.",
+      )
+    ) {
       return;
     }
 
@@ -96,7 +100,6 @@ export default function CustomerDetailPanel({
         onClick={onClose}
       />
       <div className="fixed inset-y-0 right-0 z-50 flex items-stretch pointer-events-none">
-
         {/* Primary Drawer: Customer Detail Panel */}
         <aside
           aria-label="고객 상세 정보"
@@ -112,7 +115,9 @@ export default function CustomerDetailPanel({
             <div className="flex h-full flex-col overflow-hidden">
               <header className="flex items-start justify-between border-b border-primary/10 px-6 py-5 sm:px-7 sm:py-6">
                 <div className="flex-1 mr-3">
-                  <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER DETAILS</p>
+                  <p className="text-mini font-bold tracking-wider text-sub">
+                    CUSTOMER DETAILS
+                  </p>
                   <h2 className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
                     <input
                       name="name"
@@ -136,12 +141,39 @@ export default function CustomerDetailPanel({
               </header>
 
               <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-7 sm:py-7 space-y-6 sm:space-y-7">
-                <section aria-labelledby="relationship-stage-title" className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/5 p-4">
+                <section
+                  aria-labelledby="relationship-stage-title"
+                  className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/5 p-4"
+                >
                   <div className="flex items-center justify-between gap-3">
-                    <div><p className="flex items-center gap-1.5 text-mini font-bold text-brand-teal"><Workflow className="h-3.5 w-3.5" />현재 관계 단계</p><h3 id="relationship-stage-title" className="mt-1 text-sm font-extrabold text-brand-deep">고객과의 다음 행동을 정하세요</h3></div>
-                    {isStageSaving && <span className="text-mini font-semibold text-brand-teal/60">저장 중...</span>}
+                    <div>
+                      <p className="flex items-center gap-1.5 text-mini font-bold text-brand-teal">
+                        <Workflow className="h-3.5 w-3.5" />
+                        현재 관계 단계
+                      </p>
+                      <h3
+                        id="relationship-stage-title"
+                        className="mt-1 text-sm font-extrabold text-brand-deep"
+                      >
+                        고객과의 다음 행동을 정하세요
+                      </h3>
+                    </div>
+                    {isStageSaving && (
+                      <span className="text-mini font-semibold text-brand-teal/60">
+                        저장 중...
+                      </span>
+                    )}
                   </div>
-                  <select value={customer.funnelStatus ?? "TEMPORARY"} disabled={isStageSaving} onChange={(event) => void handleStageChange(event.target.value as CustomerFunnelApiStatus)} className="mt-3 h-10 w-full rounded-xl border border-brand-teal/15 bg-white px-3 text-xs font-bold text-brand-deep outline-none focus:border-brand-cyan disabled:opacity-50">
+                  <select
+                    value={customer.funnelStatus ?? "TEMPORARY"}
+                    disabled={isStageSaving}
+                    onChange={(event) =>
+                      void handleStageChange(
+                        event.target.value as CustomerFunnelApiStatus,
+                      )
+                    }
+                    className="mt-3 h-10 w-full rounded-xl border border-brand-teal/15 bg-white px-3 text-xs font-bold text-brand-deep outline-none focus:border-brand-cyan disabled:opacity-50"
+                  >
                     <option value="TEMPORARY">임시 · 아직 분류 전</option>
                     <option value="POTENTIAL">연락 · 첫 접점 생성</option>
                     <option value="INTERESTED">답장 · 고객 반응 확인</option>
@@ -149,7 +181,14 @@ export default function CustomerDetailPanel({
                     <option value="LOYAL">계약 · 관계 전환 완료</option>
                     <option value="LOST">이탈 · 보류 또는 거절</option>
                   </select>
-                  {stageError && <p role="alert" className="mt-2 text-mini font-semibold text-red-600">{stageError}</p>}
+                  {stageError && (
+                    <p
+                      role="alert"
+                      className="mt-2 text-mini font-semibold text-red-600"
+                    >
+                      {stageError}
+                    </p>
+                  )}
                 </section>
 
                 {/* Profile Avatar Card & AI Speech Bubble */}
@@ -163,20 +202,22 @@ export default function CustomerDetailPanel({
                     />
                   </div>
                   <div
-                    className={`group relative min-w-0 flex-1 rounded-2xl border transition-all duration-200 ${isSummaryOpen
-                      ? "border-accent/40 bg-white p-5 shadow-md ring-1 ring-accent/10"
-                      : "cursor-pointer border-primary/15 bg-slate-50/80 p-4 shadow-2xs hover:border-accent/40 hover:bg-white hover:shadow-xs"
-                      }`}
+                    className={`group relative min-w-0 flex-1 rounded-2xl border transition-all duration-200 ${
+                      isSummaryOpen
+                        ? "border-accent/40 bg-white p-5 shadow-md ring-1 ring-accent/10"
+                        : "cursor-pointer border-primary/15 bg-slate-50/80 p-4 shadow-2xs hover:border-accent/40 hover:bg-white hover:shadow-xs"
+                    }`}
                     onClick={() => {
                       if (!isSummaryOpen) setIsSummaryOpen(true);
                     }}
                   >
                     {/* Speech bubble pointer tail */}
                     <span
-                      className={`absolute -left-1.5 top-6 h-3 w-3 rotate-45 border-b border-l transition-colors duration-200 ${isSummaryOpen
-                        ? "border-accent/40 bg-white"
-                        : "border-primary/15 bg-slate-50/80 group-hover:border-accent/40 group-hover:bg-white"
-                        }`}
+                      className={`absolute -left-1.5 top-6 h-3 w-3 rotate-45 border-b border-l transition-colors duration-200 ${
+                        isSummaryOpen
+                          ? "border-accent/40 bg-white"
+                          : "border-primary/15 bg-slate-50/80 group-hover:border-accent/40 group-hover:bg-white"
+                      }`}
                     />
 
                     {!isSummaryOpen ? (
@@ -190,7 +231,9 @@ export default function CustomerDetailPanel({
                       <div className="space-y-3.5 animate-fadeIn">
                         {/* Overall Summary */}
                         <div className="pb-3">
-                          <p className="mb-1 text-xs font-bold tracking-wider text-sub uppercase">전체 요약</p>
+                          <p className="mb-1 text-xs font-bold tracking-wider text-sub uppercase">
+                            전체 요약
+                          </p>
                           <p className="text-xs leading-relaxed text-slate-800">
                             {customer?.aiSummary?.aiSummary ||
                               "아직 작성된 요약이 없습니다. 메모를 작성하면 AI 분석이 생성됩니다."}
@@ -200,7 +243,9 @@ export default function CustomerDetailPanel({
                         {/* Key Needs */}
                         <div className="pb-3">
                           <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">고객 핵심 니즈</h4>
+                            <h4 className="text-xs font-bold text-primary">
+                              고객 핵심 니즈
+                            </h4>
                           </div>
                           <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
                             {customer?.aiSummary?.aiSummaryKeyNeeds ||
@@ -211,7 +256,9 @@ export default function CustomerDetailPanel({
                         {/* Progress */}
                         <div className="pb-3">
                           <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">상담 및 진행 상황</h4>
+                            <h4 className="text-xs font-bold text-primary">
+                              상담 및 진행 상황
+                            </h4>
                           </div>
                           <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
                             {customer?.aiSummary?.aiSummaryProgress ||
@@ -222,7 +269,9 @@ export default function CustomerDetailPanel({
                         {/* Next Action */}
                         <div>
                           <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">추천 다음 액션</h4>
+                            <h4 className="text-xs font-bold text-primary">
+                              추천 다음 액션
+                            </h4>
                           </div>
                           <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
                             {customer?.aiSummary?.aiSummaryNextAction ||
@@ -235,7 +284,11 @@ export default function CustomerDetailPanel({
                 </div>
 
                 {/* Information Fields Form */}
-                <form id="customer-info-form" onSubmit={handleSave} className="space-y-4">
+                <form
+                  id="customer-info-form"
+                  onSubmit={handleSave}
+                  className="space-y-4"
+                >
                   <FieldRow
                     icon={Building2}
                     label="소속 / 회사"
@@ -258,7 +311,10 @@ export default function CustomerDetailPanel({
                   />
 
                   {(error || deleteError) && (
-                    <p role="alert" className="rounded-xl border border-red-200 bg-red-50/70 p-3.5 text-xs text-red-700">
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-red-200 bg-red-50/70 p-3.5 text-xs text-red-700"
+                    >
                       {deleteError || error}
                     </p>
                   )}
@@ -312,7 +368,13 @@ interface FieldRowProps {
   type?: "text" | "email" | "tel";
 }
 
-function FieldRow({ icon: Icon, label, name, defaultValue, type = "text" }: FieldRowProps) {
+function FieldRow({
+  icon: Icon,
+  label,
+  name,
+  defaultValue,
+  type = "text",
+}: FieldRowProps) {
   return (
     <label className="block">
       <span className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-primary">
@@ -332,7 +394,10 @@ function FieldRow({ icon: Icon, label, name, defaultValue, type = "text" }: Fiel
 
 function CustomerDetailSkeleton() {
   return (
-    <div className="animate-pulse space-y-5" aria-label="고객 상세 정보 불러오는 중">
+    <div
+      className="animate-pulse space-y-5"
+      aria-label="고객 상세 정보 불러오는 중"
+    >
       <div className="flex items-center gap-3.5 rounded-2xl bg-slate-100 p-4">
         <div className="h-12 w-12 rounded-2xl bg-slate-200" />
         <div className="flex-1 space-y-2">

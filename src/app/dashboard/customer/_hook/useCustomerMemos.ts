@@ -33,7 +33,8 @@ export function useCustomerMemos(customerId: string) {
     setError("");
 
     try {
-      const response = await apiCaller.get<CustomerMemoResponse[]>(collectionUrl);
+      const response =
+        await apiCaller.get<CustomerMemoResponse[]>(collectionUrl);
       setMemos(response);
     } catch {
       setError("메모를 불러오지 못했습니다.");
@@ -72,7 +73,7 @@ export function useCustomerMemos(customerId: string) {
 
       // 2. Replace optimistic memo with real server response
       setMemos((current) =>
-        current.map((memo) => (memo.id === tempId ? created : memo))
+        current.map((memo) => (memo.id === tempId ? created : memo)),
       );
       return true;
     } catch {
@@ -93,8 +94,8 @@ export function useCustomerMemos(customerId: string) {
     // Optimistically update memo in UI
     setMemos((current) =>
       current.map((memo) =>
-        memo.id === memoId ? { ...memo, content: trimmed, updatedAt } : memo
-      )
+        memo.id === memoId ? { ...memo, content: trimmed, updatedAt } : memo,
+      ),
     );
     setError("");
 
@@ -104,7 +105,7 @@ export function useCustomerMemos(customerId: string) {
         CustomerMemoRequest
       >(memoUrl(memoId), { content: trimmed });
       setMemos((current) =>
-        current.map((memo) => (memo.id === memoId ? updated : memo))
+        current.map((memo) => (memo.id === memoId ? updated : memo)),
       );
       return true;
     } catch {

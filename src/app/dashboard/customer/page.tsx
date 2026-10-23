@@ -31,7 +31,11 @@ const STAGE_LABELS: Record<string, string> = {
 };
 
 export default function CustomersPage() {
-  return <Suspense fallback={null}><CustomersPageContent /></Suspense>;
+  return (
+    <Suspense fallback={null}>
+      <CustomersPageContent />
+    </Suspense>
+  );
 }
 
 function CustomersPageContent() {
@@ -52,16 +56,21 @@ function CustomersPageContent() {
     error,
   } = useCustomers();
   const selectedCustomerId = searchParams.get("customerId");
-  const openCustomer = useCallback((customerId: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("customerId", customerId);
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [pathname, router, searchParams]);
+  const openCustomer = useCallback(
+    (customerId: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("customerId", customerId);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
   const closeCustomer = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("customerId");
     const queryString = params.toString();
-    router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
   }, [pathname, router, searchParams]);
 
   // 고객이 한 명도 존재하지 않을 때 자동으로 고객 등록 팝업 띄우기
@@ -78,25 +87,45 @@ function CustomersPageContent() {
     <div className="min-h-screen">
       <main className="w-full">
         <DashboardHeader
-          eyebrow={<><Users className="h-3.5 w-3.5" />고객 관리</>}
+          eyebrow={
+            <>
+              <Users className="h-3.5 w-3.5" />
+              고객 관리
+            </>
+          }
           title="고객 관계를 한곳에서 관리하세요."
           description="고객 정보와 연락처, 상담 메모를 확인하고 지속적으로 관리하세요."
-          actions={<div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setOpenCreateForm(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              고객 추가
-            </button>
-          </div>}
+          actions={
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setOpenCreateForm(true)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                고객 추가
+              </button>
+            </div>
+          }
         />
 
         {error && (
-          <div role="alert" className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
-            <span className="flex items-center gap-2"><CircleAlert className="h-4 w-4 shrink-0" />{error}</span>
-            <button type="button" onClick={() => void loadCustomers()} className="inline-flex shrink-0 items-center gap-1.5 font-bold"><RefreshCw className="h-3.5 w-3.5" />다시 시도</button>
+          <div
+            role="alert"
+            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+          >
+            <span className="flex items-center gap-2">
+              <CircleAlert className="h-4 w-4 shrink-0" />
+              {error}
+            </span>
+            <button
+              type="button"
+              onClick={() => void loadCustomers()}
+              className="inline-flex shrink-0 items-center gap-1.5 font-bold"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              다시 시도
+            </button>
           </div>
         )}
 
@@ -105,7 +134,11 @@ function CustomersPageContent() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-primary shadow-2xs">
               <Users className="h-3.5 w-3.5 text-sub" />
-              전체 고객 <span className="font-extrabold text-accent">{customers.length}</span>명
+              전체 고객{" "}
+              <span className="font-extrabold text-accent">
+                {customers.length}
+              </span>
+              명
             </span>
           </div>
 
@@ -123,18 +156,32 @@ function CustomersPageContent() {
         {/* Customer Content Section */}
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
           {isLoading ? (
-            <div aria-busy="true" aria-label="고객 목록 불러오는 중" className="space-y-px bg-slate-100">
-              {[0, 1, 2, 3].map((item) => <div key={item} className="h-16 animate-pulse bg-white p-4"><div className="h-8 rounded-xl bg-slate-100" /></div>)}
+            <div
+              aria-busy="true"
+              aria-label="고객 목록 불러오는 중"
+              className="space-y-px bg-slate-100"
+            >
+              {[0, 1, 2, 3].map((item) => (
+                <div key={item} className="h-16 animate-pulse bg-white p-4">
+                  <div className="h-8 rounded-xl bg-slate-100" />
+                </div>
+              ))}
             </div>
           ) : error ? (
-            <div className="grid min-h-48 place-items-center px-6 text-center text-xs text-slate-400">목록을 다시 불러오면 고객 정보가 표시됩니다.</div>
+            <div className="grid min-h-48 place-items-center px-6 text-center text-xs text-slate-400">
+              목록을 다시 불러오면 고객 정보가 표시됩니다.
+            </div>
           ) : customers.length === 0 ? (
             <div className="px-6 py-14 text-center sm:py-20">
               <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-sub/10 text-sub shadow-2xs">
                 <UserRound className="h-6 w-6" />
               </div>
-              <h2 className="text-sm font-bold text-primary">등록된 고객이 없습니다</h2>
-              <p className="mt-1 text-xs text-slate-400">새로운 고객을 등록하여 관리를 시작해 보세요.</p>
+              <h2 className="text-sm font-bold text-primary">
+                등록된 고객이 없습니다
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                새로운 고객을 등록하여 관리를 시작해 보세요.
+              </p>
               <button
                 type="button"
                 onClick={() => setOpenCreateForm(true)}
@@ -148,7 +195,9 @@ function CustomersPageContent() {
               <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400 shadow-2xs">
                 <Search className="h-6 w-6" />
               </div>
-              <h2 className="text-sm font-bold text-primary">검색 결과가 없습니다</h2>
+              <h2 className="text-sm font-bold text-primary">
+                검색 결과가 없습니다
+              </h2>
               <p className="mt-1 text-xs text-slate-400">
                 &apos;{query}&apos;에 일치하는 고객 정보를 찾을 수 없습니다.
               </p>
@@ -187,7 +236,12 @@ function CustomersPageContent() {
                         </div>
 
                         <div className="flex items-center gap-1 text-xs text-slate-400 shrink-0">
-                          {customer.funnelStatus && <span className="rounded-full bg-brand-cyan/10 px-2 py-1 text-mini font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                          {customer.funnelStatus && (
+                            <span className="rounded-full bg-brand-cyan/10 px-2 py-1 text-mini font-bold text-brand-teal">
+                              {STAGE_LABELS[customer.funnelStatus] ??
+                                customer.funnelStatus}
+                            </span>
+                          )}
                           <span className="hidden sm:inline">
                             {new Intl.DateTimeFormat("ko-KR", {
                               month: "short",
@@ -202,7 +256,9 @@ function CustomersPageContent() {
                           {customer.email && (
                             <span className="inline-flex items-center gap-1">
                               <Mail className="h-3 w-3 text-slate-400" />
-                              <span className="truncate max-w-[200px]">{customer.email}</span>
+                              <span className="truncate max-w-[200px]">
+                                {customer.email}
+                              </span>
                             </span>
                           )}
                           {customer.phoneNumber && (
@@ -232,13 +288,12 @@ function CustomersPageContent() {
                   </thead>
                   <tbody className="divide-y divide-slate-100/80 text-slate-700">
                     {filteredCustomers.map((customer) => {
-                      const customerName = getCustomerDisplayName(customer.name);
+                      const customerName = getCustomerDisplayName(
+                        customer.name,
+                      );
                       const avatarColor = getCustomerAvatarClass(customerName);
                       return (
-                        <tr
-                          key={customer.id}
-                          className="h-14"
-                        >
+                        <tr key={customer.id} className="h-14">
                           <td className="px-5 pr-4">
                             <div className="flex min-w-0 items-center gap-3">
                               <span
@@ -246,11 +301,20 @@ function CustomersPageContent() {
                               >
                                 {customerName.slice(0, 1)}
                               </span>
-                              <button type="button" onClick={() => openCustomer(customer.id)} className="min-w-0 flex-1 text-left hover:text-brand-teal focus-visible:rounded focus-visible:outline-2 focus-visible:outline-brand-cyan">
+                              <button
+                                type="button"
+                                onClick={() => openCustomer(customer.id)}
+                                className="min-w-0 flex-1 text-left hover:text-brand-teal focus-visible:rounded focus-visible:outline-2 focus-visible:outline-brand-cyan"
+                              >
                                 <span className="block truncate font-bold text-primary">
                                   {customerName}
                                 </span>
-                                {customer.funnelStatus && <span className="mt-0.5 inline-block rounded-full bg-brand-cyan/10 px-1.5 py-0.5 text-mini font-bold text-brand-teal">{STAGE_LABELS[customer.funnelStatus] ?? customer.funnelStatus}</span>}
+                                {customer.funnelStatus && (
+                                  <span className="mt-0.5 inline-block rounded-full bg-brand-cyan/10 px-1.5 py-0.5 text-mini font-bold text-brand-teal">
+                                    {STAGE_LABELS[customer.funnelStatus] ??
+                                      customer.funnelStatus}
+                                  </span>
+                                )}
                               </button>
                             </div>
                           </td>
@@ -267,7 +331,9 @@ function CustomersPageContent() {
                             {customer.email ? (
                               <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
                                 <Mail className="h-3.5 w-3.5 text-slate-400" />
-                                <span className="truncate">{customer.email}</span>
+                                <span className="truncate">
+                                  {customer.email}
+                                </span>
                               </span>
                             ) : (
                               <span className="text-slate-300">-</span>
@@ -319,7 +385,6 @@ function CustomersPageContent() {
           onUpdated={loadCustomers}
         />
       )}
-
     </div>
   );
 }

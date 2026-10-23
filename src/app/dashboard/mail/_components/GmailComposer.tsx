@@ -1,6 +1,15 @@
 "use client";
 
-import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  FormEvent,
+  MouseEvent,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { GmailSendRequest } from "@/types/mail";
 import {
   getGmailMessageErrorMessage,
@@ -9,13 +18,30 @@ import {
 import GmailComposerDialog, {
   type GmailComposerFormValue,
 } from "./GmailComposerDialog";
-import GmailComposerLauncher from "./GmailComposerLauncher";
-import { useDashboard } from "../../../_context/DashboardContext";
+import { useDashboard } from "../../_context/DashboardContext";
 
 interface GmailComposerProps {
   senderEmail: string | null;
   onSent?: () => void;
   openOnMount?: boolean;
+  children: ReactNode;
+}
+
+type GmailComposerContextValue = {
+  openButtonRef: React.RefObject<HTMLButtonElement | null>;
+  openComposer: () => void;
+  successMessage: string | null;
+};
+
+const GmailComposerContext = createContext<GmailComposerContextValue | null>(
+  null,
+);
+
+export function useGmailComposer() {
+  const context = useContext(GmailComposerContext);
+  if (!context)
+    throw new Error("useGmailComposer must be used within GmailComposer");
+  return context;
 }
 
 const EMPTY_FORM: GmailComposerFormValue = {
@@ -44,7 +70,12 @@ function findInvalidAddress(fields: string[][]) {
   return fields.flat().find((address) => !EMAIL_PATTERN.test(address));
 }
 
-export default function GmailComposer({ senderEmail, onSent, openOnMount = false }: GmailComposerProps) {
+export default function GmailComposer({
+  senderEmail,
+  onSent,
+  openOnMount = false,
+  children,
+}: GmailComposerProps) {
   const { team } = useDashboard();
   const [form, setForm] = useState<GmailComposerFormValue>(EMPTY_FORM);
   const [isOpen, setIsOpen] = useState(false);
@@ -143,7 +174,9 @@ export default function GmailComposer({ senderEmail, onSent, openOnMount = false
       recipients:
         current.recipients.length === 1
           ? current.recipients
-          : current.recipients.filter((_, recipientIndex) => recipientIndex !== index),
+          : current.recipients.filter(
+              (_, recipientIndex) => recipientIndex !== index,
+            ),
     }));
   };
 
@@ -181,7 +214,9 @@ export default function GmailComposer({ senderEmail, onSent, openOnMount = false
     );
 
     if (duplicateAddress) {
-      setErrorMessage(`중복된 수신자 이메일을 확인해 주세요: ${duplicateAddress}`);
+      setErrorMessage(
+        `중복된 수신자 이메일을 확인해 주세요: ${duplicateAddress}`,
+      );
       return;
     }
 
@@ -224,13 +259,10 @@ export default function GmailComposer({ senderEmail, onSent, openOnMount = false
   };
 
   return (
-    <>
-      <GmailComposerLauncher
-        senderEmail={senderEmail}
-        successMessage={successMessage}
-        openButtonRef={openButtonRef}
-        onOpen={openComposer}
-      />
+    <GmailComposerContext.Provider
+      value={{ openButtonRef, openComposer, successMessage }}
+    >
+      {children}
 
       {isOpen && (
         <GmailComposerDialog
@@ -248,6 +280,6 @@ export default function GmailComposer({ senderEmail, onSent, openOnMount = false
           onSubmit={handleSubmit}
         />
       )}
-    </>
+    </GmailComposerContext.Provider>
   );
 }

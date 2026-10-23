@@ -10,13 +10,20 @@ export function useUpdateCustomerFunnel(onSuccess: () => Promise<void>) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateError, setUpdateError] = useState("");
 
-  const updateFunnel = async (_funnelId: string, request: CustomerFunnelRequest) => {
+  const updateFunnel = async (
+    _funnelId: string,
+    request: CustomerFunnelRequest,
+  ) => {
     if (!team) return false;
     setIsUpdating(true);
     setUpdateError("");
 
     try {
-      await updateCustomerFunnelStatus(request.customerId, team.id, request.status);
+      await updateCustomerFunnelStatus(
+        request.customerId,
+        team.id,
+        request.status,
+      );
       await onSuccess();
       return true;
     } catch {

@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, GitBranch, Inbox, Mail, UserPlus } from "lucide-react";
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ManageHomeResponse } from "@/types/mail";
 
@@ -10,7 +15,11 @@ type TodayActionSummaryProps = {
   isLoading: boolean;
 };
 
-export default function TodayActionSummary({ home, activeFunnels, isLoading }: TodayActionSummaryProps) {
+export default function TodayActionSummary({
+  home,
+  activeFunnels,
+  isLoading,
+}: TodayActionSummaryProps) {
   return (
     <section aria-label="오늘의 주요 지표">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -21,7 +30,7 @@ export default function TodayActionSummary({ home, activeFunnels, isLoading }: T
           unit="건"
           icon={Mail}
           isLoading={isLoading}
-          href="/dashboard/customer/mail?view=pending"
+          href="/dashboard/mail/pending"
           accent="deep"
         />
         <MetricCard
@@ -78,22 +87,41 @@ const ACCENT_CLASS = {
   deep: "bg-brand-deep/8 text-brand-deep",
 };
 
-function MetricCard({ title, description, value, unit, icon: Icon, isLoading, href, accent, dividerClass = "" }: MetricCardProps) {
+function MetricCard({
+  title,
+  description,
+  value,
+  unit,
+  icon: Icon,
+  isLoading,
+  href,
+  accent,
+  dividerClass = "",
+}: MetricCardProps) {
   const content = (
     <article className={`h-full ${dividerClass}`}>
       <CardHeader className="flex-row items-start justify-between gap-3 p-4 pb-1">
         <div>
           <CardTitle className="text-sm">{title}</CardTitle>
-          <CardDescription className="mt-0.5 text-xs leading-4">{description}</CardDescription>
+          <CardDescription className="mt-0.5 text-xs leading-4">
+            {description}
+          </CardDescription>
         </div>
-        <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${ACCENT_CLASS[accent]}`}>
+        <span
+          className={`grid size-8 shrink-0 place-items-center rounded-lg ${ACCENT_CLASS[accent]}`}
+        >
           <Icon className="size-3.5" />
         </span>
       </CardHeader>
       <CardContent className="flex items-end justify-between p-4 pt-3">
-        {isLoading ? <Skeleton className="h-8 w-20" /> : (
+        {isLoading ? (
+          <Skeleton className="h-8 w-20" />
+        ) : (
           <p className="text-2xl font-black tracking-[-0.03em] text-brand-deep">
-            {value.toLocaleString("ko-KR")}<span className="ml-1 text-mini font-medium text-brand-teal/45">{unit}</span>
+            {value.toLocaleString("ko-KR")}
+            <span className="ml-1 text-mini font-medium text-brand-teal/45">
+              {unit}
+            </span>
           </p>
         )}
         {href && <ArrowUpRight className="size-4 text-brand-teal/40" />}
@@ -101,5 +129,15 @@ function MetricCard({ title, description, value, unit, icon: Icon, isLoading, hr
     </article>
   );
 
-  return href ? <Link href={href} aria-label={`${title} ${value}${unit} 확인`} className="block h-full">{content}</Link> : content;
+  return href ? (
+    <Link
+      href={href}
+      aria-label={`${title} ${value}${unit} 확인`}
+      className="block h-full"
+    >
+      {content}
+    </Link>
+  ) : (
+    content
+  );
 }

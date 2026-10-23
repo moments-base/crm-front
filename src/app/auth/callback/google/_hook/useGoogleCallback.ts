@@ -40,7 +40,9 @@ export function useGoogleCallback() {
       .catch((callbackError: unknown) => {
         console.error("Google OAuth callback failed:", callbackError);
         setStatus("error");
-        setErrorMessage("로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        setErrorMessage(
+          "로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        );
       });
   }, [handleGoogleCallback, router, searchParams]);
 

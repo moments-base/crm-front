@@ -16,7 +16,11 @@ export function useCreateCustomerFunnel(onSuccess: () => Promise<void>) {
     setCreateError("");
 
     try {
-      await updateCustomerFunnelStatus(request.customerId, team.id, request.status);
+      await updateCustomerFunnelStatus(
+        request.customerId,
+        team.id,
+        request.status,
+      );
       await onSuccess();
       return true;
     } catch {
