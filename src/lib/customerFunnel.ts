@@ -1,5 +1,8 @@
 import type { CustomerListResponse } from "@/types/customer";
-import type { CustomerFunnelResponse, CustomerFunnelStatus } from "@/types/funnel";
+import type {
+  CustomerFunnelResponse,
+  CustomerFunnelStatus,
+} from "@/types/funnel";
 
 const FUNNEL_STATUSES = new Set<CustomerFunnelStatus>([
   "POTENTIAL",

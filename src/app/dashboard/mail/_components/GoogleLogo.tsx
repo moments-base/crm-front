@@ -4,11 +4,7 @@ export type GoogleLogoProps = {
 
 export default function GoogleLogo({ className = "h-6 w-6" }: GoogleLogoProps) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M21.6 12.23c0-.71-.06-1.24-.2-1.8h-9.18v3.27h5.39a4.7 4.7 0 0 1-2 3.03l-.02.11 2.9 2.24.2.02c1.83-1.69 2.91-4.18 2.91-6.87Z"

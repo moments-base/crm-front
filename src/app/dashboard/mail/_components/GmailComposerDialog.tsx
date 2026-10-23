@@ -1,4 +1,4 @@
-import type { FormEvent, MouseEvent, RefObject } from 'react';
+import type { FormEvent, MouseEvent, RefObject } from "react";
 import {
   CircleAlert,
   Code2,
@@ -108,7 +108,10 @@ export default function GmailComposerDialog({
         </div>
 
         <form onSubmit={onSubmit} className="overflow-y-auto p-5 sm:p-6">
-          <fieldset disabled={isSending} className="space-y-4 disabled:opacity-70">
+          <fieldset
+            disabled={isSending}
+            className="space-y-4 disabled:opacity-70"
+          >
             <section className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/[0.035] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
@@ -219,7 +222,9 @@ export default function GmailComposerDialog({
                 value={form.body}
                 onChange={(event) => onFieldChange("body", event.target.value)}
                 placeholder={
-                  form.html ? "HTML 내용을 입력하세요." : "메일 내용을 입력하세요."
+                  form.html
+                    ? "HTML 내용을 입력하세요."
+                    : "메일 내용을 입력하세요."
                 }
                 className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/15"
               />
@@ -229,7 +234,9 @@ export default function GmailComposerDialog({
               <input
                 type="checkbox"
                 checked={form.html}
-                onChange={(event) => onFieldChange("html", event.target.checked)}
+                onChange={(event) =>
+                  onFieldChange("html", event.target.checked)
+                }
                 className="h-4 w-4 rounded border-slate-300 accent-brand-cyan"
               />
               <Code2 className="h-3.5 w-3.5" />

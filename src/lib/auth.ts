@@ -2,7 +2,8 @@
  * Google OAuth 2.0 Helper Utilities
  */
 
-export const GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
+export const GOOGLE_AUTH_ENDPOINT =
+  "https://accounts.google.com/o/oauth2/v2/auth";
 
 export function getGoogleClientId(): string {
   return process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
@@ -22,7 +23,8 @@ export function getGoogleRedirectUri(): string {
  * CSRF 방지를 위한 무작위 state 문자열 생성 및 sessionStorage 보관
  */
 export function generateOAuthState(): string {
-  const state = Math.random().toString(36).substring(2) + Date.now().toString(36);
+  const state =
+    Math.random().toString(36).substring(2) + Date.now().toString(36);
   if (typeof window !== "undefined") {
     sessionStorage.setItem("google_oauth_state", state);
   }

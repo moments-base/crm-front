@@ -1,4 +1,4 @@
-import { CheckCircle2, LoaderCircle } from 'lucide-react';
+import { CheckCircle2, LoaderCircle } from "lucide-react";
 import GoogleLogo from "./GoogleLogo";
 
 interface GmailConnectionPromptProps {
@@ -23,13 +23,15 @@ export default function GmailConnectionPrompt({
           <GoogleLogo className="h-8 w-8" />
         </span>
 
-        <p className="mt-6 text-xs font-bold text-brand-cyan">GMAIL 연결 필요</p>
+        <p className="mt-6 text-xs font-bold text-brand-cyan">
+          GMAIL 연결 필요
+        </p>
         <h2 className="mt-2 text-xl font-extrabold tracking-tight text-brand-deep sm:text-2xl">
           Gmail 계정을 연결해 주세요
         </h2>
         <p className="mt-3 max-w-md text-sm leading-6 text-brand-teal/65">
-          이메일 기능을 사용하려면 먼저 Google 계정 연결이 필요합니다.
-          연결 후 바로 메일을 작성할 수 있어요.
+          이메일 기능을 사용하려면 먼저 Google 계정 연결이 필요합니다. 연결 후
+          바로 메일을 작성할 수 있어요.
         </p>
 
         <button
@@ -43,13 +45,18 @@ export default function GmailConnectionPrompt({
           ) : (
             <GoogleLogo className="h-4.5 w-4.5" />
           )}
-          {isConnecting ? "Google 인증 화면 여는 중..." : "Google 계정 연결하기"}
+          {isConnecting
+            ? "Google 인증 화면 여는 중..."
+            : "Google 계정 연결하기"}
         </button>
       </div>
 
       <div className="grid gap-3 border-t border-brand-teal/10 bg-brand-cyan/[0.035] px-6 py-5 sm:grid-cols-3 sm:px-8">
         {connectionBenefits.map((benefit) => (
-          <div key={benefit} className="flex items-start gap-2 text-mini leading-5 text-brand-teal/70">
+          <div
+            key={benefit}
+            className="flex items-start gap-2 text-mini leading-5 text-brand-teal/70"
+          >
             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-cyan" />
             <span>{benefit}</span>
           </div>

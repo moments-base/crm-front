@@ -9,7 +9,10 @@ export function useHomeCustomers(teamId?: string) {
     teamId ? `/api/customers?teamId=${teamId}` : undefined,
   );
   const recentCustomers = useMemo(
-    () => [...resource.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5),
+    () =>
+      [...resource.items]
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .slice(0, 5),
     [resource.items],
   );
 

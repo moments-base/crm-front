@@ -31,26 +31,29 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
   const [teams, setTeams] = useState<TeamType[]>([]);
   const [isTeamsLoading, setIsTeamsLoading] = useState(true);
 
-  const updateTeamName = useCallback(async (name: string) => {
-    if (!team) {
-      throw new Error("수정할 팀이 없습니다.");
-    }
+  const updateTeamName = useCallback(
+    async (name: string) => {
+      if (!team) {
+        throw new Error("수정할 팀이 없습니다.");
+      }
 
-    const updatedTeam = await apiCaller.put<TeamType, UpdateTeamNameRequest>(
-      `/api/teams/${encodeURIComponent(team.id)}`,
-      { name },
-    );
-    const nextTeam = { ...team, ...updatedTeam, name };
+      const updatedTeam = await apiCaller.put<TeamType, UpdateTeamNameRequest>(
+        `/api/teams/${encodeURIComponent(team.id)}`,
+        { name },
+      );
+      const nextTeam = { ...team, ...updatedTeam, name };
 
-    setTeam(nextTeam);
-    setTeams((currentTeams) =>
-      currentTeams.map((currentTeam) =>
-        currentTeam.id === nextTeam.id ? nextTeam : currentTeam,
-      ),
-    );
+      setTeam(nextTeam);
+      setTeams((currentTeams) =>
+        currentTeams.map((currentTeam) =>
+          currentTeam.id === nextTeam.id ? nextTeam : currentTeam,
+        ),
+      );
 
-    return nextTeam;
-  }, [team]);
+      return nextTeam;
+    },
+    [team],
+  );
 
   useEffect(() => {
     let active = true;
@@ -92,7 +95,9 @@ export function useDashboard() {
   const context = useContext(DashboardContext);
 
   if (!context) {
-    throw new Error("useDashboard는 DashboardProvider 내부에서 사용해야 합니다.");
+    throw new Error(
+      "useDashboard는 DashboardProvider 내부에서 사용해야 합니다.",
+    );
   }
 
   return context;

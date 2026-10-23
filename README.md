@@ -3,6 +3,7 @@
 Next.js 16 (React 19, TailwindCSS, TypeScript) 기반의 B2B CRM 프론트엔드 애플리케이션입니다.
 
 ## 1. 기술 스택
+
 - Framework: Next.js 16 (App Router, Turbopack)
 - Library: React 19, Lucide React, Recharts
 - HTTP Client: Axios
@@ -12,7 +13,9 @@ Next.js 16 (React 19, TailwindCSS, TypeScript) 기반의 B2B CRM 프론트엔드
 ## 2. 실행 방법
 
 ### 백엔드 (Spring Boot 4 / Java 26)
+
 백엔드 폴더(`d:\code\mvp-back`)에서 아래 명령으로 구동합니다:
+
 ```bash
 # Windows
 .\gradlew.bat bootRun
@@ -20,18 +23,22 @@ Next.js 16 (React 19, TailwindCSS, TypeScript) 기반의 B2B CRM 프론트엔드
 # macOS / Linux
 ./gradlew bootRun
 ```
+
 - REST API Server: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - H2 Console: `http://localhost:8080/h2-console`
 
 ### 프론트엔드 (Next.js 16)
+
 ```bash
 npm install
 npm run dev
 ```
+
 - Web Application: `http://localhost:3000`
 
 ## 3. 백엔드 연동 및 Axios 클라이언트
+
 - 통신 라이브러리: **Axios** (`src/lib/axiosClient.ts`, `src/lib/api.ts`)
 - 백엔드 주소 환경변수: `NEXT_PUBLIC_API_BASE_URL=http://localhost:8080` (.env.local)
 - 주요 연동 엔드포인트:

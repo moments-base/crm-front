@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import type { CustomerFunnelResponse, CustomerFunnelStatus } from "@/types/funnel";
+import type {
+  CustomerFunnelResponse,
+  CustomerFunnelStatus,
+} from "@/types/funnel";
 import CustomerFunnelCard from "./CustomerFunnelCard";
 
 interface StageDisplayConfig {
@@ -13,10 +16,30 @@ interface StageDisplayConfig {
 }
 
 export const STAGES: StageDisplayConfig[] = [
-  { id: "POTENTIAL", label: "연락", lineClass: "bg-primary", pillClass: "bg-primary/10 text-primary" },
-  { id: "INTERESTED", label: "답장", lineClass: "bg-sub", pillClass: "bg-sub/10 text-sub" },
-  { id: "ACTIVE", label: "검토", lineClass: "bg-accent", pillClass: "bg-accent/15 text-primary" },
-  { id: "LOYAL", label: "계약", lineClass: "bg-highlight", pillClass: "bg-highlight/15 text-highlight" },
+  {
+    id: "POTENTIAL",
+    label: "연락",
+    lineClass: "bg-primary",
+    pillClass: "bg-primary/10 text-primary",
+  },
+  {
+    id: "INTERESTED",
+    label: "답장",
+    lineClass: "bg-sub",
+    pillClass: "bg-sub/10 text-sub",
+  },
+  {
+    id: "ACTIVE",
+    label: "검토",
+    lineClass: "bg-accent",
+    pillClass: "bg-accent/15 text-primary",
+  },
+  {
+    id: "LOYAL",
+    label: "계약",
+    lineClass: "bg-highlight",
+    pillClass: "bg-highlight/15 text-highlight",
+  },
 ];
 
 interface CustomerFunnelBoxProps {
@@ -24,7 +47,10 @@ interface CustomerFunnelBoxProps {
   isLoading?: boolean;
   onSelectFunnel: (funnel: CustomerFunnelResponse) => void;
   onOpenCreate: (status: CustomerFunnelStatus) => void;
-  onMoveFunnel: (funnelId: string, status: CustomerFunnelStatus) => void | Promise<void>;
+  onMoveFunnel: (
+    funnelId: string,
+    status: CustomerFunnelStatus,
+  ) => void | Promise<void>;
 }
 
 export default function CustomerFunnelBox({
@@ -36,7 +62,9 @@ export default function CustomerFunnelBox({
 }: CustomerFunnelBoxProps) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dropStage, setDropStage] = useState<CustomerFunnelStatus | null>(null);
-  const [mobileActiveStage, setMobileActiveStage] = useState<CustomerFunnelStatus | "ALL">("ALL");
+  const [mobileActiveStage, setMobileActiveStage] = useState<
+    CustomerFunnelStatus | "ALL"
+  >("ALL");
 
   const handleDrop = async (status: CustomerFunnelStatus) => {
     if (!draggedId) return;
@@ -46,9 +74,10 @@ export default function CustomerFunnelBox({
     await onMoveFunnel(targetId, status);
   };
 
-  const visibleStages = mobileActiveStage === "ALL" 
-    ? STAGES 
-    : STAGES.filter((s) => s.id === mobileActiveStage);
+  const visibleStages =
+    mobileActiveStage === "ALL"
+      ? STAGES
+      : STAGES.filter((s) => s.id === mobileActiveStage);
 
   return (
     <>
@@ -66,7 +95,9 @@ export default function CustomerFunnelBox({
           <span>전체</span>
           <span
             className={`rounded-full px-1.5 py-0.2 text-mini font-extrabold ${
-              mobileActiveStage === "ALL" ? "bg-white/20 text-white" : "bg-slate-100 text-sub"
+              mobileActiveStage === "ALL"
+                ? "bg-white/20 text-white"
+                : "bg-slate-100 text-sub"
             }`}
           >
             {funnels.length}
@@ -74,7 +105,9 @@ export default function CustomerFunnelBox({
         </button>
 
         {STAGES.map((stage) => {
-          const count = funnels.filter((item) => item.status === stage.id).length;
+          const count = funnels.filter(
+            (item) => item.status === stage.id,
+          ).length;
           const isActive = mobileActiveStage === stage.id;
           return (
             <button
@@ -105,13 +138,22 @@ export default function CustomerFunnelBox({
         {visibleStages.map((stage) => {
           const items = funnels.filter((item) => item.status === stage.id);
           return (
-            <div key={stage.id} className="rounded-2xl border border-primary/10 bg-slate-50/50 p-3">
+            <div
+              key={stage.id}
+              className="rounded-2xl border border-primary/10 bg-slate-50/50 p-3"
+            >
               {/* Stage Header */}
               <div className="mb-3 flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                  <span className={`h-2.5 w-2.5 rounded-full ${stage.lineClass}`} />
-                  <h2 className="text-xs font-bold text-primary">{stage.label}</h2>
-                  <span className={`rounded-full px-1.5 py-0.5 text-mini font-bold ${stage.pillClass}`}>
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full ${stage.lineClass}`}
+                  />
+                  <h2 className="text-xs font-bold text-primary">
+                    {stage.label}
+                  </h2>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-mini font-bold ${stage.pillClass}`}
+                  >
                     {items.length}
                   </span>
                 </div>
@@ -165,7 +207,9 @@ export default function CustomerFunnelBox({
                 setDropStage(stage.id);
               }}
               onDragLeave={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                if (
+                  !event.currentTarget.contains(event.relatedTarget as Node)
+                ) {
                   setDropStage(null);
                 }
               }}
@@ -183,14 +227,18 @@ export default function CustomerFunnelBox({
                     <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
                       {stage.label}
                     </h2>
-                    <span className={`grid h-5 min-w-[20px] place-items-center rounded-full px-1.5 text-mini font-bold ${stage.pillClass}`}>
+                    <span
+                      className={`grid h-5 min-w-[20px] place-items-center rounded-full px-1.5 text-mini font-bold ${stage.pillClass}`}
+                    >
                       {items.length}
                     </span>
                   </div>
                 </div>
 
                 {/* Color Accent Bar Line */}
-                <div className={`h-[3px] w-full rounded-full ${stage.lineClass}`} />
+                <div
+                  className={`h-[3px] w-full rounded-full ${stage.lineClass}`}
+                />
               </div>
 
               {/* Card List */}

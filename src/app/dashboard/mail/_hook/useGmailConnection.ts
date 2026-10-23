@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GmailConnectionResponse } from "@/types/mail";
@@ -17,7 +17,9 @@ export function useGmailConnection() {
   const { team, isTeamsLoading } = useDashboard();
   const teamId = team?.id;
   const initializedTeamId = useRef<string | null>(null);
-  const [connection, setConnection] = useState<GmailConnectionResponse | null>(null);
+  const [connection, setConnection] = useState<GmailConnectionResponse | null>(
+    null,
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [error, setError] = useState("");

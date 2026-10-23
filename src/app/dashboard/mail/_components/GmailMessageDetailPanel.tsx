@@ -1,5 +1,6 @@
-'use client';
+"use client";
 
+import { createPortal } from "react-dom";
 import { Eye, Mail, X } from "lucide-react";
 import GmailConversationPanel from "./GmailConversationPanel";
 
@@ -43,7 +44,9 @@ export default function GmailMessageDetailPanel({
   onClose,
   onReplySent,
 }: GmailMessageDetailPanelProps) {
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <>
       <button
         type="button"
@@ -60,8 +63,13 @@ export default function GmailMessageDetailPanel({
         >
           <header className="flex items-start justify-between gap-4 border-b border-primary/10 px-5 py-5 sm:px-7 sm:py-6">
             <div className="min-w-0 flex-1">
-              <p className="text-mini font-bold tracking-wider text-sub">EMAIL CONVERSATION</p>
-              <h2 id="email-detail-title" className="mt-1 break-words text-base font-bold leading-6 text-primary sm:text-lg">
+              <p className="text-mini font-bold tracking-wider text-sub">
+                EMAIL CONVERSATION
+              </p>
+              <h2
+                id="email-detail-title"
+                className="mt-1 break-words text-base font-bold leading-6 text-primary sm:text-lg"
+              >
                 {subject || "제목 없음"}
               </h2>
             </div>
@@ -85,8 +93,12 @@ export default function GmailMessageDetailPanel({
                 <MessageMeta label="보낸 사람" values={[senderEmail]} />
                 <MessageMeta label="받는 사람" values={recipients} />
                 {cc.length > 0 && <MessageMeta label="참조" values={cc} />}
-                {bcc.length > 0 && <MessageMeta label="숨은 참조" values={bcc} />}
-                <dt className="font-semibold text-brand-teal/60">{timestampLabel}</dt>
+                {bcc.length > 0 && (
+                  <MessageMeta label="숨은 참조" values={bcc} />
+                )}
+                <dt className="font-semibold text-brand-teal/60">
+                  {timestampLabel}
+                </dt>
                 <dd className="text-slate-700">{formatDate(timestamp)}</dd>
               </dl>
 
@@ -97,7 +109,10 @@ export default function GmailMessageDetailPanel({
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {openedAt.map((date, index) => (
-                      <span key={`${date}-${index}`} className="rounded-lg bg-white px-2 py-1 text-mini font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                      <span
+                        key={`${date}-${index}`}
+                        className="rounded-lg bg-white px-2 py-1 text-mini font-semibold text-emerald-700 ring-1 ring-emerald-200"
+                      >
                         {formatDate(date)}
                       </span>
                     ))}
@@ -106,11 +121,15 @@ export default function GmailMessageDetailPanel({
               )}
             </section>
 
-            <GmailConversationPanel messageId={messageId} onReplySent={onReplySent} />
+            <GmailConversationPanel
+              messageId={messageId}
+              onReplySent={onReplySent}
+            />
           </div>
         </aside>
       </div>
-    </>
+    </>,
+    document.body,
   );
 }
 
@@ -121,7 +140,10 @@ function MessageMeta({ label, values }: { label: string; values: string[] }) {
       <dd className="flex min-w-0 flex-wrap gap-1.5 text-slate-700">
         {values.length > 0 ? (
           values.map((value) => (
-            <span key={value} className="max-w-full break-all rounded-md bg-white px-2 py-1 ring-1 ring-slate-200">
+            <span
+              key={value}
+              className="max-w-full break-all rounded-md bg-white px-2 py-1 ring-1 ring-slate-200"
+            >
               {value}
             </span>
           ))

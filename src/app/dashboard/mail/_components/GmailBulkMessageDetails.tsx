@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useMemo, useState } from "react";
 import {
@@ -88,8 +88,14 @@ export default function GmailBulkMessageDetails({
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-center">
         <CircleAlert className="mx-auto h-5 w-5 text-red-500" />
-        <p role="alert" className="mt-2 text-xs text-red-700">{error}</p>
-        <button type="button" onClick={() => void loadDetail()} className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+        <p role="alert" className="mt-2 text-xs text-red-700">
+          {error}
+        </p>
+        <button
+          type="button"
+          onClick={() => void loadDetail()}
+          className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-semibold text-red-700 ring-1 ring-red-200"
+        >
           <RefreshCw className="h-3 w-3" />
           다시 불러오기
         </button>
@@ -99,74 +105,137 @@ export default function GmailBulkMessageDetails({
 
   return (
     <>
-    <div>
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-mini font-semibold text-brand-teal/60">수신자별 발송 결과</p>
-        <button type="button" onClick={() => void loadDetail()} disabled={isLoading} aria-label="수신자별 발송 결과 새로고침" className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white hover:text-brand-teal disabled:opacity-50">
-          <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-        </button>
-      </div>
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-mini font-semibold text-brand-teal/60">
+            수신자별 발송 결과
+          </p>
+          <button
+            type="button"
+            onClick={() => void loadDetail()}
+            disabled={isLoading}
+            aria-label="수신자별 발송 결과 새로고침"
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white hover:text-brand-teal disabled:opacity-50"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`}
+            />
+          </button>
+        </div>
 
-      {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
-      )}
+        {error && (
+          <p
+            role="alert"
+            className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700"
+          >
+            {error}
+          </p>
+        )}
 
-      <div className="mt-3 grid gap-2 sm:grid-cols-3">
-        <SummaryCard icon={Users} label="전체 발송" value={`${messages.length}명`} />
-        <SummaryCard icon={Eye} label="열람 추정" value={`${openedCount}명 · ${openRate}%`} tone="emerald" />
-        <SummaryCard icon={MessageCircleReply} label="답장" value={`${replyCount}명`} tone="amber" />
-      </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <SummaryCard
+            icon={Users}
+            label="전체 발송"
+            value={`${messages.length}명`}
+          />
+          <SummaryCard
+            icon={Eye}
+            label="열람 추정"
+            value={`${openedCount}명 · ${openRate}%`}
+            tone="emerald"
+          />
+          <SummaryCard
+            icon={MessageCircleReply}
+            label="답장"
+            value={`${replyCount}명`}
+            tone="amber"
+          />
+        </div>
 
-      {messages.length === 0 ? (
-        <p className="mt-4 rounded-xl border border-slate-200 bg-white p-5 text-center text-xs text-slate-500">이 발송 묶음에 포함된 메일이 없습니다.</p>
-      ) : (
-        <ul className="mt-4 space-y-2">
-          {messages.map((message) => {
-            const hasReply = message.hasReply || repliedMessageIds.has(message.messageId);
+        {messages.length === 0 ? (
+          <p className="mt-4 rounded-xl border border-slate-200 bg-white p-5 text-center text-xs text-slate-500">
+            이 발송 묶음에 포함된 메일이 없습니다.
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-2">
+            {messages.map((message) => {
+              const hasReply =
+                message.hasReply || repliedMessageIds.has(message.messageId);
 
-            return (
-              <li key={message.messageId} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <button type="button" aria-haspopup="dialog" onClick={() => onToggleMessage(message.messageId)} className="group grid w-full gap-2 px-4 py-3 text-left hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />
-                      <span className="truncate text-xs font-semibold text-brand-deep">{getRecipientSummary(message)}</span>
-                      {hasReply && <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-mini font-bold text-amber-700">답장 있음</span>}
+              return (
+                <li
+                  key={message.messageId}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => onToggleMessage(message.messageId)}
+                    className="group grid w-full gap-2 px-4 py-3 text-left hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4"
+                  >
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2">
+                        <Mail className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />
+                        <span className="truncate text-xs font-semibold text-brand-deep">
+                          {getRecipientSummary(message)}
+                        </span>
+                        {hasReply && (
+                          <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-mini font-bold text-amber-700">
+                            답장 있음
+                          </span>
+                        )}
+                      </span>
+                      <span className="mt-1 block truncate pl-5 text-mini text-slate-400">
+                        {message.subject || "제목 없음"}
+                      </span>
                     </span>
-                    <span className="mt-1 block truncate pl-5 text-mini text-slate-400">{message.subject || "제목 없음"}</span>
-                  </span>
-                  <span className="flex items-center justify-between gap-3 sm:justify-end">
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-mini font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
-                      <Eye className="h-3 w-3" />
-                      {message.opened ? `${message.openCount}회 열람` : "미열람"}
+                    <span className="flex items-center justify-between gap-3 sm:justify-end">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-mini font-bold ${message.opened ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}
+                      >
+                        <Eye className="h-3 w-3" />
+                        {message.opened
+                          ? `${message.openCount}회 열람`
+                          : "미열람"}
+                      </span>
+                      <time
+                        className="text-mini text-slate-400"
+                        dateTime={message.sentAt}
+                      >
+                        {formatDate(message.sentAt)}
+                      </time>
+                      <ChevronRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-cyan" />
                     </span>
-                    <time className="text-mini text-slate-400" dateTime={message.sentAt}>{formatDate(message.sentAt)}</time>
-                    <ChevronRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-cyan" />
-                  </span>
-                </button>
-              </li>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+      {selectedMessage && (
+        <GmailMessageDetailPanel
+          messageId={selectedMessage.messageId}
+          subject={selectedMessage.subject}
+          senderEmail={selectedMessage.senderEmail}
+          recipients={selectedMessage.to}
+          cc={selectedMessage.cc}
+          bcc={selectedMessage.bcc}
+          timestamp={selectedMessage.sentAt}
+          timestampLabel="보낸 시각"
+          openedAt={
+            Array.isArray(selectedMessage.openedAt)
+              ? selectedMessage.openedAt
+              : []
+          }
+          onClose={() => onToggleMessage(selectedMessage.messageId)}
+          onReplySent={() => {
+            setRepliedMessageIds((current) =>
+              new Set(current).add(selectedMessage.messageId),
             );
-          })}
-        </ul>
+          }}
+        />
       )}
-    </div>
-    {selectedMessage && (
-      <GmailMessageDetailPanel
-        messageId={selectedMessage.messageId}
-        subject={selectedMessage.subject}
-        senderEmail={selectedMessage.senderEmail}
-        recipients={selectedMessage.to}
-        cc={selectedMessage.cc}
-        bcc={selectedMessage.bcc}
-        timestamp={selectedMessage.sentAt}
-        timestampLabel="보낸 시각"
-        openedAt={Array.isArray(selectedMessage.openedAt) ? selectedMessage.openedAt : []}
-        onClose={() => onToggleMessage(selectedMessage.messageId)}
-        onReplySent={() => {
-          setRepliedMessageIds((current) => new Set(current).add(selectedMessage.messageId));
-        }}
-      />
-    )}
     </>
   );
 }
@@ -178,16 +247,24 @@ interface SummaryCardProps {
   tone?: "default" | "emerald" | "amber";
 }
 
-function SummaryCard({ icon: Icon, label, value, tone = "default" }: SummaryCardProps) {
-  const toneClass = tone === "emerald"
-    ? "bg-emerald-50 text-emerald-700"
-    : tone === "amber"
-      ? "bg-amber-50 text-amber-700"
-      : "bg-brand-cyan/10 text-brand-teal";
+function SummaryCard({
+  icon: Icon,
+  label,
+  value,
+  tone = "default",
+}: SummaryCardProps) {
+  const toneClass =
+    tone === "emerald"
+      ? "bg-emerald-50 text-emerald-700"
+      : tone === "amber"
+        ? "bg-amber-50 text-amber-700"
+        : "bg-brand-cyan/10 text-brand-teal";
 
   return (
     <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3">
-      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${toneClass}`}>
+      <span
+        className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${toneClass}`}
+      >
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div>
@@ -197,4 +274,3 @@ function SummaryCard({ icon: Icon, label, value, tone = "default" }: SummaryCard
     </div>
   );
 }
-

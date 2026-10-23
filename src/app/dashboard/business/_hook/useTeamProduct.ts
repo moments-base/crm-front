@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import apiCaller from "@/lib/apiCaller";
-import type {
-  TeamProductRequest,
-  TeamProductResponse,
-} from "@/types/business";
+import type { TeamProductRequest, TeamProductResponse } from "@/types/business";
 import { useDashboard } from "../../_context/DashboardContext";
 
 export function useTeamProduct() {
@@ -72,15 +69,16 @@ export function useTeamProduct() {
 
     try {
       const request: TeamProductRequest = { summary };
-      const savedProduct = productId && productTeamId === team.id
-        ? await apiCaller.put<TeamProductResponse, TeamProductRequest>(
-            `/api/team-products/${encodeURIComponent(productId)}?teamId=${encodeURIComponent(team.id)}`,
-            request,
-          )
-        : await apiCaller.post<TeamProductResponse, TeamProductRequest>(
-            `/api/team-products?teamId=${encodeURIComponent(team.id)}`,
-            request,
-          );
+      const savedProduct =
+        productId && productTeamId === team.id
+          ? await apiCaller.put<TeamProductResponse, TeamProductRequest>(
+              `/api/team-products/${encodeURIComponent(productId)}?teamId=${encodeURIComponent(team.id)}`,
+              request,
+            )
+          : await apiCaller.post<TeamProductResponse, TeamProductRequest>(
+              `/api/team-products?teamId=${encodeURIComponent(team.id)}`,
+              request,
+            );
 
       setProductId(savedProduct.id);
       setProductTeamId(team.id);

@@ -73,7 +73,10 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const [post, posts] = await Promise.all([getBlogPost(slug), getAllBlogPosts()]);
+  const [post, posts] = await Promise.all([
+    getBlogPost(slug),
+    getAllBlogPosts(),
+  ]);
 
   if (!post) {
     notFound();
@@ -110,9 +113,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ...(post.thumbnailUrl
       ? { image: new URL(post.thumbnailUrl, siteUrl).toString() }
       : {}),
-    ...(post.keywords.length
-      ? { keywords: post.keywords.join(", ") }
-      : {}),
+    ...(post.keywords.length ? { keywords: post.keywords.join(", ") } : {}),
   };
 
   return (
@@ -146,7 +147,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500">
               <div className="flex items-center gap-1.5">
                 <User className="w-4 h-4 text-slate-400" />
-                <span className="font-medium text-slate-700">{post.author}</span>
+                <span className="font-medium text-slate-700">
+                  {post.author}
+                </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-slate-400" />

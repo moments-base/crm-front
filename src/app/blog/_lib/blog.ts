@@ -71,11 +71,17 @@ function getDescription(dataDescription: unknown, content: string): string {
 
 function getTags(dataTags: unknown): string[] {
   if (Array.isArray(dataTags)) {
-    return dataTags.map(String).map((tag) => tag.trim()).filter(Boolean);
+    return dataTags
+      .map(String)
+      .map((tag) => tag.trim())
+      .filter(Boolean);
   }
 
   if (typeof dataTags === "string") {
-    return dataTags.split(",").map((tag) => tag.trim()).filter(Boolean);
+    return dataTags
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
   }
 
   return [];
@@ -123,7 +129,7 @@ function getValidDate(dataDate: unknown, filePath: string): string {
  */
 async function parseMarkdownPost(
   filePath: string,
-  slug: string
+  slug: string,
 ): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
@@ -241,7 +247,8 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
           keywords: keywords.length ? keywords : tags,
           date,
           modifiedDate,
-          author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
+          author:
+            typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
           tags,
           thumbnailUrl,
         });
@@ -281,7 +288,8 @@ export async function getAllBlogPosts(): Promise<BlogPostMeta[]> {
           keywords: keywords.length ? keywords : tags,
           date,
           modifiedDate,
-          author: typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
+          author:
+            typeof data.author === "string" ? data.author : DEFAULT_AUTHOR,
           tags,
           thumbnailUrl,
         });

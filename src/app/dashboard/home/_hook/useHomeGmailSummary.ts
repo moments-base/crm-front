@@ -11,7 +11,8 @@ const EMPTY_SUMMARY: GmailManageSummaryResponse = {
 };
 
 export function useHomeGmailSummary(teamId?: string) {
-  const [summary, setSummary] = useState<GmailManageSummaryResponse>(EMPTY_SUMMARY);
+  const [summary, setSummary] =
+    useState<GmailManageSummaryResponse>(EMPTY_SUMMARY);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 

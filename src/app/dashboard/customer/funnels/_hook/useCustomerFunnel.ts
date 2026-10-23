@@ -29,9 +29,13 @@ export function useCustomerFunnel() {
       const customersResponse = await apiCaller.get<CustomerListResponse[]>(
         `/api/customers?teamId=${encodeURIComponent(team.id)}`,
       );
-      setFunnels((customersResponse || []).map(customerToFunnel).filter(
-        (funnel): funnel is CustomerFunnelResponse => funnel !== null,
-      ));
+      setFunnels(
+        (customersResponse || [])
+          .map(customerToFunnel)
+          .filter(
+            (funnel): funnel is CustomerFunnelResponse => funnel !== null,
+          ),
+      );
       setCustomers(customersResponse || []);
     } catch {
       setError("고객 퍼널 목록을 불러오지 못했습니다.");

@@ -1,4 +1,3 @@
-
 export const STORAGE_KEY_TOKEN = "auth_token";
 
 /**
@@ -17,7 +16,7 @@ export function setAuthToken(token: string): void {
   const cleanToken = token.replace(/^Bearer\s+/i, "").trim();
   localStorage.setItem(STORAGE_KEY_TOKEN, cleanToken);
   window.dispatchEvent(
-    new CustomEvent("auth:token-changed", { detail: cleanToken })
+    new CustomEvent("auth:token-changed", { detail: cleanToken }),
   );
 }
 

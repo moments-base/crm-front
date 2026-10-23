@@ -4,7 +4,9 @@ type LegacyCallbackPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function LegacyGmailCallbackPage({ searchParams }: LegacyCallbackPageProps) {
+export default async function LegacyGmailCallbackPage({
+  searchParams,
+}: LegacyCallbackPageProps) {
   const current = await searchParams;
   const next = new URLSearchParams();
 
@@ -14,5 +16,9 @@ export default async function LegacyGmailCallbackPage({ searchParams }: LegacyCa
   });
 
   const query = next.toString();
-  redirect(query ? `/dashboard/mail/google/callback?${query}` : "/dashboard/mail/google/callback");
+  redirect(
+    query
+      ? `/dashboard/mail/google/callback?${query}`
+      : "/dashboard/mail/google/callback",
+  );
 }

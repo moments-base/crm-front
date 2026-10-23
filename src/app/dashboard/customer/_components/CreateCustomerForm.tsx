@@ -14,17 +14,13 @@ export default function CreateCustomerForm({
   setOpenCreateForm,
 }: CreateCustomerFormProps) {
   const [showDetails, setShowDetails] = useState<boolean>(false);
-  const {
-    isSaving,
-    form,
-    createCustomer,
-    updateForm,
-  } = useCreateCustomerForm({ callback: reload, setOpenCreateForm });
+  const { isSaving, form, createCustomer, updateForm } = useCreateCustomerForm({
+    callback: reload,
+    setOpenCreateForm,
+  });
 
   const hasDetailedInfo = Boolean(
-    form.affiliation?.trim() ||
-    form.email?.trim() ||
-    form.phoneNumber?.trim()
+    form.affiliation?.trim() || form.email?.trim() || form.phoneNumber?.trim(),
   );
 
   return (
@@ -43,8 +39,13 @@ export default function CreateCustomerForm({
         {/* Header */}
         <header className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <p className="text-mini font-bold tracking-wider text-sub">CUSTOMER REGISTRATION</p>
-            <h2 id="create-customer-title" className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg">
+            <p className="text-mini font-bold tracking-wider text-sub">
+              CUSTOMER REGISTRATION
+            </p>
+            <h2
+              id="create-customer-title"
+              className="mt-0.5 text-base font-bold text-primary sm:mt-1 sm:text-lg"
+            >
               새 고객 등록
             </h2>
           </div>
@@ -95,7 +96,9 @@ export default function CreateCustomerForm({
                 ) : (
                   <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                 )}
-                <span>{showDetails ? "세부 정보 접기" : "세부 정보 추가 (선택)"}</span>
+                <span>
+                  {showDetails ? "세부 정보 접기" : "세부 정보 추가 (선택)"}
+                </span>
                 {hasDetailedInfo && !showDetails && (
                   <span className="ml-1 rounded-md bg-sub/10 px-1.5 py-0.5 text-mini font-bold text-sub">
                     작성 중

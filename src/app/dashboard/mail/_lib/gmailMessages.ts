@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from "axios";
 import apiCaller from "@/lib/apiCaller";
 import type {
   GmailBulkMessageDetail,
@@ -28,9 +28,12 @@ export function getSentGmailMessages(teamId: string) {
 }
 
 export function getGmailBulkMessages(teamId: string) {
-  return apiCaller.get<GmailBulkMessageListItem[]>(GMAIL_BULK_MESSAGES_ENDPOINT, {
-    params: { teamId },
-  });
+  return apiCaller.get<GmailBulkMessageListItem[]>(
+    GMAIL_BULK_MESSAGES_ENDPOINT,
+    {
+      params: { teamId },
+    },
+  );
 }
 
 export function getGmailBulkMessageDetail(
@@ -81,7 +84,5 @@ export function getGmailMessageErrorMessage(
     }
   }
 
-  return error instanceof Error && error.message
-    ? error.message
-    : fallback;
+  return error instanceof Error && error.message ? error.message : fallback;
 }

@@ -76,7 +76,10 @@ export default function CustomerMemoSection({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MessageSquareText className="h-4 w-4 text-sub" />
-          <h3 id="customer-memo-title" className="text-xs font-bold text-primary">
+          <h3
+            id="customer-memo-title"
+            className="text-xs font-bold text-primary"
+          >
             고객 메모 및 상담 일지
           </h3>
         </div>
@@ -117,7 +120,10 @@ export default function CustomerMemoSection({
       </form>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50/70 p-3.5 text-xs text-red-700">
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50/70 p-3.5 text-xs text-red-700"
+        >
           {error}
         </p>
       )}
@@ -130,7 +136,9 @@ export default function CustomerMemoSection({
       ) : memos.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 px-5 py-9 text-center">
           <MessageSquareText className="mx-auto h-5 w-5 text-slate-300" />
-          <p className="mt-2 text-xs font-medium text-slate-400">아직 등록된 메모가 없습니다.</p>
+          <p className="mt-2 text-xs font-medium text-slate-400">
+            아직 등록된 메모가 없습니다.
+          </p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -200,7 +208,11 @@ function MemoItem({
             className="min-h-24 w-full resize-y rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-800 outline-none focus:border-accent"
           />
           <div className="mt-2.5 flex justify-end gap-1.5">
-            <IconButton label="수정 취소" onClick={onCancel} disabled={disabled}>
+            <IconButton
+              label="수정 취소"
+              onClick={onCancel}
+              disabled={disabled}
+            >
               <X className="h-3.5 w-3.5" />
             </IconButton>
             <IconButton
@@ -223,10 +235,19 @@ function MemoItem({
               {memo.updatedAt !== memo.createdAt && " · 수정됨"}
             </time>
             <div className="flex gap-1 opacity-100 sm:opacity-80 sm:group-hover:opacity-100 transition-opacity">
-              <IconButton label="메모 수정" onClick={onEdit} disabled={disabled}>
+              <IconButton
+                label="메모 수정"
+                onClick={onEdit}
+                disabled={disabled}
+              >
                 <Pencil className="h-3.5 w-3.5" />
               </IconButton>
-              <IconButton label="메모 삭제" onClick={onDelete} disabled={disabled} danger>
+              <IconButton
+                label="메모 삭제"
+                onClick={onDelete}
+                disabled={disabled}
+                danger
+              >
                 <Trash2 className="h-3.5 w-3.5" />
               </IconButton>
             </div>
@@ -257,10 +278,11 @@ function IconButton({
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className={`grid h-7 w-7 place-items-center rounded-lg transition-colors disabled:opacity-30 ${danger
-        ? "text-slate-400 hover:bg-red-50 hover:text-red-600"
-        : "text-slate-400 hover:bg-slate-200/60 hover:text-primary"
-        }`}
+      className={`grid h-7 w-7 place-items-center rounded-lg transition-colors disabled:opacity-30 ${
+        danger
+          ? "text-slate-400 hover:bg-red-50 hover:text-red-600"
+          : "text-slate-400 hover:bg-slate-200/60 hover:text-primary"
+      }`}
     >
       {children}
     </button>

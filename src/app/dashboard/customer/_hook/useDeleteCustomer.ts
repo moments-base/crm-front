@@ -16,9 +16,7 @@ export function useDeleteCustomer(customerId: string) {
     setDeleteError("");
 
     try {
-      await apiCaller.delete(
-        `/api/customers/${customerId}?teamId=${team.id}`
-      );
+      await apiCaller.delete(`/api/customers/${customerId}?teamId=${team.id}`);
       return true;
     } catch {
       setDeleteError("고객을 삭제하지 못했습니다.");

@@ -8,10 +8,7 @@ export function SiteFooter() {
   const pathname = usePathname();
   const isLoginPage = pathname === "/login";
 
-  if (
-    pathname === "/dashboard" ||
-    pathname.startsWith("/dashboard/")
-  ) {
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
     return null;
   }
   return (
@@ -23,7 +20,9 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="font-bold text-base text-primary">MomentsBase</span>
+            <span className="font-bold text-base text-primary">
+              MomentsBase
+            </span>
             <span className="text-slate-300">·</span>
             <span className="text-xs sm:text-sm font-medium text-slate-500">
               이메일로 시작된 영업을 관리하는 솔루션

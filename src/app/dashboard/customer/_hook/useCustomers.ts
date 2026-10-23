@@ -49,7 +49,12 @@ export function useCustomers() {
     if (!keyword) return customers;
 
     return customers.filter((customer) =>
-      [customer.name, customer.affiliation, customer.email, customer.phoneNumber]
+      [
+        customer.name,
+        customer.affiliation,
+        customer.email,
+        customer.phoneNumber,
+      ]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(keyword)),
     );

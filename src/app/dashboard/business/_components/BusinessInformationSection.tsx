@@ -124,7 +124,9 @@ export default function BusinessInformationSection() {
             <div className="flex gap-2.5">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
               <div>
-                <h3 className="text-xs font-bold text-brand-deep">작성 가이드</h3>
+                <h3 className="text-xs font-bold text-brand-deep">
+                  작성 가이드
+                </h3>
                 <p className="mt-1 text-mini leading-5 text-brand-teal/70">
                   주요 제품, 제공 가치, 핵심 고객군과 차별점을 구체적으로
                   작성하면 팀이 비즈니스를 빠르게 이해할 수 있어요.
@@ -190,9 +192,7 @@ export default function BusinessInformationSection() {
               </div>
               <button
                 type="submit"
-                disabled={
-                  !team || isLoading || isSubmitting || !content.trim()
-                }
+                disabled={!team || isLoading || isSubmitting || !content.trim()}
                 className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-deep px-5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-teal active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isSubmitting && (

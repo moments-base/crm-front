@@ -25,10 +25,7 @@ export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isLoginPage = pathname === "/login";
 
-  if (
-    pathname === "/dashboard" ||
-    pathname.startsWith("/dashboard/")
-  ) {
+  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
     return null;
   }
 

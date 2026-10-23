@@ -1,13 +1,10 @@
-'use client';
+"use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CircleAlert, LoaderCircle, Mail } from "lucide-react";
-import {
-  connectGmail,
-  getGmailOAuthErrorMessage,
-} from "../../_lib/gmailOAuth";
+import { connectGmail, getGmailOAuthErrorMessage } from "../../_lib/gmailOAuth";
 import { useDashboard } from "../../../_context/DashboardContext";
 
 function GmailCallbackHandler() {
@@ -24,9 +21,8 @@ function GmailCallbackHandler() {
     : !code || !state
       ? "Google 인증 정보가 올바르지 않습니다. Gmail 연동 페이지에서 다시 시도해 주세요."
       : "";
-  const teamError = !isTeamsLoading && !team
-    ? "Gmail을 연결할 팀을 찾지 못했습니다."
-    : "";
+  const teamError =
+    !isTeamsLoading && !team ? "Gmail을 연결할 팀을 찾지 못했습니다." : "";
   const error = parameterError || teamError || connectionError;
 
   useEffect(() => {
@@ -54,8 +50,12 @@ function GmailCallbackHandler() {
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-red-50 text-red-600">
             <CircleAlert className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-lg font-bold text-brand-deep">Gmail 연결을 완료하지 못했습니다.</h1>
-          <p role="alert" className="mt-2 text-xs leading-5 text-brand-teal/65">{error}</p>
+          <h1 className="mt-4 text-lg font-bold text-brand-deep">
+            Gmail 연결을 완료하지 못했습니다.
+          </h1>
+          <p role="alert" className="mt-2 text-xs leading-5 text-brand-teal/65">
+            {error}
+          </p>
           <Link
             href="/dashboard/mail/pending"
             className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-brand-deep px-4 text-xs font-semibold text-white hover:bg-brand-teal"
@@ -78,8 +78,12 @@ function GmailCallbackLoading() {
           <Mail className="h-5 w-5" />
         </span>
         <LoaderCircle className="mx-auto mt-5 h-5 w-5 animate-spin text-brand-cyan" />
-        <h1 className="mt-3 text-base font-bold text-brand-deep">Gmail 계정을 연결하고 있습니다.</h1>
-        <p className="mt-1.5 text-xs text-brand-teal/60">잠시만 기다려 주세요.</p>
+        <h1 className="mt-3 text-base font-bold text-brand-deep">
+          Gmail 계정을 연결하고 있습니다.
+        </h1>
+        <p className="mt-1.5 text-xs text-brand-teal/60">
+          잠시만 기다려 주세요.
+        </p>
       </div>
     </div>
   );
