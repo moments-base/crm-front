@@ -1,6 +1,4 @@
 import {
-  BarChart3,
-  Filter,
   LayoutDashboard,
   Mail,
   MessageSquare,
@@ -54,11 +52,6 @@ export const SidebarItems: Array<SidebarItemType> = [
           { label: "캠페인", icon: Send, href: "/dashboard/mail/campaigns" },
         ],
       },
-      {
-        label: "성과 분석",
-        icon: BarChart3,
-        href: "/dashboard/analytics",
-      },
     ],
   },
   {
@@ -68,11 +61,6 @@ export const SidebarItems: Array<SidebarItemType> = [
         label: "고객 목록",
         icon: Users,
         href: "/dashboard/customer",
-      },
-      {
-        label: "관계 단계",
-        icon: Filter,
-        href: "/dashboard/customer/funnels",
       },
     ],
   },

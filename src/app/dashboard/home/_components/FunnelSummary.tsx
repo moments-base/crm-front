@@ -43,7 +43,7 @@ export default function FunnelSummary({
           size="icon"
           aria-label="고객 관계 단계 보기"
         >
-          <Link href="/dashboard/customer/funnels">
+          <Link href="/dashboard/customer?view=funnel">
             <ArrowUpRight />
           </Link>
         </Button>
