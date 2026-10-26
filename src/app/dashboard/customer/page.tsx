@@ -9,13 +9,23 @@ import {
   Search,
   UserRound,
   Users,
-  CircleAlert,
-  RefreshCw,
 } from "lucide-react";
+import type {
+  CustomerFunnelRequest,
+  CustomerFunnelResponse,
+  CustomerFunnelStatus,
+} from "@/types/funnel";
 import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
-import DashboardHeader from "../_components/DashboardHeader";
+import CustomerFunnelBox from "./_components/CustomerFunnelBox";
+import CustomerFunnelFormPanel from "./_components/CustomerFunnelFormPanel";
+import CustomerManagementLayout from "./_components/CustomerManagementLayout";
+import LostCustomerFunnelPanel from "./_components/LostCustomerFunnelPanel";
+import { useCreateCustomerFunnel } from "./_hook/useCreateCustomerFunnel";
+import { useDeleteCustomerFunnel } from "./_hook/useDeleteCustomerFunnel";
+import { useCustomerFunnel } from "./_hook/useCustomerFunnel";
+import { useUpdateCustomerFunnel } from "./_hook/useUpdateCustomerFunnel";
 import {
   getCustomerAvatarClass,
   getCustomerDisplayName,
@@ -53,9 +63,30 @@ function CustomersPageContent() {
     isLoading,
     loadCustomers,
     team,
-    error,
+    error: customerError,
   } = useCustomers();
+  const {
+    funnels,
+    customers: funnelCustomers,
+    isLoading: areFunnelsLoading,
+    error: funnelQueryError,
+    loadFunnels,
+  } = useCustomerFunnel();
+  const { createFunnel, isCreating, createError } =
+    useCreateCustomerFunnel(loadFunnels);
+  const { updateFunnel, isUpdating, updateError } =
+    useUpdateCustomerFunnel(loadFunnels);
+  const { deleteFunnel, isDeleting, deleteError } =
+    useDeleteCustomerFunnel(loadFunnels);
   const selectedCustomerId = searchParams.get("customerId");
+  const view = searchParams.get("view") === "funnel" ? "funnel" : "list";
+  const [formStatus, setFormStatus] = useState<CustomerFunnelStatus | null>(
+    null,
+  );
+  const [isLostPanelOpen, setIsLostPanelOpen] = useState(false);
+  const isFunnelSaving = isCreating || isUpdating || isDeleting;
+  const funnelError =
+    createError || updateError || deleteError || funnelQueryError;
   const openCustomer = useCallback(
     (customerId: string) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -75,86 +106,99 @@ function CustomersPageContent() {
 
   // 고객이 한 명도 존재하지 않을 때 자동으로 고객 등록 팝업 띄우기
   useEffect(() => {
-    if (!isLoading && !error && team && customers.length === 0) {
+    if (
+      view === "list" &&
+      !isLoading &&
+      !customerError &&
+      team &&
+      customers.length === 0
+    ) {
       if (autoOpenedTeamIdRef.current !== team.id) {
         autoOpenedTeamIdRef.current = team.id;
         setOpenCreateForm(true);
       }
     }
-  }, [error, isLoading, team, customers.length]);
+  }, [customerError, isLoading, team, customers.length, view]);
+
+  const setView = useCallback(
+    (nextView: "list" | "funnel") => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextView === "funnel") params.set("view", "funnel");
+      else params.delete("view");
+      params.delete("customerId");
+      router.replace(
+        params.size ? `${pathname}?${params.toString()}` : pathname,
+        { scroll: false },
+      );
+      setFormStatus(null);
+      setIsLostPanelOpen(false);
+    },
+    [pathname, router, searchParams],
+  );
+
+  const filteredFunnels = funnels.filter((funnel) => {
+    const keyword = query.trim().toLowerCase();
+    if (!keyword) return true;
+    return [funnel.customerName, funnel.customerAffiliation || ""].some(
+      (value) => value.toLowerCase().includes(keyword),
+    );
+  });
+  const lostFunnels = funnels.filter((funnel) => funnel.status === "LOST");
+  const visibleFilteredCustomers = filteredCustomers.filter(
+    (customer) => customer.funnelStatus !== "LOST",
+  );
+
+  const openFunnelCreate = (status: CustomerFunnelStatus = "POTENTIAL") => {
+    setIsLostPanelOpen(false);
+    setFormStatus(status);
+  };
+  const moveFunnel = async (
+    funnelId: string,
+    status: CustomerFunnelStatus,
+  ) => {
+    const funnel = funnels.find((item) => item.id === funnelId);
+    if (!funnel || funnel.status === status) return;
+    const request: CustomerFunnelRequest = {
+      customerId: funnel.customerId,
+      status,
+    };
+    await updateFunnel(funnel.id, request);
+  };
+  const handleCustomerUpdated = () => {
+    void loadCustomers();
+    void loadFunnels();
+  };
 
   return (
-    <div className="min-h-screen">
-      <main className="w-full">
-        <DashboardHeader
-          eyebrow={
-            <>
-              <Users className="h-3.5 w-3.5" />
-              고객 관리
-            </>
-          }
-          title="고객 관계를 한곳에서 관리하세요."
-          description="고객 정보와 연락처, 상담 메모를 확인하고 지속적으로 관리하세요."
-          actions={
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setOpenCreateForm(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-brand-teal active:scale-95"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                고객 추가
-              </button>
-            </div>
-          }
-        />
-
-        {error && (
-          <div
-            role="alert"
-            className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
-          >
-            <span className="flex items-center gap-2">
-              <CircleAlert className="h-4 w-4 shrink-0" />
-              {error}
-            </span>
-            <button
-              type="button"
-              onClick={() => void loadCustomers()}
-              className="inline-flex shrink-0 items-center gap-1.5 font-bold"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              다시 시도
-            </button>
-          </div>
-        )}
-
-        {/* Search Filter Bar */}
-        <div className="mb-4 flex flex-col items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-primary shadow-2xs">
-              <Users className="h-3.5 w-3.5 text-sub" />
-              전체 고객{" "}
-              <span className="font-extrabold text-accent">
-                {customers.length}
-              </span>
-              명
-            </span>
-          </div>
-
-          <label className="relative block w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="고객 이름, 소속, 이메일 검색"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-800 shadow-2xs outline-none placeholder:text-slate-400 focus:border-accent"
-            />
-          </label>
-        </div>
-
+    <>
+      <CustomerManagementLayout
+        view={view}
+        lostCustomerCount={lostFunnels.length}
+        query={query}
+        onViewChange={setView}
+        onOpenLostCustomers={() => setIsLostPanelOpen(true)}
+        onOpenCreate={() =>
+          view === "list" ? setOpenCreateForm(true) : openFunnelCreate()
+        }
+        onQueryChange={setQuery}
+        error={view === "list" ? customerError : funnelError}
+        onRetry={() =>
+          void (view === "list" ? loadCustomers() : loadFunnels())
+        }
+      >
         {/* Customer Content Section */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
+        {view === "funnel" ? (
+          <CustomerFunnelBox
+            funnels={filteredFunnels}
+            isLoading={areFunnelsLoading}
+            onSelectFunnel={(funnel: CustomerFunnelResponse) =>
+              openCustomer(funnel.customerId)
+            }
+            onOpenCreate={openFunnelCreate}
+            onMoveFunnel={moveFunnel}
+          />
+        ) : (
+          <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(34,66,72,0.055)]">
           {isLoading ? (
             <div
               aria-busy="true"
@@ -167,7 +211,7 @@ function CustomersPageContent() {
                 </div>
               ))}
             </div>
-          ) : error ? (
+          ) : customerError ? (
             <div className="grid min-h-48 place-items-center px-6 text-center text-xs text-slate-400">
               목록을 다시 불러오면 고객 정보가 표시됩니다.
             </div>
@@ -190,7 +234,7 @@ function CustomersPageContent() {
                 <Plus className="h-3 w-3" /> 첫 고객 등록하기
               </button>
             </div>
-          ) : filteredCustomers.length === 0 && !isLoading ? (
+          ) : visibleFilteredCustomers.length === 0 && !isLoading ? (
             <div className="px-6 py-14 text-center sm:py-20">
               <div className="mx-auto mb-3.5 grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400 shadow-2xs">
                 <Search className="h-6 w-6" />
@@ -206,7 +250,7 @@ function CustomersPageContent() {
             <>
               {/* Mobile View: Touch-Friendly Card List */}
               <div className="divide-y divide-slate-100 md:hidden">
-                {filteredCustomers.map((customer) => {
+                {visibleFilteredCustomers.map((customer) => {
                   const customerName = getCustomerDisplayName(customer.name);
                   const avatarColor = getCustomerAvatarClass(customerName);
                   return (
@@ -287,7 +331,7 @@ function CustomersPageContent() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100/80 text-slate-700">
-                    {filteredCustomers.map((customer) => {
+                    {visibleFilteredCustomers.map((customer) => {
                       const customerName = getCustomerDisplayName(
                         customer.name,
                       );
@@ -367,8 +411,9 @@ function CustomersPageContent() {
               </div>
             </>
           )}
-        </section>
-      </main>
+          </section>
+        )}
+      </CustomerManagementLayout>
 
       {openCreateForm && (
         <CreateCustomerForm
@@ -382,9 +427,30 @@ function CustomersPageContent() {
           key={selectedCustomerId}
           customerId={selectedCustomerId}
           onClose={closeCustomer}
-          onUpdated={loadCustomers}
+          onUpdated={handleCustomerUpdated}
         />
       )}
-    </div>
+
+      {view === "funnel" && formStatus && !selectedCustomerId && (
+        <CustomerFunnelFormPanel
+          initialStatus={formStatus}
+          customers={funnelCustomers}
+          isSaving={isFunnelSaving}
+          error={funnelError}
+          onClose={() => setFormStatus(null)}
+          onCreate={createFunnel}
+          onUpdate={updateFunnel}
+          onDelete={deleteFunnel}
+        />
+      )}
+
+      {isLostPanelOpen && !selectedCustomerId && (
+        <LostCustomerFunnelPanel
+          funnels={lostFunnels}
+          onClose={() => setIsLostPanelOpen(false)}
+          onSelect={(funnel) => openCustomer(funnel.customerId)}
+        />
+      )}
+    </>
   );
 }

@@ -7,17 +7,27 @@ import {
   Phone,
   Trash2,
   UserRound,
-  Workflow,
   X,
 } from "lucide-react";
 import CustomerMemoSection from "./CustomerMemoSection";
 import { useCustomersDetail } from "../_hook/useCustomerDetail";
 import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
 import { useDeleteCustomer } from "../_hook/useDeleteCustomer";
-import CharactorButton from "@/app/_components/CharactorButton";
 import { useDashboard } from "@/app/dashboard/_context/DashboardContext";
 import { updateCustomerFunnelStatus } from "@/lib/updateCustomerFunnelStatus";
 import type { CustomerFunnelApiStatus } from "@/types/funnel";
+
+const CUSTOMER_STAGES: Array<{
+  value: CustomerFunnelApiStatus;
+  label: string;
+  description: string;
+}> = [
+  { value: "TEMPORARY", label: "임시", description: "아직 분류 전" },
+  { value: "POTENTIAL", label: "연락", description: "첫 접점 생성" },
+  { value: "INTERESTED", label: "답장", description: "고객 반응 확인" },
+  { value: "ACTIVE", label: "검토", description: "도입 논의 진행" },
+  { value: "LOYAL", label: "계약", description: "관계 전환 완료" },
+];
 
 interface CustomerDetailPanelProps {
   customerId: string;
@@ -30,7 +40,6 @@ export default function CustomerDetailPanel({
   onClose,
   onUpdated,
 }: CustomerDetailPanelProps) {
-  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [isStageSaving, setIsStageSaving] = useState(false);
   const [stageError, setStageError] = useState("");
   const { team } = useDashboard();
@@ -91,6 +100,9 @@ export default function CustomerDetailPanel({
     }
   };
 
+  const currentStage = customer?.funnelStatus ?? "TEMPORARY";
+  const isLost = currentStage === "LOST";
+
   return (
     <>
       <button
@@ -143,44 +155,67 @@ export default function CustomerDetailPanel({
               <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-7 sm:py-7 space-y-6 sm:space-y-7">
                 <section
                   aria-labelledby="relationship-stage-title"
-                  className="rounded-2xl border border-brand-cyan/20 bg-brand-cyan/5 p-4"
+                  className="px-1"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="flex items-center gap-1.5 text-mini font-bold text-brand-teal">
-                        <Workflow className="h-3.5 w-3.5" />
-                        현재 관계 단계
-                      </p>
-                      <h3
-                        id="relationship-stage-title"
-                        className="mt-1 text-sm font-extrabold text-brand-deep"
-                      >
-                        고객과의 다음 행동을 정하세요
-                      </h3>
-                    </div>
-                    {isStageSaving && (
-                      <span className="text-mini font-semibold text-brand-teal/60">
-                        저장 중...
-                      </span>
-                    )}
-                  </div>
-                  <select
-                    value={customer.funnelStatus ?? "TEMPORARY"}
-                    disabled={isStageSaving}
-                    onChange={(event) =>
-                      void handleStageChange(
-                        event.target.value as CustomerFunnelApiStatus,
-                      )
-                    }
-                    className="mt-3 h-10 w-full rounded-xl border border-brand-teal/15 bg-white px-3 text-xs font-bold text-brand-deep outline-none focus:border-brand-cyan disabled:opacity-50"
+                  <div
+                    className="mt-4"
+                    role="group"
+                    aria-label="고객 관계 단계"
                   >
-                    <option value="TEMPORARY">임시 · 아직 분류 전</option>
-                    <option value="POTENTIAL">연락 · 첫 접점 생성</option>
-                    <option value="INTERESTED">답장 · 고객 반응 확인</option>
-                    <option value="ACTIVE">검토 · 도입 논의 진행</option>
-                    <option value="LOYAL">계약 · 관계 전환 완료</option>
-                    <option value="LOST">이탈 · 보류 또는 거절</option>
-                  </select>
+                    <div className="flex items-start gap-1.5">
+                      {CUSTOMER_STAGES.map((stage) => {
+                        const isActive = currentStage === stage.value;
+
+                        return (
+                          <button
+                            key={stage.value}
+                            type="button"
+                            disabled={isStageSaving}
+                            aria-pressed={isActive}
+                            aria-label={`${stage.label}: ${stage.description}`}
+                            title={`${stage.label} · ${stage.description}`}
+                            onClick={() => void handleStageChange(stage.value)}
+                            className="group flex min-w-0 flex-1 flex-col gap-1.5 disabled:cursor-not-allowed"
+                          >
+                            <span
+                              className={`h-1 w-full rounded-full transition-colors duration-200 ${
+                                isActive
+                                  ? "bg-brand-deep"
+                                  : "bg-slate-200 group-hover:bg-brand-teal/35"
+                              }`}
+                            />
+                            <span
+                              className={`text-mini font-bold transition-colors ${
+                                isActive
+                                  ? "text-brand-deep"
+                                  : "text-slate-400 group-hover:text-brand-teal"
+                              }`}
+                            >
+                              {stage.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-3 flex justify-end">
+                      <button
+                        type="button"
+                        disabled={isStageSaving}
+                        onClick={() =>
+                          void handleStageChange(
+                            isLost ? "TEMPORARY" : "LOST",
+                          )
+                        }
+                        className={`text-mini font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                          isLost
+                            ? "text-red-600 hover:text-red-700"
+                            : "text-slate-400 hover:text-red-600"
+                        }`}
+                      >
+                        {isLost ? "이탈 해제" : "이탈 처리"}
+                      </button>
+                    </div>
+                  </div>
                   {stageError && (
                     <p
                       role="alert"
@@ -190,98 +225,6 @@ export default function CustomerDetailPanel({
                     </p>
                   )}
                 </section>
-
-                {/* Profile Avatar Card & AI Speech Bubble */}
-                <div className="flex items-start gap-4 pt-1">
-                  <div className="shrink-0 pt-0.5">
-                    <CharactorButton
-                      label={isSummaryOpen ? "간략히 보기" : "세부 내용 보기"}
-                      width={56}
-                      height={56}
-                      onClick={() => setIsSummaryOpen((prev) => !prev)}
-                    />
-                  </div>
-                  <div
-                    className={`group relative min-w-0 flex-1 rounded-2xl border transition-all duration-200 ${
-                      isSummaryOpen
-                        ? "border-accent/40 bg-white p-5 shadow-md ring-1 ring-accent/10"
-                        : "cursor-pointer border-primary/15 bg-slate-50/80 p-4 shadow-2xs hover:border-accent/40 hover:bg-white hover:shadow-xs"
-                    }`}
-                    onClick={() => {
-                      if (!isSummaryOpen) setIsSummaryOpen(true);
-                    }}
-                  >
-                    {/* Speech bubble pointer tail */}
-                    <span
-                      className={`absolute -left-1.5 top-6 h-3 w-3 rotate-45 border-b border-l transition-colors duration-200 ${
-                        isSummaryOpen
-                          ? "border-accent/40 bg-white"
-                          : "border-primary/15 bg-slate-50/80 group-hover:border-accent/40 group-hover:bg-white"
-                      }`}
-                    />
-
-                    {!isSummaryOpen ? (
-                      <div className="space-y-1.5">
-                        <p className="text-xs leading-relaxed text-slate-700 line-clamp-3">
-                          {customer?.aiSummary?.aiSummary ||
-                            "아직 작성된 요약이 없습니다. 메모를 등록하면 AI 분석이 생성됩니다."}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-3.5 animate-fadeIn">
-                        {/* Overall Summary */}
-                        <div className="pb-3">
-                          <p className="mb-1 text-xs font-bold tracking-wider text-sub uppercase">
-                            전체 요약
-                          </p>
-                          <p className="text-xs leading-relaxed text-slate-800">
-                            {customer?.aiSummary?.aiSummary ||
-                              "아직 작성된 요약이 없습니다. 메모를 작성하면 AI 분석이 생성됩니다."}
-                          </p>
-                        </div>
-
-                        {/* Key Needs */}
-                        <div className="pb-3">
-                          <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">
-                              고객 핵심 니즈
-                            </h4>
-                          </div>
-                          <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
-                            {customer?.aiSummary?.aiSummaryKeyNeeds ||
-                              "고객 니즈 분석 정보가 없습니다."}
-                          </p>
-                        </div>
-
-                        {/* Progress */}
-                        <div className="pb-3">
-                          <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">
-                              상담 및 진행 상황
-                            </h4>
-                          </div>
-                          <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
-                            {customer?.aiSummary?.aiSummaryProgress ||
-                              "진행 상황 분석 정보가 없습니다."}
-                          </p>
-                        </div>
-
-                        {/* Next Action */}
-                        <div>
-                          <div className="mb-1.5 flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-primary">
-                              추천 다음 액션
-                            </h4>
-                          </div>
-                          <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap">
-                            {customer?.aiSummary?.aiSummaryNextAction ||
-                              "추천 액션 분석 정보가 없습니다."}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
 
                 {/* Information Fields Form */}
                 <form

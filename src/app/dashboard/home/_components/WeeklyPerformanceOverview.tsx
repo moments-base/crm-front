@@ -1,8 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight, BarChart3 } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import WeeklyPerformanceChart from "../../analytics/_components/WeeklyPerformanceChart";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -52,20 +50,10 @@ export default function WeeklyPerformanceOverview({
             </CardDescription>
           </div>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center">
           <Badge variant="outline">
             {formatRange(performance.from, performance.to)}
           </Badge>
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            aria-label="성과 분석 상세 보기"
-          >
-            <Link href="/dashboard/analytics">
-              <ArrowUpRight />
-            </Link>
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="pt-4">
@@ -78,7 +66,7 @@ export default function WeeklyPerformanceOverview({
                 성과 데이터를 불러오지 못했어요
               </p>
               <p className="mt-1 text-mini text-brand-teal/55">
-                잠시 후 성과 분석 화면에서 다시 확인해 주세요.
+                잠시 후 다시 확인해 주세요.
               </p>
             </div>
           </div>
