@@ -1,31 +1,39 @@
 import {
   BarChart3,
   ClipboardList,
+  LucideIcon,
   MessageSquareReply,
   Target,
 } from "lucide-react";
 
-const pains = [
-  [
-    BarChart3,
-    "성과를 알기 어렵습니다.",
-    "여러 번 발송해도 어떤 메일이 효과적인지 비교하기 어렵습니다.",
-  ],
-  [
-    ClipboardList,
-    "답장률을 직접 계산합니다.",
-    "보낸 수와 답장 수를 별도 기록해야 합니다.",
-  ],
-  [
-    MessageSquareReply,
-    "영업 기회를 놓칩니다.",
-    "누가 답장했는지와 누구를 다시 확인해야 하는지 정리하기 어렵습니다.",
-  ],
-  [
-    Target,
-    "다음 발송도 감에 의존합니다.",
-    "이전 성과를 비교하지 못하면 같은 방식의 발송을 반복합니다.",
-  ],
+interface PainsType {
+  icon: LucideIcon;
+  title: string;
+  describe: string;
+}
+
+
+const pains: PainsType[] = [
+  {
+    icon: BarChart3,
+    title: "성과를 알기 어렵습니다.",
+    describe: "여러 번 발송해도 어떤 메일이 효과적인지 비교하기 어렵습니다.",
+  },
+  {
+    icon: ClipboardList,
+    title: "답장률을 직접 계산합니다.",
+    describe: "보낸 수와 답장 수를 별도 기록해야 합니다.",
+  },
+  {
+    icon: MessageSquareReply,
+    title: "영업 기회를 놓칩니다.",
+    describe: "누가 답장했는지와 누구를 다시 확인해야 하는지 정리하기 어렵습니다.",
+  },
+  {
+    icon: Target,
+    title: "다음 발송도 감에 의존합니다.",
+    describe: "이전 성과를 비교하지 못하면 같은 방식의 발송을 반복합니다.",
+  },
 ];
 
 export function LandingPain() {
@@ -41,21 +49,22 @@ export function LandingPain() {
           </h2>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {pains.map(([Icon, title, text]) => {
-            const PainIcon = Icon as typeof BarChart3;
-            return (
-              <article
-                key={String(title)}
-                className="rounded-2xl border border-slate-200 bg-background p-6"
-              >
-                <PainIcon className="size-6 text-primary" />
-                <h3 className="mt-5 text-lg font-extrabold text-slate-900">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
-            );
-          })}
+          {pains.map(({ icon: PainIcon, title, describe }) => (
+            <article
+              key={title}
+              className="rounded-2xl border border-slate-200 bg-background p-6"
+            >
+              <PainIcon className="size-6 text-primary" />
+
+              <h3 className="mt-5 text-lg font-extrabold text-slate-900">
+                {title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {describe}
+              </p>
+            </article>
+          ))}
         </div>
         <p className="mx-auto mt-10 max-w-3xl text-center text-lg font-bold leading-8 text-primary">
           이제 메일을 보내는 것에서 끝내지 마세요. 고객의 반응을 확인하고 다음
