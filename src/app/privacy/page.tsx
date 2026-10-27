@@ -39,8 +39,8 @@ export default function PrivacyPolicyPage() {
             개인정보를 처리하고 안전하게 관리하고 있습니다.
           </p>
           <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-4 text-xs text-slate-400">
-            <span>시행일자: 2025년 1월 1일</span>
-            <span>최종 변경일자: 2026년 3월 20일</span>
+            <span>시행일자: 2026년 10월 27일</span>
+            <span>최종 변경일자: 2026년 10월 27일</span>
           </div>
         </div>
 

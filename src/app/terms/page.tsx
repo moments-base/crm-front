@@ -178,7 +178,7 @@ export default function TermsOfServicePage() {
             본 약관은 MomentsBase 서비스의 이용에 적용됩니다.
           </p>
           <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">
-            시행일: [시행일 입력]
+            시행일: 2026-10-27
           </p>
         </header>
         <article className="space-y-10 rounded-2xl border border-slate-200/80 bg-white p-8 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-10">
@@ -220,7 +220,7 @@ export default function TermsOfServicePage() {
           </section>
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-primary">부칙</h2>
-            <p>본 약관은 [시행일 입력]부터 시행합니다.</p>
+            <p>본 약관은 2026-10-27 부터 시행합니다.</p>
           </section>
         </article>
       </div>
