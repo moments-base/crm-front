@@ -15,6 +15,7 @@ type WeeklyPerformanceOverviewProps = {
   performance: ManageDailyPerformanceResponse;
   isLoading: boolean;
   hasError: boolean;
+  periodDays: number;
 };
 
 function formatRange(from: string, to: string) {
@@ -35,6 +36,7 @@ export default function WeeklyPerformanceOverview({
   performance,
   isLoading,
   hasError,
+  periodDays,
 }: WeeklyPerformanceOverviewProps) {
   return (
     <Card>
@@ -44,7 +46,7 @@ export default function WeeklyPerformanceOverview({
             <BarChart3 className="size-4" />
           </span>
           <div>
-            <CardTitle>최근 14일 영업 성과</CardTitle>
+            <CardTitle>최근 {periodDays}일 영업 성과</CardTitle>
             <CardDescription className="mt-1">
               발송 수, 열람률, 답장률의 일별 변화를 비교하세요.
             </CardDescription>

@@ -61,6 +61,13 @@ export function SiteFooter() {
               >
                 개인정보 처리방침
               </Link>
+              <span className="text-slate-300">|</span>
+              <Link
+                href="/contact"
+                className="hover:text-primary transition-colors"
+              >
+                사용 문의
+              </Link>
             </div>
           </div>
           <p className="text-slate-400 text-xs sm:text-right shrink-0">

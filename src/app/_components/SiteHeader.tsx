@@ -12,10 +12,7 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
-  { href: "/#problem", title: "이메일 영업의 문제" },
-  { href: "/#how-it-works", title: "작동 방식" },
-  { href: "/#difference", title: "서비스 차이" },
-  { href: "/#cta", title: "무료로 시작하기" },
+  { href: "/contact", title: "문의하기" },
   { href: "/blog", title: "블로그" },
 ];
 
