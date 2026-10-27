@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Building2,
-  Mail,
-  Phone,
-  Trash2,
-  UserRound,
-  X,
-} from "lucide-react";
+import { Building2, Mail, Phone, Trash2, UserRound, X } from "lucide-react";
 import CustomerMemoSection from "./CustomerMemoSection";
 import { useCustomersDetail } from "../_hook/useCustomerDetail";
 import { useUpdateCustomer } from "../_hook/useUpdateCustomer";
@@ -202,9 +195,7 @@ export default function CustomerDetailPanel({
                         type="button"
                         disabled={isStageSaving}
                         onClick={() =>
-                          void handleStageChange(
-                            isLost ? "TEMPORARY" : "LOST",
-                          )
+                          void handleStageChange(isLost ? "TEMPORARY" : "LOST")
                         }
                         className={`text-mini font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                           isLost

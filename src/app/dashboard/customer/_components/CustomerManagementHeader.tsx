@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  LayoutGrid,
-  List,
-  Plus,
-  Search,
-  UserMinus,
-  Users,
-} from "lucide-react";
+import { LayoutGrid, List, Plus, Search, UserMinus, Users } from "lucide-react";
 import DashboardHeader from "@/app/dashboard/_components/DashboardHeader";
 
 export type CustomerView = "list" | "funnel";

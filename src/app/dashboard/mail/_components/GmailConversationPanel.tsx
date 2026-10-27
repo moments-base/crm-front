@@ -167,43 +167,48 @@ export default function GmailConversationPanel({
               const outgoing = message.direction === "OUTGOING";
 
               return (
-                <li key={message.id} className={`flex ${outgoing ? "justify-end" : "justify-start"}`}>
-                  <article className={`max-w-[88%] rounded-2xl border px-4 py-3 shadow-sm ${outgoing ? "rounded-tr-md border-brand-cyan/25 bg-brand-cyan/10" : "rounded-tl-md border-slate-200 bg-white"}`}>
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-mini font-bold ${
-                            outgoing
-                              ? "bg-brand-cyan/10 text-brand-teal"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {outgoing ? "보냄" : "받음"}
-                        </span>
-                        {message.html && (
-                          <span className="text-mini font-bold text-slate-400">
-                            HTML
+                <li
+                  key={message.id}
+                  className={`flex ${outgoing ? "justify-end" : "justify-start"}`}
+                >
+                  <article
+                    className={`max-w-[88%] rounded-2xl border px-4 py-3 shadow-sm ${outgoing ? "rounded-tr-md border-brand-cyan/25 bg-brand-cyan/10" : "rounded-tl-md border-slate-200 bg-white"}`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-mini font-bold ${
+                              outgoing
+                                ? "bg-brand-cyan/10 text-brand-teal"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {outgoing ? "보냄" : "받음"}
                           </span>
-                        )}
+                          {message.html && (
+                            <span className="text-mini font-bold text-slate-400">
+                              HTML
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 break-all text-xs font-semibold text-brand-deep">
+                          {message.from}
+                        </p>
+                        <p className="mt-0.5 break-all text-mini text-slate-500">
+                          받는 사람 {recipientSummary(message)}
+                        </p>
                       </div>
-                      <p className="mt-2 break-all text-xs font-semibold text-brand-deep">
-                        {message.from}
-                      </p>
-                      <p className="mt-0.5 break-all text-mini text-slate-500">
-                        받는 사람 {recipientSummary(message)}
-                      </p>
+                      <time
+                        className="shrink-0 text-mini text-slate-400"
+                        dateTime={message.sentAt}
+                      >
+                        {formatDate(message.sentAt)}
+                      </time>
                     </div>
-                    <time
-                      className="shrink-0 text-mini text-slate-400"
-                      dateTime={message.sentAt}
-                    >
-                      {formatDate(message.sentAt)}
-                    </time>
-                  </div>
-                  <div className="mt-3 whitespace-pre-wrap break-words border-t border-slate-200/70 pt-3 text-xs leading-6 text-slate-700">
-                    {message.body || "내용 없음"}
-                  </div>
+                    <div className="mt-3 whitespace-pre-wrap break-words border-t border-slate-200/70 pt-3 text-xs leading-6 text-slate-700">
+                      {message.body || "내용 없음"}
+                    </div>
                   </article>
                 </li>
               );

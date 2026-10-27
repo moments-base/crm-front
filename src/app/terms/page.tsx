@@ -158,7 +158,10 @@ export default function TermsOfServicePage() {
     <main className="min-h-screen bg-background px-6 py-12 text-slate-800 sm:px-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-primary">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-primary"
+          >
             <ArrowLeft className="size-4" />
             메인으로 돌아가기
           </Link>
@@ -168,29 +171,57 @@ export default function TermsOfServicePage() {
             <FileText className="size-4" />
             서비스 이용약관
           </div>
-          <h1 className="mb-3 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">MomentsBase 서비스 이용약관</h1>
-          <p className="text-sm leading-relaxed text-slate-500">본 약관은 MomentsBase 서비스의 이용에 적용됩니다.</p>
-          <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">시행일: [시행일 입력]</p>
+          <h1 className="mb-3 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+            MomentsBase 서비스 이용약관
+          </h1>
+          <p className="text-sm leading-relaxed text-slate-500">
+            본 약관은 MomentsBase 서비스의 이용에 적용됩니다.
+          </p>
+          <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">
+            시행일: [시행일 입력]
+          </p>
         </header>
         <article className="space-y-10 rounded-2xl border border-slate-200/80 bg-white p-8 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-10">
           {TERMS.map((term) => (
             <section key={term.title} className="space-y-3">
               <h2 className="text-lg font-bold text-primary">{term.title}</h2>
-              {term.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {term.items && <ol className="list-decimal space-y-2 pl-5 text-slate-600">{term.items.map((item) => <li key={item}>{item}</li>)}</ol>}
+              {term.paragraphs?.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {term.items && (
+                <ol className="list-decimal space-y-2 pl-5 text-slate-600">
+                  {term.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              )}
             </section>
           ))}
           <section className="rounded-xl border border-slate-100 bg-slate-50 p-5 text-xs sm:text-sm">
-            <h2 className="mb-3 text-base font-bold text-primary">제19조 (사업자 정보 및 문의)</h2>
+            <h2 className="mb-3 text-base font-bold text-primary">
+              제19조 (사업자 정보 및 문의)
+            </h2>
             <p>서비스명: MomentsBase</p>
             <p>운영 주체: 미니스튜디오(mini studio)</p>
             <p>대표자: 박건우</p>
             <p>사업자등록번호: 725-05-03135</p>
             <p>사업장 소재지: [사업장 주소 입력]</p>
-            <p className="mt-2 flex items-center gap-1.5"><Mail className="size-4 text-primary" />문의 이메일: <a href="mailto:ministudio1010@gmail.com" className="font-medium text-primary underline">ministudio1010@gmail.com</a></p>
+            <p className="mt-2 flex items-center gap-1.5">
+              <Mail className="size-4 text-primary" />
+              문의 이메일:{" "}
+              <a
+                href="mailto:ministudio1010@gmail.com"
+                className="font-medium text-primary underline"
+              >
+                ministudio1010@gmail.com
+              </a>
+            </p>
             <p className="mt-1">서비스 웹사이트: https://momentsbase.com</p>
           </section>
-          <section className="space-y-3"><h2 className="text-lg font-bold text-primary">부칙</h2><p>본 약관은 [시행일 입력]부터 시행합니다.</p></section>
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-primary">부칙</h2>
+            <p>본 약관은 [시행일 입력]부터 시행합니다.</p>
+          </section>
         </article>
       </div>
     </main>
