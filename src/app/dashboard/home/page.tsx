@@ -32,6 +32,7 @@ export default function DashboardHomePage() {
     performance,
     isLoading: isPerformanceLoading,
     error: performanceError,
+    periodDays,
   } = useWeeklyPerformance(team?.id);
   const {
     rankings,
@@ -82,6 +83,7 @@ export default function DashboardHomePage() {
           performance={performance}
           isLoading={isPerformanceLoading}
           hasError={Boolean(performanceError)}
+          periodDays={periodDays}
         />
         <PendingGmailReplies
           replies={home.pendingReplies}

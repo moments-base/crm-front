@@ -12,7 +12,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 lg:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-white px-4 lg:hidden">
         <div className="flex items-center gap-2.5">
           <button
             type="button"

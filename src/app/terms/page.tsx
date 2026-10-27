@@ -4,234 +4,194 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "서비스 이용약관",
-  description: "MomentsBase(미니스튜디오)의 서비스 이용약관입니다.",
+  description: "MomentsBase 서비스 이용약관입니다.",
   alternates: { canonical: "/terms" },
 };
 
+type Term = { title: string; paragraphs?: string[]; items?: string[] };
+
+const TERMS: Term[] = [
+  {
+    title: "제1조 (목적)",
+    paragraphs: [
+      "본 약관은 MomentsBase(이하 ‘회사’)가 제공하는 MomentsBase 서비스(이하 ‘서비스’)의 이용과 관련하여 회사와 이용자 간의 권리, 의무, 책임사항 및 기타 필요한 사항을 규정함을 목적으로 합니다.",
+    ],
+  },
+  {
+    title: "제2조 (용어의 정의)",
+    items: [
+      "‘서비스’란 이메일 발송 및 관리, 이메일 열람·답장 현황 분석, 고객정보 관리, 영업 활동 관리 기능을 포함하는 플랫폼 서비스를 말합니다.",
+      "‘이용자’란 본 약관에 동의하고 서비스를 이용하는 개인 또는 법인을 말합니다.",
+      "‘계정’이란 이용자가 서비스에 접근하기 위해 생성하거나 외부 인증 서비스를 통해 연결한 이용자 식별 단위를 말합니다.",
+      "‘유료 서비스’란 회사가 별도로 정한 이용요금을 지급하고 이용할 수 있는 기능 또는 이용권을 말합니다.",
+      "‘외부 서비스’란 Google Gmail 등 서비스와 연동되는 제3자 플랫폼 및 API를 말합니다.",
+      "‘이용자 데이터’란 이용자가 등록하거나 연동을 통해 처리되도록 한 고객정보, 이메일 메모, 영업 활동 기록 및 기타 자료를 말합니다.",
+    ],
+  },
+  {
+    title: "제3조 (약관의 효력 및 변경)",
+    items: [
+      "본 약관은 서비스 화면에 게시하거나 그 밖의 적절한 방법으로 이용자에게 안내함으로써 효력이 발생합니다.",
+      "회사는 관련 법령을 위반하지 않는 범위에서 약관을 변경할 수 있으며, 적용일과 변경 사유를 명시하여 적용일 7일 전부터 공지합니다. 이용자에게 불리하거나 중요한 변경은 30일 전에 안내합니다.",
+      "관련 법령상 필요한 경우 회사는 이용자의 별도 동의를 받으며, 변경 약관에 동의하지 않는 이용자는 이용계약을 해지할 수 있습니다.",
+    ],
+  },
+  {
+    title: "제4조 (이용계약의 체결)",
+    items: [
+      "이용계약은 이용자가 본 약관에 동의하고 회원가입을 신청한 후 회사가 이를 승인함으로써 체결됩니다.",
+      "회사는 허위 정보 또는 타인 정보의 이용, 불법 목적의 이용, 서비스 운영·보안을 침해할 우려가 있는 경우 가입을 거절하거나 이용계약을 해지할 수 있습니다.",
+    ],
+  },
+  {
+    title: "제5조 (서비스의 제공)",
+    items: [
+      "회사는 이메일 작성·발송·발송 이력 관리, 이메일 열람·답장 현황 확인, 이메일 캠페인 및 성과 분석, 고객정보·영업 단계·후속 활동 관리, 외부 이메일 계정 연동 등의 기능을 제공합니다.",
+      "회사는 서비스 개선 및 기술상 필요에 따라 기능을 추가·변경·종료할 수 있으며, 이용자에게 중요한 영향을 미치는 경우 합리적인 기간 전에 안내합니다.",
+      "구체적인 제공 범위, 이용 한도 및 조건은 서비스 화면 또는 요금제 안내에 따릅니다.",
+    ],
+  },
+  {
+    title: "제6조 (이메일 발송 및 이용자의 책임)",
+    items: [
+      "이용자는 이메일 발송 시 정보통신망법, 개인정보 보호법, 광고 관련 법령 및 적용되는 이메일 서비스 제공자의 정책을 준수해야 합니다.",
+      "이용자는 수신자 정보의 적법한 수집·이용 근거, 광고성 정보 전송에 필요한 동의, 법령상 표시 의무 및 수신거부 처리 의무를 준수해야 합니다.",
+      "이용자는 스팸·불법 광고, 수신거부 의사에 반한 반복 발송, 타인 사칭, 불법 수집 개인정보 또는 이메일 주소의 사용, 악성코드·피싱 유포, 발송 한도 또는 보안·운영 정책을 우회하는 행위를 해서는 안 됩니다.",
+      "이용자가 작성·선택·발송한 이메일의 내용과 수신 대상 및 발송 목적에 대한 책임은 이용자에게 있으며, 회사는 이메일 내용이나 수신 대상의 적법성을 사전 검증하거나 보증하지 않습니다.",
+      "회사는 불법 발송, 스팸 신고 또는 외부 서비스 정책 위반에 대한 합리적인 사유가 있으면 발송을 중단하거나 관련 기능의 이용을 제한할 수 있습니다.",
+    ],
+  },
+  {
+    title: "제7조 (이메일 열람 및 답장 분석)",
+    items: [
+      "회사는 이메일 발송 결과, 열람 여부, 답장 여부 및 발송 성과 정보를 분석하여 이용자에게 제공할 수 있습니다.",
+      "열람 및 답장 관련 지표는 이메일 제공자의 동작 방식, 이미지 표시 설정, 개인정보 보호 기능, 네트워크 환경 및 외부 서비스 연동 상태에 따라 달라질 수 있습니다.",
+      "분석 결과는 참고 정보이며, 회사는 모든 이메일의 실제 열람 여부 또는 수신자의 행동을 완전하고 정확하게 측정하거나 영업 성과를 보장하지 않습니다.",
+    ],
+  },
+  {
+    title: "제8조 (외부 서비스 연동)",
+    items: [
+      "일부 기능은 Google Gmail 등 외부 서비스의 API를 통해 제공됩니다. 이용자는 연동 과정에서 외부 서비스가 요청하는 접근 권한을 확인하고 직접 승인할 책임이 있습니다.",
+      "외부 서비스의 API 정책 변경, 권한 취소, 인증 만료, 이용 한도 또는 장애에 따라 일부 기능의 이용이 제한될 수 있습니다.",
+      "회사는 Google API를 통해 취득한 데이터를 이용자에게 안내한 기능 제공 목적과 승인된 범위 내에서만 사용하며, 적용되는 Google API 데이터 사용 정책을 준수합니다.",
+    ],
+  },
+  {
+    title: "제9조 (이용자 데이터 및 개인정보)",
+    items: [
+      "이용자는 서비스에 등록하는 고객정보와 기타 제3자의 개인정보를 적법하게 수집·이용할 권한 또는 법적 근거가 있음을 보장합니다.",
+      "이용자 데이터에 대한 권리와 책임은 이용자 또는 정당한 권리자에게 귀속되며, 회사는 서비스 제공에 필요한 범위에서만 이를 처리합니다.",
+      "회사는 관련 법령, 개인정보 처리방침 및 적용되는 개인정보 처리위탁 계약에 따라 이용자 데이터를 보호하고, 법령상 근거 또는 적법한 동의 없이 이를 제3자에게 판매하거나 광고 목적으로 이용하지 않습니다.",
+      "이용자는 불필요한 민감정보, 타인의 비밀번호 및 서비스 이용에 필요하지 않은 고유식별정보를 등록해서는 안 됩니다.",
+    ],
+  },
+  {
+    title: "제10조 (유료 서비스 및 결제)",
+    items: [
+      "회사는 무료 서비스와 유료 서비스를 구분하여 제공할 수 있습니다. 유료 서비스의 기본 이용요금은 월 14,900원이며, 구체적인 기능, 이용 한도 및 결제 조건은 결제 화면에 표시합니다.",
+      "정기결제 상품은 이용자가 결제 화면에서 자동갱신 조건에 동의한 경우 해당 조건에 따라 갱신됩니다. 회사는 결제 전 결제금액, 결제주기, 자동갱신 여부, 이용기간, 해지 및 환불 조건을 안내합니다.",
+      "결제 실패 또는 이용권 만료 시 유료 기능의 이용이 제한될 수 있습니다. 요금 또는 기능을 변경하는 경우 회사는 기존 유료 이용자에게 불리한 변경을 사전에 안내하고 필요한 동의를 받습니다.",
+    ],
+  },
+  {
+    title: "제11조 (청약철회, 정기결제 해지 및 환불)",
+    items: [
+      "이용자는 관련 법령에서 정한 기간과 조건에 따라 청약철회를 요청할 수 있습니다. 서비스 제공이 개시된 경우에는 법령이 정한 범위에서 청약철회가 제한될 수 있습니다.",
+      "정기결제 이용자는 회사가 제공하는 방법으로 정기결제를 해지할 수 있으며, 해지 후의 서비스 제공 및 환불은 관련 법령과 결제 화면에 고지된 환불정책에 따릅니다.",
+      "서비스 장애 또는 회사의 귀책사유로 환불 의무가 발생한 경우 회사는 관련 법령에 따라 환불 또는 적절한 구제 조치를 제공합니다.",
+    ],
+  },
+  {
+    title: "제12조 (서비스 이용 제한)",
+    items: [
+      "회사는 이용자가 본 약관 또는 관련 법령을 중대하게 위반하거나 스팸·피싱 등 불법 목적으로 서비스를 이용한 경우 서비스 이용을 제한하거나 이용계약을 해지할 수 있습니다.",
+      "회사는 원칙적으로 제한 사유를 사전에 안내하고 시정 기회를 부여하되, 긴급한 보안 위험, 중대한 불법행위 또는 피해 확산 우려가 있는 경우 즉시 제한 후 안내할 수 있습니다.",
+    ],
+  },
+  {
+    title: "제13조 (서비스의 중단 및 종료)",
+    items: [
+      "회사는 시스템 점검, 서버 장애, 보안 문제, 외부 서비스 장애 또는 운영상 필요한 사유가 있는 경우 서비스의 전부 또는 일부를 일시 중단할 수 있습니다.",
+      "회사는 서비스를 영구적으로 종료하는 경우 합리적인 기간 전에 종료 일정과 데이터 처리 방법을 안내하며, 기술적으로 가능한 범위에서 이용자가 데이터를 확인하거나 이전할 수 있는 방법을 안내합니다.",
+    ],
+  },
+  {
+    title: "제14조 (지식재산권)",
+    items: [
+      "서비스의 플랫폼, 디자인, 상표 및 회사가 작성한 콘텐츠에 관한 지식재산권은 회사 또는 정당한 권리자에게 귀속됩니다.",
+      "이용자가 등록한 자료의 권리는 이용자 또는 정당한 권리자에게 귀속되며, 회사는 서비스 제공에 필요한 범위에서만 이를 처리하고 이용자의 비공개 영업정보나 이메일 내용을 제3자에게 공개하거나 서비스 제공 목적 외로 이용하지 않습니다.",
+    ],
+  },
+  {
+    title: "제15조 (회사의 책임 및 면책)",
+    items: [
+      "회사는 안정적인 서비스 제공과 이용자 데이터 보호를 위해 합리적인 노력을 기울입니다.",
+      "회사는 이용자의 귀책사유, 이용자의 법령 또는 외부 서비스 정책 위반, 이용자의 계정 관리 소홀, 회사가 합리적으로 통제할 수 없는 외부 서비스 장애, 불가항력으로 발생한 손해에 대하여 회사의 고의 또는 중대한 과실이 없는 범위에서 책임을 지지 않습니다.",
+      "서비스의 이메일 분석, 고객 상태 및 영업 관련 지표는 참고 정보이며, 회사는 특정 영업 성과, 답장률, 계약 체결 또는 매출 발생을 보장하지 않습니다.",
+    ],
+  },
+  {
+    title: "제16조 (손해배상)",
+    paragraphs: [
+      "회사 또는 이용자가 본 약관이나 관련 법령을 위반하여 상대방 또는 제3자에게 손해를 발생시킨 경우, 귀책사유와 상당인과관계가 인정되는 범위에서 관련 법령에 따라 배상 책임을 부담합니다. 본 조는 소비자 보호에 관한 강행규정에 따른 이용자의 권리를 제한하지 않습니다.",
+    ],
+  },
+  {
+    title: "제17조 (계정 탈퇴 및 데이터 처리)",
+    items: [
+      "이용자는 서비스가 제공하는 방법으로 회원 탈퇴를 요청할 수 있습니다.",
+      "회사는 탈퇴 요청을 받은 경우 개인정보 처리방침 및 관련 법령에 따라 개인정보와 이용자 데이터를 삭제하거나, 법령상 보관 의무가 있는 경우 필요한 범위에서 분리하여 보관합니다.",
+    ],
+  },
+  {
+    title: "제18조 (분쟁 해결 및 준거법)",
+    items: [
+      "회사와 이용자는 서비스 이용과 관련하여 발생한 분쟁을 상호 성실한 협의를 통해 해결하도록 노력합니다.",
+      "본 약관의 해석 및 서비스 이용과 관련한 분쟁에는 대한민국 법령을 적용하며, 소송이 필요한 경우 관련 법령에서 정한 관할법원에 제기합니다.",
+    ],
+  },
+];
+
 export default function TermsOfServicePage() {
   return (
-    <main className="min-h-screen bg-background text-slate-800 py-12 px-6 sm:px-8">
-      <div className="max-w-4xl mx-auto">
-        {/* Back Link */}
+    <main className="min-h-screen bg-background px-6 py-12 text-slate-800 sm:px-8">
+      <div className="mx-auto max-w-4xl">
         <div className="mb-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-primary transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>메인으로 돌아가기</span>
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-primary">
+            <ArrowLeft className="size-4" />
+            메인으로 돌아가기
           </Link>
         </div>
-
-        {/* Document Header */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-8 sm:p-10 shadow-xs mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 text-primary text-xs font-bold mb-4">
-            <FileText className="w-4 h-4" />
-            <span>표준 전자상거래 이용약관</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-3">
+        <header className="mb-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xs sm:p-10">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/5 px-3 py-1.5 text-xs font-bold text-primary">
+            <FileText className="size-4" />
             서비스 이용약관
-          </h1>
-          <p className="text-sm text-slate-500 leading-relaxed">
-            본 약관은 미니스튜디오(이하 &apos;회사&apos;)가 제공하는 MomentsBase
-            서비스(이하 &apos;서비스&apos;)의 이용과 관련하여 회사와 회원 간의
-            권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.
-          </p>
-          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-4 text-xs text-slate-400">
-            <span>시행일자: 2025년 1월 1일</span>
-            <span>최종 변경일자: 2026년 3월 20일</span>
           </div>
-        </div>
-
-        {/* Document Content */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-8 sm:p-10 shadow-xs space-y-10 text-sm text-slate-700 leading-relaxed">
-          {/* 제1조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">제1조 (목적)</h2>
-            <p>
-              본 약관은 회사가 운영하는 웹 기반 B2B 고객 관계 및 영업 파이프라인
-              관리 소프트웨어인 MomentsBase의 이용조건 및 절차, 회사와 회원 간의
-              권리, 의무, 책임사항 및 기타 필요한 제반 사항을 규정함을 목적으로
-              합니다.
-            </p>
+          <h1 className="mb-3 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">MomentsBase 서비스 이용약관</h1>
+          <p className="text-sm leading-relaxed text-slate-500">본 약관은 MomentsBase 서비스의 이용에 적용됩니다.</p>
+          <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">시행일: [시행일 입력]</p>
+        </header>
+        <article className="space-y-10 rounded-2xl border border-slate-200/80 bg-white p-8 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-10">
+          {TERMS.map((term) => (
+            <section key={term.title} className="space-y-3">
+              <h2 className="text-lg font-bold text-primary">{term.title}</h2>
+              {term.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {term.items && <ol className="list-decimal space-y-2 pl-5 text-slate-600">{term.items.map((item) => <li key={item}>{item}</li>)}</ol>}
+            </section>
+          ))}
+          <section className="rounded-xl border border-slate-100 bg-slate-50 p-5 text-xs sm:text-sm">
+            <h2 className="mb-3 text-base font-bold text-primary">제19조 (사업자 정보 및 문의)</h2>
+            <p>서비스명: MomentsBase</p>
+            <p>운영 주체: 미니스튜디오(mini studio)</p>
+            <p>대표자: 박건우</p>
+            <p>사업자등록번호: 725-05-03135</p>
+            <p>사업장 소재지: [사업장 주소 입력]</p>
+            <p className="mt-2 flex items-center gap-1.5"><Mail className="size-4 text-primary" />문의 이메일: <a href="mailto:ministudio1010@gmail.com" className="font-medium text-primary underline">ministudio1010@gmail.com</a></p>
+            <p className="mt-1">서비스 웹사이트: https://momentsbase.com</p>
           </section>
-
-          {/* 제2조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제2조 (용어의 정의)
-            </h2>
-            <p>본 약관에서 사용하는 용어의 정의는 다음과 같습니다.</p>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                <strong>&apos;서비스&apos;:</strong> 회사가 웹 및 모바일을 통해
-                제공하는 영업 기회 관리, 고객 퍼널 관리, 통계 대시보드 등 제반
-                고객 및 영업 관리 기능을 의미합니다.
-              </li>
-              <li>
-                <strong>&apos;회원&apos;:</strong> 본 약관에 동의하고 회사가
-                승인하여 Google 계정 연동 등을 통해 회원 가입을 완료한 개인 또는
-                법인을 의미합니다.
-              </li>
-              <li>
-                <strong>&apos;이용자 데이터&apos;:</strong> 회원이 서비스를
-                이용하는 과정에서 직접 입력, 등록, 저장하는 영업 리드, 고객사
-                정보, 상담 기록, 첨부 파일 등의 모든 데이터를 의미합니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제3조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제3조 (약관의 게시와 개정)
-            </h2>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                회사는 본 약관의 내용을 회원이 쉽게 알 수 있도록 서비스 초기
-                화면 또는 연결 화면에 게시합니다.
-              </li>
-              <li>
-                회사는 관련 법령을 위배하지 않는 범위에서 본 약관을 개정할 수
-                있으며, 약관을 개정할 경우 적용일자 및 개정사유를 명시하여
-                적용일자 7일 전(중대한 변경의 경우 30일 전)부터 공지합니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제4조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제4조 (회원가입 및 계정 관리)
-            </h2>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                회원가입은 회사가 정한 절차에 따라 Google 소셜 계정 인증을
-                완료함으로써 체결됩니다.
-              </li>
-              <li>
-                회원은 자신의 계정 및 로그인 정보에 대한 관리 책임이 있으며,
-                이를 타인에게 양도하거나 대여할 수 없습니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제5조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제5조 (서비스의 제공 및 변경)
-            </h2>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                회사는 연중무휴, 1일 24시간 서비스를 제공함을 원칙으로 합니다.
-              </li>
-              <li>
-                회사는 컴퓨터 등 정보통신설비의 보수점검, 교체 및 고장, 통신의
-                두절 등 상당한 이유가 있는 경우 서비스의 제공을 일시적으로
-                중단할 수 있습니다.
-              </li>
-              <li>
-                회사는 서비스의 안정적인 운영과 품질 향상을 위해 서비스의 일부
-                또는 전부를 수정, 변경하거나 업데이트할 수 있습니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제6조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제6조 (이용자 데이터의 권리 및 보안)
-            </h2>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                회원이 서비스에 입력한 모든 &apos;이용자 데이터&apos;에 대한
-                저작권 및 소유권은 전적으로 회원에게 있습니다.
-              </li>
-              <li>
-                회사는 회원의 사전 동의 없이 이용자 데이터를 열람하거나
-                제3자에게 제공하지 않으며, 서비스 운영 및 백업, 기술 지원 목적에
-                한하여 안전하게 처리합니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제7조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제7조 (회원의 의무 및 금지행위)
-            </h2>
-            <p>
-              회원은 서비스를 이용함에 있어 다음 각 호의 행위를 하여서는 안
-              됩니다.
-            </p>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>타인의 정보 도용 또는 허위 사실 등록</li>
-              <li>
-                서비스의 정상적인 운영을 방해하거나 시스템에 과도한 부하를
-                발생시키는 행위
-              </li>
-              <li>
-                회사의 지식재산권을 침해하거나 서비스의 소스 코드를 무단 복제,
-                역설계, 변형하는 행위
-              </li>
-              <li>기타 관계 법령이나 공서양속에 반하는 행위</li>
-            </ul>
-          </section>
-
-          {/* 제8조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제8조 (면책 조항)
-            </h2>
-            <ul className="list-disc list-inside space-y-1 pl-2 text-slate-600">
-              <li>
-                회사는 천재지변, 불가항력적 사유 또는 제3자의 고의적인 침해 행위
-                등으로 인하여 서비스를 제공할 수 없는 경우에는 서비스 제공에
-                관한 책임이 면제됩니다.
-              </li>
-              <li>
-                회사는 회원의 귀책사유로 인한 서비스 이용의 장애 및 회원이
-                서비스에 게재한 정보의 정확성에 대하여 책임을 지지 않습니다.
-              </li>
-            </ul>
-          </section>
-
-          {/* 제9조 */}
-          <section className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
-              제9조 (분쟁의 해결 및 관할법원)
-            </h2>
-            <p>
-              서비스 이용과 관련하여 회사와 회원 사이에 분쟁이 발생한 경우
-              신의성실의 원칙에 따라 상호 협의하여 원만히 해결하도록 노력하며,
-              소송이 제기될 경우 회사의 본점 소재지를 관할하는 법원을 관할
-              법원으로 합니다.
-            </p>
-          </section>
-
-          {/* 문의처 */}
-          <section className="bg-slate-50 border border-slate-100 rounded-xl p-5 space-y-1.5 text-xs sm:text-sm">
-            <p className="font-bold text-primary text-base mb-1">
-              서비스 운영 및 고객지원
-            </p>
-            <p>
-              <strong>상호명:</strong> 미니스튜디오(mini studio)
-            </p>
-            <p>
-              <strong>대표자:</strong> 박건우
-            </p>
-            <p className="flex items-center gap-1.5 pt-1">
-              <Mail className="w-4 h-4 text-primary" />
-              <strong>문의 이메일:</strong>
-              <a
-                href="mailto:ministudio1010@gmail.com"
-                className="text-primary underline font-medium"
-              >
-                ministudio1010@gmail.com
-              </a>
-            </p>
-          </section>
-        </div>
+          <section className="space-y-3"><h2 className="text-lg font-bold text-primary">부칙</h2><p>본 약관은 [시행일 입력]부터 시행합니다.</p></section>
+        </article>
       </div>
     </main>
   );
