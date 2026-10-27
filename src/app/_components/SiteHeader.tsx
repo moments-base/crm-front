@@ -91,7 +91,7 @@ export function SiteHeader() {
                 href="/login"
                 className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
-                <span>무료로 시작하기</span>
+                <span>시작하기</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </>

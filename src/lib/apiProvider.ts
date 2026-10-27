@@ -17,6 +17,14 @@ const axiosConfig: CreateAxiosDefaults = {
 
 export const apiInstance = axios.create(axiosConfig);
 
+export const PAYMENT_REQUIRED_EVENT = "payment:required";
+
+let paymentIsRequired = false;
+
+export function isPaymentRequired() {
+  return paymentIsRequired;
+}
+
 apiInstance.interceptors.request.use((config) => {
   const token = getAuthToken();
 
@@ -43,6 +51,14 @@ apiInstance.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as RetryableRequest | undefined;
     const status = error.response?.status ?? error.status;
+
+    if (status === 402) {
+      paymentIsRequired = true;
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event(PAYMENT_REQUIRED_EVENT));
+      }
+      return Promise.reject(error);
+    }
 
     if (status === 403) {
       removeAuthToken();

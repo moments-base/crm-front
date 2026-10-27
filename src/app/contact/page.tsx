@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { apiCaller } from "@/lib/apiCaller";
+import type { ContactCreateRequest, ContactInquiryType } from "@/types/contact";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -11,34 +13,39 @@ import {
 } from "lucide-react";
 
 const categories = [
-  "서비스 이용",
-  "Gmail 연동",
-  "요금제·결제",
-  "오류 신고",
-  "기타",
-];
+  { label: "서비스 이용", type: "SERVICE_USE" },
+  { label: "Gmail 연동", type: "ACCOUNT" },
+  { label: "요금제·결제", type: "BILLING" },
+  { label: "오류 신고", type: "OTHER" },
+  { label: "기타", type: "OTHER" },
+] satisfies Array<{ label: string; type: ContactInquiryType }>;
 
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  function submitInquiry(event: FormEvent<HTMLFormElement>) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const form = new FormData(event.currentTarget);
-    const subject =
-      "[MomentsBase 문의] " + form.get("category") + " - " + form.get("name");
-    const body = [
-      "이름: " + form.get("name"),
-      "이메일: " + form.get("email"),
-      "문의 유형: " + form.get("category"),
-      "",
-      "문의 내용:",
-      form.get("message"),
-    ].join("\n");
-    window.location.href =
-      "mailto:ministudio1010@gmail.com?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      await apiCaller.post<void, ContactCreateRequest>("/api/contacts", {
+        name: String(form.get("name") ?? "").trim(),
+        email: String(form.get("email") ?? "").trim(),
+        type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
+        content: String(form.get("message") ?? "").trim(),
+      });
+      setIsSubmitted(true);
+    } catch {
+      setSubmitError("문의 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
   return (
     <main className="min-h-screen bg-background px-5 py-12 text-slate-800 sm:px-8">
@@ -84,10 +91,10 @@ export default function ContactPage() {
                 <div>
                   <CheckCircle2 className="mx-auto size-12 text-accent" />
                   <h2 className="mt-5 text-xl font-extrabold text-slate-900">
-                    이메일 앱을 열었습니다.
+                    문의가 접수되었습니다.
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
-                    내용을 확인한 뒤 보내기를 눌러 문의를 접수해 주세요.
+                    확인 후 입력해 주신 이메일로 답변드리겠습니다.
                   </p>
                   <button
                     type="button"
@@ -105,7 +112,7 @@ export default function ContactPage() {
                     문의 남기기
                   </h2>
                   <p className="mt-2 text-sm text-slate-500">
-                    입력한 내용으로 이메일 작성 창이 열립니다.
+                    입력한 내용은 문의 접수 후 담당자에게 전달됩니다.
                   </p>
                 </div>
                 <label className="block text-sm font-bold text-slate-700">
@@ -134,7 +141,9 @@ export default function ContactPage() {
                     className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15"
                   >
                     {categories.map((category) => (
-                      <option key={category}>{category}</option>
+                      <option key={category.label} value={category.type}>
+                        {category.label}
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -150,11 +159,17 @@ export default function ContactPage() {
                 </label>
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-bold text-white transition hover:bg-primary/90"
                 >
                   <Send className="size-4" />
-                  이메일로 문의 보내기
+                  {isSubmitting ? "문의 접수 중..." : "문의 보내기"}
                 </button>
+                {submitError && (
+                  <p role="alert" className="text-sm font-medium text-red-600">
+                    {submitError}
+                  </p>
+                )}
               </form>
             )}
           </section>
