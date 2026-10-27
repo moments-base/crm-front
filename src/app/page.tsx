@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { LandingHeroRenewed } from "./_components/landing/LandingHeroRenewed";
 import { LandingPain } from "./_components/landing/LandingPain";
 import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingDemo } from "./_components/landing/LandingDemo";
 import { LandingUseCases } from "./_components/landing/LandingUseCases";
 import { LandingPricing } from "./_components/landing/LandingPricing";
 import { LandingFinalCta } from "./_components/landing/LandingFinalCta";
+import { LandingHero } from "./_components/landing/LandingHero";
 
 const title = "이메일 영업의 답장과 고객 관리를 한곳에서 | MomentsBase";
 const description =
@@ -110,7 +110,7 @@ export default function LandingPage() {
           __html: JSON.stringify(homepageJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <LandingHeroRenewed />
+      <LandingHero />
       <LandingPain />
       <LandingDemo />
       <LandingFeatures />

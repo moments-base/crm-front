@@ -30,7 +30,7 @@ const pains = [
 
 export function LandingPain() {
   return (
-    <section className="border-y border-primary/10 bg-white px-5 py-20 sm:px-6 sm:py-28">
+    <section id="plan" className="border-y border-primary/10 bg-white px-5 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[.2em] text-accent">

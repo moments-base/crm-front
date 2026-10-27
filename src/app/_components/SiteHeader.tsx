@@ -12,8 +12,9 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
-  { href: "/contact", title: "문의하기" },
+  { href: "#plan", title: "플랜 보기"},
   { href: "/blog", title: "블로그" },
+  { href: "/contact", title: "문의하기" },
 ];
 
 export function SiteHeader() {
