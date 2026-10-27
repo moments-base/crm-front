@@ -9,7 +9,6 @@ import {
   MoreHorizontal,
   UsersRound,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
 
 const conversations = [
   {
@@ -33,7 +32,6 @@ const conversations = [
 ];
 
 export function LandingHero() {
-  const { isAuthenticated } = useAuth();
 
   return (
     <section className="relative overflow-hidden px-5 py-14 sm:px-6 sm:py-20 lg:py-24">
@@ -61,10 +59,10 @@ export function LandingHero() {
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
-              href={isAuthenticated ? "/dashboard/home" : "/login"}
+              href="/contact"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto"
             >
-              무료로 시작하기
+              시작하기
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
