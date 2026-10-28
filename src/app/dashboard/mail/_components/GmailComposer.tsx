@@ -30,7 +30,6 @@ interface GmailComposerProps {
 type GmailComposerContextValue = {
   openButtonRef: React.RefObject<HTMLButtonElement | null>;
   openComposer: () => void;
-  successMessage: string | null;
 };
 
 const GmailComposerContext = createContext<GmailComposerContextValue | null>(
@@ -81,7 +80,6 @@ export default function GmailComposer({
   const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const isSendingRef = useRef(isSending);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
@@ -91,7 +89,6 @@ export default function GmailComposer({
     if (!openOnMount || openedFromRouteRef.current) return;
     openedFromRouteRef.current = true;
     setErrorMessage(null);
-    setSuccessMessage(null);
     setForm(EMPTY_FORM);
     setIsOpen(true);
   }, [openOnMount]);
@@ -124,7 +121,6 @@ export default function GmailComposer({
 
   const openComposer = () => {
     setErrorMessage(null);
-    setSuccessMessage(null);
     setForm(EMPTY_FORM);
     setIsOpen(true);
   };
@@ -243,11 +239,6 @@ export default function GmailComposer({
     try {
       await sendGmailMessage(team.id, request);
       setForm(EMPTY_FORM);
-      setSuccessMessage(
-        recipientEmails.length > 1
-          ? `${recipientEmails.length}명에게 메일을 보냈습니다.`
-          : "메일을 성공적으로 보냈습니다.",
-      );
       setIsOpen(false);
       requestAnimationFrame(() => openButtonRef.current?.focus());
       onSent?.();
@@ -260,7 +251,7 @@ export default function GmailComposer({
 
   return (
     <GmailComposerContext.Provider
-      value={{ openButtonRef, openComposer, successMessage }}
+      value={{ openButtonRef, openComposer }}
     >
       {children}
 

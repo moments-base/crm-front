@@ -100,6 +100,8 @@ export default function WeeklyPerformanceChart({
           content={
             <ChartTooltipContent
               indicator="line"
+              className="border-brand-teal/25 bg-white text-brand-deep shadow-2xl"
+              labelClassName="text-brand-deep"
               labelFormatter={(label) => formatDate(String(label))}
               formatter={(value, name) => {
                 const metric = String(name) as Metric;
@@ -107,8 +109,10 @@ export default function WeeklyPerformanceChart({
 
                 return (
                   <div className="flex min-w-28 items-center justify-between gap-4">
-                    <span className="text-brand-teal/65">{config?.label}</span>
-                    <span className="font-mono font-semibold tabular-nums text-brand-deep">
+                    <span className="font-semibold text-brand-teal">
+                      {config?.label}
+                    </span>
+                    <span className="font-mono font-bold tabular-nums text-brand-deep">
                       {Number(value).toLocaleString("ko-KR", {
                         maximumFractionDigits: 1,
                       })}
