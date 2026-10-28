@@ -170,7 +170,7 @@ export default function ConnectedMailContent({
 }
 
 function MailNavigation({ pathname }: { pathname: string }) {
-  const { openButtonRef, openComposer, successMessage } = useGmailComposer();
+  const { openButtonRef, openComposer } = useGmailComposer();
   const tabs = [
     {
       href: "/dashboard/mail/pending",
@@ -217,7 +217,6 @@ function MailNavigation({ pathname }: { pathname: string }) {
         })}
       </nav>
       <GmailComposerLauncher
-        successMessage={successMessage}
         openButtonRef={openButtonRef}
         onOpen={openComposer}
       />
