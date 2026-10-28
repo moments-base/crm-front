@@ -27,12 +27,12 @@ export function useUpdateCustomerFunnel(onSuccess: () => Promise<void>) {
       await onSuccess();
       return true;
     } catch {
-      setUpdateError("고객의 퍼널 단계를 수정하지 못했습니다.");
+      setUpdateError("고객 퍼널 단계를 수정하지 못했습니다.");
       return false;
     } finally {
       setIsUpdating(false);
     }
   };
 
-  return { updateFunnel, isUpdating, updateError };
+  return { updateFunnel, isUpdating, error: updateError };
 }

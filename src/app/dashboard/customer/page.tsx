@@ -12,11 +12,8 @@ import { useCustomers } from "./_hook/useCustomers";
 import CreateCustomerForm from "./_components/CreateCustomerForm";
 import CustomerDetailPanel from "./_components/CustomerDetailPanel";
 import CustomerFunnelBox from "./_components/CustomerFunnelBox";
-import CustomerFunnelFormPanel from "./_components/CustomerFunnelFormPanel";
 import CustomerManagementLayout from "./_components/CustomerManagementLayout";
 import LostCustomerFunnelPanel from "./_components/LostCustomerFunnelPanel";
-import { useCreateCustomerFunnel } from "./_hook/useCreateCustomerFunnel";
-import { useDeleteCustomerFunnel } from "./_hook/useDeleteCustomerFunnel";
 import { useCustomerFunnel } from "./_hook/useCustomerFunnel";
 import { useUpdateCustomerFunnel } from "./_hook/useUpdateCustomerFunnel";
 import {
@@ -60,26 +57,16 @@ function CustomersPageContent() {
   } = useCustomers();
   const {
     funnels,
-    customers: funnelCustomers,
     isLoading: areFunnelsLoading,
     error: funnelQueryError,
     loadFunnels,
   } = useCustomerFunnel();
-  const { createFunnel, isCreating, createError } =
-    useCreateCustomerFunnel(loadFunnels);
-  const { updateFunnel, isUpdating, updateError } =
+  const { updateFunnel, error: updateFunnelError } =
     useUpdateCustomerFunnel(loadFunnels);
-  const { deleteFunnel, isDeleting, deleteError } =
-    useDeleteCustomerFunnel(loadFunnels);
   const selectedCustomerId = searchParams.get("customerId");
   const view = searchParams.get("view") === "funnel" ? "funnel" : "list";
-  const [formStatus, setFormStatus] = useState<CustomerFunnelStatus | null>(
-    null,
-  );
   const [isLostPanelOpen, setIsLostPanelOpen] = useState(false);
-  const isFunnelSaving = isCreating || isUpdating || isDeleting;
-  const funnelError =
-    createError || updateError || deleteError || funnelQueryError;
+  const funnelError = updateFunnelError || funnelQueryError;
   const openCustomer = useCallback(
     (customerId: string) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -123,7 +110,6 @@ function CustomersPageContent() {
         params.size ? `${pathname}?${params.toString()}` : pathname,
         { scroll: false },
       );
-      setFormStatus(null);
       setIsLostPanelOpen(false);
     },
     [pathname, router, searchParams],
@@ -141,10 +127,6 @@ function CustomersPageContent() {
     (customer) => customer.funnelStatus !== "LOST",
   );
 
-  const openFunnelCreate = (status: CustomerFunnelStatus = "POTENTIAL") => {
-    setIsLostPanelOpen(false);
-    setFormStatus(status);
-  };
   const moveFunnel = async (funnelId: string, status: CustomerFunnelStatus) => {
     const funnel = funnels.find((item) => item.id === funnelId);
     if (!funnel || funnel.status === status) return;
@@ -167,9 +149,7 @@ function CustomersPageContent() {
         query={query}
         onViewChange={setView}
         onOpenLostCustomers={() => setIsLostPanelOpen(true)}
-        onOpenCreate={() =>
-          view === "list" ? setOpenCreateForm(true) : openFunnelCreate()
-        }
+        onOpenCreate={() => setOpenCreateForm(true)}
         onQueryChange={setQuery}
         error={view === "list" ? customerError : funnelError}
         onRetry={() => void (view === "list" ? loadCustomers() : loadFunnels())}
@@ -182,7 +162,7 @@ function CustomersPageContent() {
             onSelectFunnel={(funnel: CustomerFunnelResponse) =>
               openCustomer(funnel.customerId)
             }
-            onOpenCreate={openFunnelCreate}
+            onOpenCreate={() => setOpenCreateForm(true)}
             onMoveFunnel={moveFunnel}
           />
         ) : (
@@ -409,7 +389,7 @@ function CustomersPageContent() {
       {openCreateForm && (
         <CreateCustomerForm
           setOpenCreateForm={setOpenCreateForm}
-          reload={loadCustomers}
+          reload={handleCustomerUpdated}
         />
       )}
 
@@ -419,19 +399,6 @@ function CustomersPageContent() {
           customerId={selectedCustomerId}
           onClose={closeCustomer}
           onUpdated={handleCustomerUpdated}
-        />
-      )}
-
-      {view === "funnel" && formStatus && !selectedCustomerId && (
-        <CustomerFunnelFormPanel
-          initialStatus={formStatus}
-          customers={funnelCustomers}
-          isSaving={isFunnelSaving}
-          error={funnelError}
-          onClose={() => setFormStatus(null)}
-          onCreate={createFunnel}
-          onUpdate={updateFunnel}
-          onDelete={deleteFunnel}
         />
       )}
 

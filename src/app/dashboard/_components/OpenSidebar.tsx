@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, X } from "lucide-react";
+import { X } from "lucide-react";
 import { getActiveSidebarHref, SidebarItems } from "./SidebarItem";
 import { usePathname } from "next/navigation";
+import TrialSubscription from "./trial_subscription/TrialSubscription";
 
 interface OpenSidebarProps {
   closeMobileSidebar: () => void;
@@ -18,7 +19,7 @@ export default function OpenSidebar({ closeMobileSidebar }: OpenSidebarProps) {
       {/* Brand Header */}
       <div className="mx-3 mt-3 flex min-h-14 items-center justify-between px-3 py-2.5">
         <Link
-          href="/dashboard/home"
+          href="/"
           onClick={closeMobileSidebar}
           className="flex items-center gap-2.5 group"
         >
@@ -115,19 +116,7 @@ export default function OpenSidebar({ closeMobileSidebar }: OpenSidebarProps) {
       </div>
 
       {/* 하단 나가기 버튼 */}
-      <div className="border-t border-brand-teal/10 p-3">
-        <Link
-          href="/"
-          onClick={closeMobileSidebar}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-brand-teal/10 bg-white/80 px-3 text-xs font-medium text-brand-deep/70 shadow-[0_1px_4px_rgba(34,66,72,0.03)] transition-all hover:bg-white hover:text-brand-deep"
-        >
-          <LogOut
-            className="h-3.5 w-3.5 shrink-0 text-brand-teal/65"
-            strokeWidth={1.8}
-          />
-          <span>나가기</span>
-        </Link>
-      </div>
+      <TrialSubscription onNavigate={closeMobileSidebar} />
     </div>
   );
 }
