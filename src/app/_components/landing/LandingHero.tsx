@@ -65,10 +65,6 @@ export function LandingHero() {
               시작하기
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
-              <CheckCircle2 className="h-4 w-4 text-accent" />
-              Gmail 연동으로 시작
-            </span>
           </div>
         </div>
 

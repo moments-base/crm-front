@@ -6,3 +6,11 @@ export interface TeamType {
 export interface UpdateTeamNameRequest {
   name: string;
 }
+
+export interface TeamUsagePassResponse {
+  plan: "BASIC";
+  usableFrom: string;
+  usableUntil: string;
+  trial: boolean;
+  valid: boolean;
+}

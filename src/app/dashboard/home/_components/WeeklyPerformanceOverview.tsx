@@ -39,26 +39,26 @@ export default function WeeklyPerformanceOverview({
   periodDays,
 }: WeeklyPerformanceOverviewProps) {
   return (
-    <Card>
+    <Card className="border-brand-deep bg-brand-deep text-white">
       <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="flex gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-teal/10 text-brand-teal">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-cyan">
             <BarChart3 className="size-4" />
           </span>
           <div>
-            <CardTitle>최근 {periodDays}일 영업 성과</CardTitle>
-            <CardDescription className="mt-1">
+            <CardTitle className="text-white">최근 {periodDays}일 영업 성과</CardTitle>
+            <CardDescription className="mt-1 text-white/65">
               발송 수, 열람률, 답장률의 일별 변화를 비교하세요.
             </CardDescription>
           </div>
         </div>
         <div className="flex items-center">
-          <Badge variant="outline">
+          <Badge className="border-white/20 bg-white/10 text-white" variant="outline">
             {formatRange(performance.from, performance.to)}
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="pt-4">
+      <CardContent className="pt-4 [&_.recharts-cartesian-axis-tick_text]:fill-white/60 [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-white/15">
         {isLoading ? (
           <Skeleton className="h-[300px] rounded-lg" />
         ) : hasError ? (

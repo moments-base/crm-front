@@ -27,7 +27,7 @@ export function LandingPricing() {
         <div className="mt-10 rounded-2xl border-2 border-primary bg-white p-7 text-left shadow-xl shadow-primary/10 sm:p-8">
           <p className="font-bold text-primary">MomentsBase 기본 플랜</p>
           <p className="mt-3 text-4xl font-extrabold text-slate-950">
-            월 14,900원
+            월 5,900원
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-600">
             보낸 메일의 성과를 확인하고 영업 기회를 관리하세요.
