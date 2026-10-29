@@ -20,7 +20,7 @@ export default function DesktopLoginView({
   onGoogleLogin,
 }: DesktopLoginViewProps) {
   return (
-    <div className="mx-auto hidden w-full max-w-6xl overflow-hidden rounded-[28px] border border-primary/10 bg-white shadow-[0_24px_80px_-32px_rgba(34,66,72,0.28)] lg:grid lg:min-h-[660px] lg:grid-cols-[0.88fr_1.12fr]">
+    <div className="mx-auto hidden w-full max-w-6xl overflow-hidden rounded-[28px] border border-primary/10 bg-white shadow-[0_24px_80px_-32px_rgba(34,66,72,0.28)] lg:grid lg:min-h-165 lg:grid-cols-[0.88fr_1.12fr]">
       <section className="flex items-center px-6 py-10 sm:px-12 lg:px-16 lg:py-14">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8">
@@ -98,7 +98,7 @@ export default function DesktopLoginView({
             width={560}
             height={560}
             priority
-            className="relative h-auto w-full max-w-[420px] object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
+            className="relative h-auto w-full max-w-105 object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
           />
         </div>
       </section>

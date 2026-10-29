@@ -49,14 +49,14 @@ export function SiteFooter() {
               </a>
               <span className="text-slate-300">|</span>
               <Link
-                href="/terms"
+                href="/documents/terms"
                 className="hover:text-primary transition-colors"
               >
                 이용약관
               </Link>
               <span className="text-slate-300">|</span>
               <Link
-                href="/privacy"
+                href="/documents/privacy"
                 className="hover:text-primary font-semibold text-slate-600 transition-colors"
               >
                 개인정보 처리방침

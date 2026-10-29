@@ -12,9 +12,7 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
-  { href: "#plan", title: "플랜 보기"},
   { href: "/blog", title: "블로그" },
-  { href: "/contact", title: "문의하기" },
 ];
 
 export function SiteHeader() {
@@ -64,7 +62,7 @@ export function SiteHeader() {
                   alt={user?.name || "사용자"}
                   className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
                 />
-                <span className="font-semibold text-primary max-w-[120px] truncate">
+                <span className="font-semibold text-primary max-w-30 truncate">
                   {user?.name || user?.email}
                 </span>
               </div>
