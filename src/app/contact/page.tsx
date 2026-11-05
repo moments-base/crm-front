@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { apiCaller } from "@/lib/apiCaller";
-import type { ContactCreateRequest, ContactInquiryType } from "@/types/contact";
+import type {
+  ContactInquiryType,
+  WebsiteContactRequest,
+} from "@/types/contact";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -34,12 +36,20 @@ export default function ContactPage() {
     setSubmitError("");
 
     try {
-      await apiCaller.post<void, ContactCreateRequest>("/api/contacts", {
-        name: String(form.get("name") ?? "").trim(),
-        email: String(form.get("email") ?? "").trim(),
-        type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
-        content: String(form.get("message") ?? "").trim(),
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(form.get("name") ?? "").trim(),
+          email: String(form.get("email") ?? "").trim(),
+          type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
+          content: String(form.get("message") ?? "").trim(),
+        } satisfies WebsiteContactRequest),
       });
+
+      if (!response.ok) {
+        throw new Error("Contact request failed");
+      }
       setIsSubmitted(true);
     } catch {
       setSubmitError("문의 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.");

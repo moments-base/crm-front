@@ -23,8 +23,7 @@ export function getGoogleRedirectUri(): string {
  * CSRF 방지를 위한 무작위 state 문자열 생성 및 sessionStorage 보관
  */
 export function generateOAuthState(): string {
-  const state =
-    Math.random().toString(36).substring(2) + Date.now().toString(36);
+  const state = crypto.randomUUID();
   if (typeof window !== "undefined") {
     sessionStorage.setItem("google_oauth_state", state);
   }
@@ -35,12 +34,10 @@ export function generateOAuthState(): string {
  * 리다이렉트되어 돌아온 state 값과 기존 저장된 state 값 검증
  */
 export function validateOAuthState(state: string | null): boolean {
-  if (typeof window === "undefined" || !state) return true; // fallback
+  if (typeof window === "undefined" || !state) return false;
   const savedState = sessionStorage.getItem("google_oauth_state");
-  // 검증 후 일회성으로 정리
   sessionStorage.removeItem("google_oauth_state");
-  // savedState가 없으면(직접 진입 또는 새로고침) 통과, 있으면 일치 여부 확인
-  return !savedState || savedState === state;
+  return Boolean(savedState && savedState === state);
 }
 
 /**

@@ -114,7 +114,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsLoading(true);
 
       // CSRF 상태 검증 (보안 검사)
-      if (state && !validateOAuthState(state)) {
+      if (!validateOAuthState(state ?? null)) {
         setIsLoading(false);
         throw new Error("CSRF 토큰 불일치: 유효하지 않은 인증 요청입니다.");
       }
