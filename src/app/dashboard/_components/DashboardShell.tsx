@@ -120,7 +120,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/dashboard/settings"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-white/55 transition-colors hover:bg-white/7 hover:text-white"
+          className={cn(
+            "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
+            pathname.startsWith("/dashboard/settings")
+              ? "bg-white/12 text-white"
+              : "text-white/55 hover:bg-white/7 hover:text-white",
+          )}
         >
           <Settings className="size-4.5" aria-hidden="true" />
           설정
@@ -137,7 +142,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const pageTitle = pathname.startsWith("/dashboard/inquiries")
     ? "문의 조회"
-    : "문의 키 관리";
+    : pathname.startsWith("/dashboard/usage")
+      ? "사용량"
+    : pathname.startsWith("/dashboard/integrations")
+      ? "연동"
+      : pathname.startsWith("/dashboard/docs")
+        ? "API 문서"
+        : pathname.startsWith("/dashboard/settings")
+          ? "설정"
+          : "문의 키 관리";
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -226,7 +239,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           </button>
         </header>
 
-        <main>{children}</main>
+        <main className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+          {children}
+        </main>
       </div>
     </div>
   );

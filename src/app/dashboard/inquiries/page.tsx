@@ -1,33 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Building2,
-  CalendarDays,
   ChevronRight,
-  Inbox,
   LoaderCircle,
-  Mail,
-  MessageSquareText,
   RefreshCw,
   Search,
-  Tag,
   Trash2,
-  UserRound,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { apiCaller } from "@/lib/apiCaller";
 import { cn } from "@/lib/utils";
-import type { ContactData, ContactResponse } from "@/types/contact";
-
-function getText(data: ContactData | undefined, keys: string[], fallback = "-") {
-  for (const key of keys) {
-    const value = data?.[key];
-    if (typeof value === "string" && value.trim()) return value;
-  }
-  return fallback;
-}
+import { getContactText, useInquiries } from "./_hook/useInquiries";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("ko-KR", {
@@ -40,87 +23,29 @@ function formatDate(value: string) {
 }
 
 export default function InquiriesPage() {
-  const [inquiries, setInquiries] = useState<ContactResponse[]>([]);
-  const [query, setQuery] = useState("");
-  const [source, setSource] = useState("전체");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState("");
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  const loadInquiries = useCallback(async () => {
-    setIsLoading(true);
-    setLoadError("");
-
-    try {
-      const response = await apiCaller.get<ContactResponse[]>("/api/contacts");
-      setInquiries(response);
-      setSelectedId((current) => current ?? response[0]?.id ?? null);
-    } catch {
-      setLoadError("문의 목록을 불러오지 못했습니다.");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    queueMicrotask(() => void loadInquiries());
-  }, [loadInquiries]);
-
-  const sources = useMemo(
-    () => ["전체", ...Array.from(new Set(inquiries.map((item) => item.source)))],
-    [inquiries],
-  );
-
-  const filteredInquiries = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
-
-    return inquiries.filter((inquiry) => {
-      const name = getText(inquiry.customer, ["name", "customerName"]);
-      const email = getText(inquiry.customer, ["email"]);
-      const company = getText(inquiry.customer, ["company", "companyName"]);
-      const subject = getText(inquiry.metadata, ["subject", "title"], inquiry.content);
-      const matchesSource = source === "전체" || inquiry.source === source;
-      const matchesQuery =
-        !keyword ||
-        [subject, inquiry.content, name, email, company, inquiry.externalId, inquiry.id]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
-          .includes(keyword);
-
-      return matchesSource && matchesQuery;
-    });
-  }, [inquiries, query, source]);
-
-  const selectedInquiry =
-    filteredInquiries.find((inquiry) => inquiry.id === selectedId) ??
-    filteredInquiries[0] ??
-    null;
-
-  async function deleteInquiry(inquiry: ContactResponse) {
-    if (!window.confirm("선택한 문의를 삭제할까요? 이 작업은 되돌릴 수 없습니다.")) {
-      return;
-    }
-
-    setDeletingId(inquiry.id);
-    try {
-      await apiCaller.delete(`/api/contacts/${inquiry.id}`);
-      setInquiries((current) => current.filter((item) => item.id !== inquiry.id));
-      setSelectedId(null);
-    } catch {
-      setLoadError("문의를 삭제하지 못했습니다.");
-    } finally {
-      setDeletingId(null);
-    }
-  }
+  const {
+    inquiries,
+    query,
+    setQuery,
+    source,
+    setSource,
+    setSelectedId,
+    isLoading,
+    loadError,
+    deletingId,
+    sources,
+    filteredInquiries,
+    selectedInquiry,
+    loadInquiries,
+    deleteInquiry,
+  } = useInquiries();
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+    <div className="w-full">
       <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Badge variant="secondary" className="mb-2.5 rounded-full px-2.5 py-1">
-            <Inbox className="size-3.5" /> Contact API
+            Contact API
           </Badge>
           <h2 className="text-2xl font-bold tracking-tight text-brand-deep sm:text-3xl">문의 내역</h2>
           <p className="mt-2 text-xs leading-6 text-brand-teal/60 sm:text-sm">
@@ -189,9 +114,9 @@ export default function InquiriesPage() {
               <div className="divide-y divide-brand-teal/8">
                 {filteredInquiries.map((inquiry) => {
                   const isSelected = inquiry.id === selectedInquiry?.id;
-                  const name = getText(inquiry.customer, ["name", "customerName"], "이름 없음");
-                  const company = getText(inquiry.customer, ["company", "companyName"], "");
-                  const subject = getText(inquiry.metadata, ["subject", "title"], inquiry.content);
+                  const name = getContactText(inquiry.customer, ["name", "customerName"], "이름 없음");
+                  const company = getContactText(inquiry.customer, ["company", "companyName"], "");
+                  const subject = getContactText(inquiry.metadata, ["subject", "title"], inquiry.content);
 
                   return (
                     <button
@@ -220,8 +145,7 @@ export default function InquiriesPage() {
               </div>
             ) : (
               <div className="flex min-h-80 flex-col items-center justify-center px-6 text-center">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-cyan/8 text-brand-teal/45"><Search className="size-5" /></span>
-                <p className="mt-4 text-sm font-bold text-brand-deep">표시할 문의가 없습니다</p>
+                <p className="text-sm font-bold text-brand-deep">표시할 문의가 없습니다</p>
                 <p className="mt-1 text-[11px] text-brand-teal/45">검색어나 채널 필터를 변경해 보세요.</p>
               </div>
             )}
@@ -234,7 +158,7 @@ export default function InquiriesPage() {
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.12em] text-brand-teal/40 uppercase">문의 상세</p>
                     <h3 className="mt-2 text-sm font-bold leading-6 text-brand-deep">
-                      {getText(selectedInquiry.metadata, ["subject", "title"], selectedInquiry.content)}
+                      {getContactText(selectedInquiry.metadata, ["subject", "title"], selectedInquiry.content)}
                     </h3>
                   </div>
                   <Badge variant="secondary" className="rounded-full">{selectedInquiry.source}</Badge>
@@ -242,16 +166,16 @@ export default function InquiriesPage() {
 
                 <div className="mt-5 rounded-xl border border-brand-teal/10 bg-white p-4">
                   <dl className="space-y-3.5 text-[11px]">
-                    <Detail icon={UserRound} label="문의자" value={getText(selectedInquiry.customer, ["name", "customerName"])} />
-                    <Detail icon={Building2} label="회사" value={getText(selectedInquiry.customer, ["company", "companyName"])} />
-                    <Detail icon={Mail} label="이메일" value={getText(selectedInquiry.customer, ["email"])} />
-                    <Detail icon={Tag} label="외부 문의 ID" value={selectedInquiry.externalId || "-"} />
-                    <Detail icon={CalendarDays} label="접수 일시" value={formatDate(selectedInquiry.createdAt)} />
+                    <Detail label="문의자" value={getContactText(selectedInquiry.customer, ["name", "customerName"])} />
+                    <Detail label="회사" value={getContactText(selectedInquiry.customer, ["company", "companyName"])} />
+                    <Detail label="이메일" value={getContactText(selectedInquiry.customer, ["email"])} />
+                    <Detail label="외부 문의 ID" value={selectedInquiry.externalId || "-"} />
+                    <Detail label="접수 일시" value={formatDate(selectedInquiry.createdAt)} />
                   </dl>
                 </div>
 
                 <div className="mt-4">
-                  <div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-brand-deep"><MessageSquareText className="size-4 text-brand-cyan" /> 문의 내용</div>
+                  <div className="mb-2 text-[11px] font-bold text-brand-deep">문의 내용</div>
                   <p className="whitespace-pre-wrap rounded-xl border border-brand-teal/10 bg-white p-4 text-[11px] leading-5.5 text-brand-teal/70">{selectedInquiry.content}</p>
                 </div>
 
@@ -276,17 +200,14 @@ export default function InquiriesPage() {
 }
 
 function Detail({
-  icon: Icon,
   label,
   value,
 }: {
-  icon: typeof UserRound;
   label: string;
   value: string;
 }) {
   return (
     <div className="flex items-center gap-3">
-      <Icon className="size-4 shrink-0 text-brand-cyan" />
       <div className="min-w-0">
         <dt className="text-brand-teal/40">{label}</dt>
         <dd className="mt-0.5 truncate font-semibold text-brand-deep">{value}</dd>

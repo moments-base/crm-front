@@ -134,11 +134,10 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+    <div className="w-full">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Badge variant="secondary" className="mb-2 rounded-full px-2.5 py-1">
-            <span className="size-1.5 rounded-full bg-brand-cyan" />
             Contact API
           </Badge>
           <h2 className="text-2xl font-bold tracking-tight text-brand-deep sm:text-3xl">
@@ -185,10 +184,7 @@ export default function DashboardPage() {
               </div>
             ) : keys.length === 0 ? (
               <div className="flex min-h-52 flex-col items-center justify-center px-6 text-center">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-teal">
-                  <KeyRound className="size-5" />
-                </span>
-                <p className="mt-3 text-xs font-bold text-brand-deep">발급된 문의 키가 없습니다</p>
+                <p className="text-xs font-bold text-brand-deep">발급된 문의 키가 없습니다</p>
                 <p className="mt-1 text-[11px] text-brand-teal/45">첫 문의 키를 발급해 연동을 시작하세요.</p>
               </div>
             ) : (
@@ -206,9 +202,6 @@ export default function DashboardPage() {
                       className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] md:items-center md:px-6"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-teal">
-                          <KeyRound className="size-4.5" />
-                        </span>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-brand-deep">{key.name}</p>
                           <p className="mt-0.5 truncate font-mono text-[10px] text-brand-teal/40">{key.id}</p>
@@ -239,9 +232,6 @@ export default function DashboardPage() {
 
         <Card className="rounded-2xl border-brand-teal/12 bg-brand-cyan/[0.055] shadow-none">
           <CardHeader className="p-5 pb-0">
-            <span className="mb-2 flex size-9 items-center justify-center rounded-xl bg-white text-brand-teal shadow-sm">
-              <ShieldCheck className="size-4.5" />
-            </span>
             <CardTitle className="text-sm">연동 방법</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 pt-4 text-[11px] leading-5 text-brand-teal/65">
