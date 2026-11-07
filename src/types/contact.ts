@@ -9,11 +9,10 @@ export interface ContactCreateRequest {
   rawData?: ContactData;
 }
 
-export type ContactUpdateRequest = ContactCreateRequest;
-
 export interface ContactResponse extends ContactCreateRequest {
   id: string;
   memberId: string;
+  status: "PENDING" | "IN_PROGRESS" | "COMPLETED";
   createdAt: string;
   updatedAt: string;
 }

@@ -25,7 +25,7 @@ export function SiteFooter() {
             </span>
             <span className="text-slate-300">·</span>
             <span className="text-xs sm:text-sm font-medium text-slate-500">
-              이메일로 시작된 영업을 관리하는 솔루션
+              고객 문의를 한곳에 모으는 문의 관리 서비스
             </span>
           </div>
         </div>

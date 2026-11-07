@@ -14,13 +14,19 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json()) as Partial<WebsiteContactRequest>;
+  let body: Partial<WebsiteContactRequest>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ message: "올바른 JSON 요청이 필요합니다." }, { status: 400 });
+  }
 
   if (
-    !body.name?.trim() ||
-    !body.email?.trim() ||
-    !body.type ||
-    !body.content?.trim()
+    !body ||
+    typeof body.name !== "string" || !body.name.trim() ||
+    typeof body.email !== "string" || !body.email.trim() ||
+    !["SERVICE_USE", "ACCOUNT", "BILLING", "PARTNERSHIP", "OTHER"].includes(body.type ?? "") ||
+    typeof body.content !== "string" || !body.content.trim()
   ) {
     return NextResponse.json(
       { message: "필수 문의 정보가 누락되었습니다." },
@@ -44,14 +50,16 @@ export async function POST(request: Request) {
   };
 
   try {
-    const response = await fetch(`${apiBaseUrl}/api/contacts`, {
+    const url = new URL(`${apiBaseUrl.replace(/\/$/, "")}/api/contacts`);
+    url.searchParams.set("key", contactKey);
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Contact-Key": contactKey,
       },
       body: JSON.stringify(payload),
       cache: "no-store",
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!response.ok) {

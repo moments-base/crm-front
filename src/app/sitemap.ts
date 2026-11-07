@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "./blog/_lib/blog";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
+import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllBlogPosts();
@@ -26,12 +25,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/privacy`,
+      url: `${siteUrl}/contact`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteUrl}/documents/privacy`,
       changeFrequency: "yearly",
       priority: 0.2,
     },
     {
-      url: `${siteUrl}/terms`,
+      url: `${siteUrl}/documents/terms`,
       changeFrequency: "yearly",
       priority: 0.2,
     },

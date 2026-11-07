@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "개인정보 처리방침",
   description: "MomentsBase(미니스튜디오)의 개인정보 처리방침입니다.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/documents/privacy" },
 };
 
 export default function PrivacyPolicyPage() {

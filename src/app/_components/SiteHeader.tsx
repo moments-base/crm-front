@@ -12,6 +12,8 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
+  { href: "/#features", title: "주요 기능" },
+  { href: "/#how-it-works", title: "연동 방법" },
   { href: "/blog", title: "블로그" },
 ];
 
@@ -68,7 +70,7 @@ export function SiteHeader() {
               </div>
 
               <Link
-                href="/dashboard/home"
+                href="/dashboard"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
                 <span>대시보드</span>

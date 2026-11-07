@@ -11,6 +11,11 @@ export interface GoogleAuthPayload {
   redirectUri: string;
 }
 
+export interface UserUpdateRequest {
+  name: string;
+  picture?: string;
+}
+
 export interface UserResponse {
   id?: string;
   email?: string;

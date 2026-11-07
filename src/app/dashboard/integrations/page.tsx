@@ -13,11 +13,12 @@ const routeHandlerExample = `// app/api/inquiries/route.ts
 export async function POST(request: Request) {
   const inquiry = await request.json();
 
-  const response = await fetch("${apiBaseUrl}/api/contacts", {
+  const url = new URL("${apiBaseUrl}/api/contacts");
+  url.searchParams.set("key", process.env.MOMENTSBASE_CONTACT_KEY!);
+  const response = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Contact-Key": process.env.MOMENTSBASE_CONTACT_KEY!,
     },
     body: JSON.stringify({
       source: "WEBSITE",
@@ -63,7 +64,7 @@ export default function IntegrationsPage() {
           <div className="mt-5 flex flex-wrap items-center gap-4 text-[11px] text-brand-teal/45">
             <span>약 5분</span>
             <span>Next.js 예제</span>
-            <span>2026년 11월 6일 업데이트</span>
+            <span>2026년 11월 8일 업데이트</span>
           </div>
         </header>
 
@@ -72,7 +73,7 @@ export default function IntegrationsPage() {
             <section id="overview">
               <h3 className="text-xl font-bold tracking-tight text-brand-deep">먼저, 전체 흐름을 살펴볼게요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
-                방문자가 문의 폼을 제출하면 브라우저는 여러분의 서버로 내용을 보냅니다. 서버는 문의 키를 헤더에 담아 MomentsBase로 전달합니다. 문의 키가 브라우저에 노출되지 않는 구조가 핵심입니다.
+                방문자가 문의 폼을 제출하면 브라우저는 여러분의 서버로 내용을 보냅니다. 서버는 문의 키를 key 쿼리 파라미터에 담아 MomentsBase로 전달합니다. 문의 키가 브라우저에 노출되지 않는 구조가 핵심입니다.
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {["문의 폼 제출", "서버에서 키 추가", "대시보드에서 확인"].map((label, index) => (
@@ -88,7 +89,7 @@ export default function IntegrationsPage() {
               <p className="text-[10px] font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 1</p>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-brand-deep">문의 키를 발급하세요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
-                문의 키 화면에서 연동 환경을 알아보기 쉬운 이름으로 키를 만드세요. 원본 키는 발급 직후 한 번만 보이므로 바로 복사해 서버 환경 변수에 저장해야 합니다.
+                문의 키 화면에서 연동 환경을 알아보기 쉬운 이름으로 키를 만드세요. 발급된 키를 복사해 서버 환경 변수에 저장하세요.
               </p>
               <div className="mt-5 flex items-start gap-3 rounded-2xl border border-brand-amber/20 bg-brand-amber/[0.07] p-5">
                 <p className="text-xs leading-6 text-amber-950/70">

@@ -9,9 +9,8 @@ const apiBaseUrl = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080"
 ).replace(/\/$/, "");
 
-const curlExample = `curl -X POST '${apiBaseUrl}/api/contacts' \\
+const curlExample = `curl -X POST '${apiBaseUrl}/api/contacts?key=YOUR_CONTACT_KEY' \\
   -H 'Content-Type: application/json' \\
-  -H 'X-Contact-Key: YOUR_CONTACT_KEY' \\
   -d '{
     "source": "WEBSITE",
     "content": "도입 상담을 받고 싶습니다.",
@@ -27,11 +26,12 @@ const curlExample = `curl -X POST '${apiBaseUrl}/api/contacts' \\
     }
   }'`;
 
-const fetchExample = `const response = await fetch("${apiBaseUrl}/api/contacts", {
+const fetchExample = `const url = new URL("${apiBaseUrl}/api/contacts");
+url.searchParams.set("key", process.env.MOMENTSBASE_CONTACT_KEY!);
+const response = await fetch(url, {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "X-Contact-Key": process.env.MOMENTSBASE_CONTACT_KEY,
   },
   body: JSON.stringify({
     source: "WEBSITE",
@@ -111,12 +111,12 @@ export default function ApiDocsPage() {
           <section id="authentication" className="scroll-mt-28 border-t border-brand-teal/10 pt-9 mt-9">
             <h3 className="text-lg font-bold text-brand-deep">인증</h3>
             <p className="mt-3 text-xs leading-6 text-brand-teal/65 sm:text-sm">
-              모든 문의 생성 요청에는 발급받은 문의 키를 <code className="rounded bg-brand-cyan/8 px-1.5 py-0.5 font-mono text-brand-deep">X-Contact-Key</code> 헤더로 전달해야 합니다.
+              모든 문의 생성 요청에는 발급받은 문의 키를 <code className="rounded bg-brand-cyan/8 px-1.5 py-0.5 font-mono text-brand-deep">key</code> 쿼리 파라미터로 전달해야 합니다.
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-brand-teal/12 bg-white p-5">
-                <p className="text-xs font-bold text-brand-deep">헤더 이름</p>
-                <code className="mt-1 block font-mono text-[11px] text-brand-teal">X-Contact-Key</code>
+                <p className="text-xs font-bold text-brand-deep">쿼리 파라미터 이름</p>
+                <code className="mt-1 block font-mono text-[11px] text-brand-teal">key</code>
               </div>
               <div className="rounded-2xl border border-brand-teal/12 bg-white p-5">
                 <p className="text-xs font-bold text-brand-deep">보관 위치</p>

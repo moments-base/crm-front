@@ -5,7 +5,6 @@ import {
   LoaderCircle,
   RefreshCw,
   Search,
-  Trash2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,12 +31,12 @@ export default function InquiriesPage() {
     setSelectedId,
     isLoading,
     loadError,
-    deletingId,
+    detailError,
+    detailLoading,
     sources,
     filteredInquiries,
     selectedInquiry,
     loadInquiries,
-    deleteInquiry,
   } = useInquiries();
 
   return (
@@ -152,7 +151,11 @@ export default function InquiriesPage() {
           </div>
 
           <aside className="border-t border-brand-teal/10 bg-slate-50/45 xl:border-t-0">
-            {selectedInquiry ? (
+            {detailLoading ? (
+              <p className="p-6 text-xs text-brand-teal">문의 상세를 불러오는 중...</p>
+            ) : detailError ? (
+              <div className="p-6"><p role="alert" className="text-xs text-red-600">{detailError}</p><Button variant="outline" className="mt-3" onClick={() => void loadInquiries()}>다시 시도</Button></div>
+            ) : selectedInquiry ? (
               <div className="sticky top-20 p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -166,6 +169,7 @@ export default function InquiriesPage() {
 
                 <div className="mt-5 rounded-xl border border-brand-teal/10 bg-white p-4">
                   <dl className="space-y-3.5 text-[11px]">
+                    <Detail label="상태" value={{ PENDING: "접수 대기", IN_PROGRESS: "처리 중", COMPLETED: "처리 완료" }[selectedInquiry.status] ?? "-"} />
                     <Detail label="문의자" value={getContactText(selectedInquiry.customer, ["name", "customerName"])} />
                     <Detail label="회사" value={getContactText(selectedInquiry.customer, ["company", "companyName"])} />
                     <Detail label="이메일" value={getContactText(selectedInquiry.customer, ["email"])} />
@@ -179,15 +183,7 @@ export default function InquiriesPage() {
                   <p className="whitespace-pre-wrap rounded-xl border border-brand-teal/10 bg-white p-4 text-[11px] leading-5.5 text-brand-teal/70">{selectedInquiry.content}</p>
                 </div>
 
-                <Button
-                  variant="outline"
-                  className="mt-5 w-full rounded-xl text-red-600 hover:bg-red-50 hover:text-red-700"
-                  disabled={deletingId === selectedInquiry.id}
-                  onClick={() => void deleteInquiry(selectedInquiry)}
-                >
-                  {deletingId === selectedInquiry.id ? <LoaderCircle className="animate-spin" /> : <Trash2 />}
-                  문의 삭제
-                </Button>
+
               </div>
             ) : (
               <div className="flex min-h-80 items-center justify-center px-6 text-center text-[11px] text-brand-teal/40">문의를 선택하면 상세 정보가 표시됩니다.</div>

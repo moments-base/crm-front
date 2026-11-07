@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Check,
   Clipboard,
-  Clock3,
   Eye,
   EyeOff,
   KeyRound,
@@ -51,7 +50,6 @@ export default function DashboardPage() {
   const [isSecretVisible, setIsSecretVisible] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [keyName, setKeyName] = useState("웹사이트 문의 연동");
-  const [until, setUntil] = useState("");
   const [formError, setFormError] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -60,7 +58,7 @@ export default function DashboardPage() {
     setLoadError("");
 
     try {
-      const response = await apiCaller.get<ContactKeyResponse[]>("/api/keys");
+      const response = await apiCaller.get<ContactKeyResponse[]>("/api/contacts/keys");
       setKeys(response);
     } catch {
       setLoadError("문의 키 목록을 불러오지 못했습니다.");
@@ -92,9 +90,8 @@ export default function DashboardPage() {
       const response = await apiCaller.post<
         ContactKeyCreateResponse,
         ContactKeyCreateRequest
-      >("/api/keys", {
+      >("/api/contacts/keys", {
         name: keyName.trim(),
-        until: until ? new Date(`${until}T23:59:59`).toISOString() : null,
       });
       setCreatedKey(response);
       await loadKeys();
@@ -112,7 +109,7 @@ export default function DashboardPage() {
 
     setDeletingId(key.id);
     try {
-      await apiCaller.delete(`/api/keys/${key.id}`);
+      await apiCaller.delete(`/api/contacts/keys/${key.id}`);
       setKeys((current) => current.filter((item) => item.id !== key.id));
     } catch {
       setLoadError("문의 키를 삭제하지 못했습니다.");
@@ -162,11 +159,11 @@ export default function DashboardPage() {
             <div>
               <CardTitle>발급된 키</CardTitle>
               <CardDescription className="mt-1">
-                원본 키는 발급 직후 한 번만 확인할 수 있습니다.
+                발급된 키를 확인하고 관리할 수 있습니다.
               </CardDescription>
             </div>
             <Badge variant="outline" className="rounded-full">
-              {keys.filter((key) => !key.expired).length}개 활성
+              {keys.length}개
             </Badge>
           </CardHeader>
           <CardContent className="p-0">
@@ -192,7 +189,7 @@ export default function DashboardPage() {
                 <div className="hidden grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-6 py-3 text-[11px] font-bold tracking-wide text-brand-teal/45 uppercase md:grid">
                   <span>이름</span>
                   <span>생성일</span>
-                  <span>만료일</span>
+                  <span>키 확인</span>
                   <span />
                 </div>
                 <div className="divide-y divide-brand-teal/8">
@@ -209,9 +206,7 @@ export default function DashboardPage() {
                       </div>
                       <p className="text-[11px] text-brand-teal/55">{formatDate(key.createdAt)}</p>
                       <div>
-                        <Badge variant={key.expired ? "warning" : "secondary"} className="rounded-full">
-                          {key.expired ? "만료됨" : formatDate(key.until)}
-                        </Badge>
+                        <Button variant="outline" size="sm" onClick={() => { setCreatedKey(key); setIsCreateOpen(true); }}><Eye className="size-4" /> 키 보기</Button>
                       </div>
                       <button
                         type="button"
@@ -235,7 +230,7 @@ export default function DashboardPage() {
             <CardTitle className="text-sm">연동 방법</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 pt-4 text-[11px] leading-5 text-brand-teal/65">
-            <p>문의 생성 요청의 <code className="font-mono text-brand-deep">X-Contact-Key</code> 헤더에 발급 키를 넣으세요.</p>
+            <p>문의 생성 요청의 <code className="font-mono text-brand-deep">key</code> 쿼리 파라미터에 발급 키를 넣으세요.</p>
             <p>키는 생성 직후 복사해 서버 환경 변수 등 안전한 곳에 보관하세요.</p>
             <p>사용하지 않는 키는 즉시 삭제하고 새 키로 교체하세요.</p>
           </CardContent>
@@ -248,7 +243,7 @@ export default function DashboardPage() {
             <div className="flex items-start justify-between border-b border-brand-teal/10 px-6 py-5">
               <div>
                 <h3 id="create-key-title" className="text-lg font-bold text-brand-deep">
-                  {createdKey ? "문의 키가 발급되었어요" : "새 문의 키 발급"}
+                  {createdKey ? "문의 키 확인" : "새 문의 키 발급"}
                 </h3>
                 <p className="mt-1 text-[11px] leading-5 text-brand-teal/55">
                   {createdKey ? "아래 키를 지금 복사해 안전하게 보관하세요." : "연동 환경을 알아볼 수 있는 이름을 입력하세요."}
@@ -277,20 +272,15 @@ export default function DashboardPage() {
                 </div>
                 <div className="flex gap-3 rounded-xl bg-amber-50 px-4 py-3 text-[11px] leading-5 text-amber-900/75">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-amber" />
-                  원본 키는 이 창을 닫은 뒤 다시 확인할 수 없습니다.
+                  문의 키는 서버 환경 변수에 보관하고 외부에 공유하지 마세요.
                 </div>
                 <Button size="lg" className="w-full rounded-xl" onClick={closeDialog}>안전하게 보관했어요</Button>
               </div>
             ) : (
               <form className="p-6" onSubmit={createKey}>
                 <label htmlFor="key-name" className="text-[11px] font-bold text-brand-deep">키 이름</label>
-                <input id="key-name" value={keyName} onChange={(event) => setKeyName(event.target.value)} placeholder="예: 웹사이트 문의 연동" autoFocus className="mt-2 h-11 w-full rounded-xl border border-brand-teal/15 bg-white px-3.5 text-xs text-brand-deep outline-none placeholder:text-brand-teal/30 focus:border-brand-cyan focus:ring-3 focus:ring-brand-cyan/10" />
+                <input id="key-name" maxLength={100} value={keyName} onChange={(event) => setKeyName(event.target.value)} placeholder="예: 웹사이트 문의 연동" autoFocus className="mt-2 h-11 w-full rounded-xl border border-brand-teal/15 bg-white px-3.5 text-xs text-brand-deep outline-none placeholder:text-brand-teal/30 focus:border-brand-cyan focus:ring-3 focus:ring-brand-cyan/10" />
 
-                <label htmlFor="key-until" className="mt-5 block text-[11px] font-bold text-brand-deep">만료일 <span className="font-normal text-brand-teal/40">(선택)</span></label>
-                <div className="relative mt-2">
-                  <Clock3 className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-brand-teal/35" />
-                  <input id="key-until" type="date" value={until} onChange={(event) => setUntil(event.target.value)} className="h-11 w-full rounded-xl border border-brand-teal/15 bg-white pr-3.5 pl-10 text-xs text-brand-deep outline-none focus:border-brand-cyan focus:ring-3 focus:ring-brand-cyan/10" />
-                </div>
 
                 {formError && <p role="alert" className="mt-4 text-[11px] font-semibold text-red-600">{formError}</p>}
                 <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

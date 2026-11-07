@@ -25,7 +25,9 @@ export function useInquiries() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<ContactResponse | null>(null);
+  const [detailError, setDetailError] = useState("");
+  const [detailLoading, setDetailLoading] = useState(false);
 
   const loadInquiries = useCallback(async () => {
     setIsLoading(true);
@@ -76,27 +78,29 @@ export function useInquiries() {
     });
   }, [inquiries, query, source]);
 
-  const selectedInquiry =
+  const selectedSummary =
     filteredInquiries.find((inquiry) => inquiry.id === selectedId) ??
     filteredInquiries[0] ??
     null;
 
-  const deleteInquiry = useCallback(async (inquiry: ContactResponse) => {
-    if (!window.confirm("선택한 문의를 삭제할까요? 이 작업은 되돌릴 수 없습니다.")) {
-      return;
-    }
+  const detailId = selectedSummary?.id;
+  useEffect(() => {
+    if (!detailId) return;
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (controller.signal.aborted) return;
+      setDetail(null);
+      setDetailError("");
+      setDetailLoading(true);
+    });
+    apiCaller.get<ContactResponse>(`/api/contacts/${encodeURIComponent(detailId)}`, { signal: controller.signal })
+      .then((response) => { if (!controller.signal.aborted) setDetail(response); })
+      .catch(() => { if (!controller.signal.aborted) setDetailError("문의 상세를 불러오지 못했습니다."); })
+      .finally(() => { if (!controller.signal.aborted) setDetailLoading(false); });
+    return () => controller.abort();
+  }, [detailId, inquiries]);
 
-    setDeletingId(inquiry.id);
-    try {
-      await apiCaller.delete(`/api/contacts/${inquiry.id}`);
-      setInquiries((current) => current.filter((item) => item.id !== inquiry.id));
-      setSelectedId(null);
-    } catch {
-      setLoadError("문의를 삭제하지 못했습니다.");
-    } finally {
-      setDeletingId(null);
-    }
-  }, []);
+  const selectedInquiry = detail?.id === detailId ? detail : null;
 
   return {
     inquiries,
@@ -108,11 +112,11 @@ export function useInquiries() {
     setSelectedId,
     isLoading,
     loadError,
-    deletingId,
+    detailError: detailId ? detailError : "",
+    detailLoading: Boolean(detailId) && detailLoading,
     sources,
     filteredInquiries,
     selectedInquiry,
     loadInquiries,
-    deleteInquiry,
   };
 }

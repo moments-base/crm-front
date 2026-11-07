@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -45,7 +46,6 @@ export const metadata: Metadata = {
 
 export default async function BlogListPage() {
   const posts = await getAllBlogPosts();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -111,7 +111,7 @@ export default async function BlogListPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white py-12 sm:py-16">
+    <main className="min-h-screen bg-white py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -183,6 +183,6 @@ export default async function BlogListPage() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "서비스 이용약관",
   description: "MomentsBase 서비스 이용약관입니다.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/documents/terms" },
 };
 
 type Term = { title: string; paragraphs?: string[]; items?: string[] };
