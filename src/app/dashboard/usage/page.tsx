@@ -65,7 +65,7 @@ export default function UsagePage() {
                   <Icon className="size-4.5" aria-hidden="true" />
                 </span>
                 <h4 className="mt-4 text-sm font-bold text-brand-deep">{title}</h4>
-                <p className="mt-2 text-[11px] leading-5 text-brand-teal/55">
+                <p className="mt-2 text-mini leading-5 text-brand-teal/55">
                   {description}
                 </p>
               </div>

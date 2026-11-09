@@ -57,7 +57,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <span className="block text-sm font-bold tracking-tight">
               MomentsBase
             </span>
-            <span className="block text-[11px] font-medium text-white/45">
+            <span className="block text-mini font-medium text-white/45">
               Developer Console
             </span>
           </span>
@@ -68,7 +68,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <div className="space-y-7">
           {navigation.map((group) => (
             <section key={group.label}>
-              <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.16em] text-white/35 uppercase">
+              <p className="mb-2 px-3 text-mini font-bold tracking-[0.16em] text-white/35 uppercase">
                 {group.label}
               </p>
               <div className="space-y-1">
@@ -85,7 +85,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       href={item.href}
                       onClick={onNavigate}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors",
                         isActive
                           ? "bg-white/12 text-white shadow-sm"
                           : "text-white/55 hover:bg-white/7 hover:text-white",
@@ -112,7 +112,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/contact"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-white/55 transition-colors hover:bg-white/7 hover:text-white"
+          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-white/55 transition-colors hover:bg-white/7 hover:text-white"
         >
           <CircleHelp className="size-4.5" aria-hidden="true" />
           도움말 및 문의
@@ -121,7 +121,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           href="/dashboard/settings"
           onClick={onNavigate}
           className={cn(
-            "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
+            "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors",
             pathname.startsWith("/dashboard/settings")
               ? "bg-white/12 text-white"
               : "text-white/55 hover:bg-white/7 hover:text-white",
@@ -231,7 +231,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <span className="block text-xs font-bold text-brand-deep">
                 {user?.name || "사용자"}
               </span>
-              <span className="block max-w-40 truncate text-[11px] text-brand-teal/50">
+              <span className="block max-w-40 truncate text-mini text-brand-teal/50">
                 {user?.email || "로그아웃"}
               </span>
             </span>

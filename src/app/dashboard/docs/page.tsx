@@ -77,7 +77,7 @@ export default function ApiDocsPage() {
 
       <div className="grid gap-10 pt-8 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-14">
         <aside className="hidden xl:block">
-          <nav className="sticky top-28 space-y-1 text-[11px]" aria-label="API 문서 목차">
+          <nav className="sticky top-28 space-y-1 text-mini" aria-label="API 문서 목차">
             {[
               ["시작하기", "#getting-started"],
               ["인증", "#authentication"],
@@ -96,7 +96,7 @@ export default function ApiDocsPage() {
           <section id="getting-started" className="scroll-mt-28">
             <div className="flex items-center gap-3">
               <div>
-                <p className="text-[10px] font-bold tracking-widest text-brand-cyan uppercase">Endpoint</p>
+                <p className="text-mini font-bold tracking-widest text-brand-cyan uppercase">Endpoint</p>
                 <h3 className="text-lg font-bold text-brand-deep">문의 생성</h3>
               </div>
             </div>
@@ -116,14 +116,14 @@ export default function ApiDocsPage() {
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-brand-teal/12 bg-white p-5">
                 <p className="text-xs font-bold text-brand-deep">쿼리 파라미터 이름</p>
-                <code className="mt-1 block font-mono text-[11px] text-brand-teal">key</code>
+                <code className="mt-1 block font-mono text-mini text-brand-teal">key</code>
               </div>
               <div className="rounded-2xl border border-brand-teal/12 bg-white p-5">
                 <p className="text-xs font-bold text-brand-deep">보관 위치</p>
-                <p className="mt-1 text-[11px] leading-5 text-brand-teal/60">브라우저 코드가 아닌 서버 환경 변수에 보관하세요.</p>
+                <p className="mt-1 text-mini leading-5 text-brand-teal/60">브라우저 코드가 아닌 서버 환경 변수에 보관하세요.</p>
               </div>
             </div>
-            <Link href="/dashboard" className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-teal hover:text-brand-cyan">
+            <Link href="/dashboard" className="mt-4 inline-flex items-center gap-1.5 text-mini font-bold text-brand-teal hover:text-brand-cyan">
               문의 키 발급하기 <ArrowRight className="size-3.5" />
             </Link>
           </section>
@@ -134,16 +134,16 @@ export default function ApiDocsPage() {
               요청 본문은 <code className="font-mono text-brand-deep">application/json</code> 형식입니다.
             </p>
             <div className="mt-5 overflow-hidden rounded-2xl border border-brand-teal/12 bg-white">
-              <div className="hidden grid-cols-[8rem_6rem_5rem_minmax(0,1fr)] gap-4 bg-slate-50 px-5 py-3 text-[10px] font-bold tracking-wide text-brand-teal/45 uppercase sm:grid">
+              <div className="hidden grid-cols-[8rem_6rem_5rem_minmax(0,1fr)] gap-4 bg-slate-50 px-5 py-3 text-mini font-bold tracking-wide text-brand-teal/45 uppercase sm:grid">
                 <span>필드</span><span>타입</span><span>필수 여부</span><span>설명</span>
               </div>
               <div className="divide-y divide-brand-teal/8">
                 {fields.map(([name, type, required, description]) => (
                   <div key={name} className="grid gap-2 px-5 py-4 sm:grid-cols-[8rem_6rem_5rem_minmax(0,1fr)] sm:items-center sm:gap-4">
                     <code className="font-mono text-xs font-bold text-brand-deep">{name}</code>
-                    <span className="font-mono text-[11px] text-brand-teal/55">{type}</span>
+                    <span className="font-mono text-mini text-brand-teal/55">{type}</span>
                     <Badge variant={required === "필수" ? "warning" : "outline"} className="rounded-full">{required}</Badge>
-                    <p className="text-[11px] leading-5 text-brand-teal/65">{description}</p>
+                    <p className="text-mini leading-5 text-brand-teal/65">{description}</p>
                   </div>
                 ))}
               </div>
@@ -163,7 +163,7 @@ export default function ApiDocsPage() {
             <div className="mt-5 flex items-start gap-3 rounded-2xl border border-brand-cyan/20 bg-brand-cyan/[0.06] p-5">
               <div>
                 <p className="text-xs font-bold text-brand-deep">200 OK</p>
-                <p className="mt-1 text-[11px] leading-5 text-brand-teal/65">
+                <p className="mt-1 text-mini leading-5 text-brand-teal/65">
                   문의가 정상적으로 등록되었습니다. 현재 OpenAPI 명세에는 성공 응답 본문이 정의되어 있지 않습니다.
                 </p>
               </div>

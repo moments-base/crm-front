@@ -25,6 +25,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 --brand-amber: #ff9a00;
 ```
 
+## Typography policy
+
+- Do not specify font sizes with pixel values, including Tailwind arbitrary values such as `text-[11px]`, CSS declarations such as `font-size: 11px`, or inline `fontSize` pixel values.
+- Treat the Tailwind typography scale defined in `src/app/globals.css` as the source of truth and use its corresponding `text-*` utilities.
+
 ## Backend API documentation
 
 - The local backend exposes Swagger UI at `http://localhost:8080/swagger-ui/index.html`.

@@ -61,7 +61,7 @@ export default function IntegrationsPage() {
           <p className="mt-4 max-w-2xl text-xs leading-6 text-brand-teal/65 sm:text-sm sm:leading-7">
             문의 폼과 Contact API 사이에 안전한 서버 경로를 하나 두고, 들어온 고객 문의를 대시보드에서 한 번에 확인해 보세요.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-[11px] text-brand-teal/45">
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-mini text-brand-teal/45">
             <span>약 5분</span>
             <span>Next.js 예제</span>
             <span>2026년 11월 8일 업데이트</span>
@@ -78,7 +78,7 @@ export default function IntegrationsPage() {
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {["문의 폼 제출", "서버에서 키 추가", "대시보드에서 확인"].map((label, index) => (
                   <div key={label} className="rounded-2xl border border-brand-teal/12 bg-white p-4 shadow-[var(--shadow-card)]">
-                    <span className="text-[10px] font-extrabold text-brand-cyan">0{index + 1}</span>
+                    <span className="text-mini font-extrabold text-brand-cyan">0{index + 1}</span>
                     <p className="mt-2 text-xs font-bold text-brand-deep">{label}</p>
                   </div>
                 ))}
@@ -86,7 +86,7 @@ export default function IntegrationsPage() {
             </section>
 
             <section id="issue-key" className="scroll-mt-28">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 1</p>
+              <p className="text-mini font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 1</p>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-brand-deep">문의 키를 발급하세요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
                 문의 키 화면에서 연동 환경을 알아보기 쉬운 이름으로 키를 만드세요. 발급된 키를 복사해 서버 환경 변수에 저장하세요.
@@ -102,7 +102,7 @@ export default function IntegrationsPage() {
             </section>
 
             <section id="server-route" className="scroll-mt-28">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 2</p>
+              <p className="text-mini font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 2</p>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-brand-deep">서버 전송 경로를 만드세요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
                 Next.js Route Handler에서 폼 데이터를 받아 Contact API로 전달합니다. 아래 예제는 현재 프로젝트가 사용하는 App Router 방식입니다.
@@ -113,7 +113,7 @@ export default function IntegrationsPage() {
             </section>
 
             <section id="connect-form" className="scroll-mt-28">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 3</p>
+              <p className="text-mini font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 3</p>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-brand-deep">문의 폼을 연결하세요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
                 이제 브라우저에서는 방금 만든 내부 경로만 호출하면 됩니다. 공개되는 코드에는 문의 키가 포함되지 않습니다.
@@ -124,7 +124,7 @@ export default function IntegrationsPage() {
             </section>
 
             <section id="verify" className="scroll-mt-28">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 4</p>
+              <p className="text-mini font-bold tracking-[0.16em] text-brand-cyan uppercase">Step 4</p>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-brand-deep">테스트 문의를 확인하세요</h3>
               <p className="mt-4 text-sm leading-7 text-brand-teal/70">
                 폼에서 테스트 문의를 한 건 전송한 뒤 문의 조회 화면을 열어 채널, 고객 정보, 문의 내용이 의도대로 표시되는지 확인합니다.
@@ -133,10 +133,10 @@ export default function IntegrationsPage() {
                 <div className="flex items-start gap-3">
                   <div>
                     <p className="text-xs font-bold text-brand-deep">연동 준비가 끝났습니다</p>
-                    <p className="mt-1 text-[11px] leading-5 text-brand-teal/60">실제 폼에서 한 건을 보내 최종 흐름을 확인하세요.</p>
+                    <p className="mt-1 text-mini leading-5 text-brand-teal/60">실제 폼에서 한 건을 보내 최종 흐름을 확인하세요.</p>
                   </div>
                 </div>
-                <Link href="/dashboard/inquiries" className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-brand-teal hover:text-brand-cyan">
+                <Link href="/dashboard/inquiries" className="inline-flex shrink-0 items-center gap-1.5 text-mini font-bold text-brand-teal hover:text-brand-cyan">
                   문의 조회 <ArrowRight className="size-3.5" />
                 </Link>
               </div>
@@ -151,7 +151,7 @@ export default function IntegrationsPage() {
           </div>
 
           <aside className="hidden lg:block">
-            <nav className="sticky top-28 border-l border-brand-teal/12 pl-4 text-[11px]" aria-label="연동 가이드 목차">
+            <nav className="sticky top-28 border-l border-brand-teal/12 pl-4 text-mini" aria-label="연동 가이드 목차">
               <p className="mb-3 font-bold text-brand-deep">이 글의 순서</p>
               {[
                 ["전체 흐름", "#overview"],

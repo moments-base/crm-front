@@ -182,11 +182,11 @@ export default function DashboardPage() {
             ) : keys.length === 0 ? (
               <div className="flex min-h-52 flex-col items-center justify-center px-6 text-center">
                 <p className="text-xs font-bold text-brand-deep">발급된 문의 키가 없습니다</p>
-                <p className="mt-1 text-[11px] text-brand-teal/45">첫 문의 키를 발급해 연동을 시작하세요.</p>
+                <p className="mt-1 text-mini text-brand-teal/45">첫 문의 키를 발급해 연동을 시작하세요.</p>
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-6 py-3 text-[11px] font-bold tracking-wide text-brand-teal/45 uppercase md:grid">
+                <div className="hidden grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-6 py-3 text-mini font-bold tracking-wide text-brand-teal/45 uppercase md:grid">
                   <span>이름</span>
                   <span>생성일</span>
                   <span>키 확인</span>
@@ -201,10 +201,10 @@ export default function DashboardPage() {
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-brand-deep">{key.name}</p>
-                          <p className="mt-0.5 truncate font-mono text-[10px] text-brand-teal/40">{key.id}</p>
+                          <p className="mt-0.5 truncate font-mono text-mini text-brand-teal/40">{key.id}</p>
                         </div>
                       </div>
-                      <p className="text-[11px] text-brand-teal/55">{formatDate(key.createdAt)}</p>
+                      <p className="text-mini text-brand-teal/55">{formatDate(key.createdAt)}</p>
                       <div>
                         <Button variant="outline" size="sm" onClick={() => { setCreatedKey(key); setIsCreateOpen(true); }}><Eye className="size-4" /> 키 보기</Button>
                       </div>
@@ -229,7 +229,7 @@ export default function DashboardPage() {
           <CardHeader className="p-5 pb-0">
             <CardTitle className="text-sm">연동 방법</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 pt-4 text-[11px] leading-5 text-brand-teal/65">
+          <CardContent className="space-y-3 pt-4 text-mini leading-5 text-brand-teal/65">
             <p>문의 생성 요청의 <code className="font-mono text-brand-deep">key</code> 쿼리 파라미터에 발급 키를 넣으세요.</p>
             <p>키는 생성 직후 복사해 서버 환경 변수 등 안전한 곳에 보관하세요.</p>
             <p>사용하지 않는 키는 즉시 삭제하고 새 키로 교체하세요.</p>
@@ -245,7 +245,7 @@ export default function DashboardPage() {
                 <h3 id="create-key-title" className="text-lg font-bold text-brand-deep">
                   {createdKey ? "문의 키 확인" : "새 문의 키 발급"}
                 </h3>
-                <p className="mt-1 text-[11px] leading-5 text-brand-teal/55">
+                <p className="mt-1 text-mini leading-5 text-brand-teal/55">
                   {createdKey ? "아래 키를 지금 복사해 안전하게 보관하세요." : "연동 환경을 알아볼 수 있는 이름을 입력하세요."}
                 </p>
               </div>
@@ -257,9 +257,9 @@ export default function DashboardPage() {
             {createdKey ? (
               <div className="space-y-5 p-6">
                 <div className="rounded-xl border border-brand-cyan/20 bg-brand-cyan/[0.06] p-4">
-                  <p className="mb-2 text-[11px] font-bold text-brand-teal">{createdKey.name}</p>
+                  <p className="mb-2 text-mini font-bold text-brand-teal">{createdKey.name}</p>
                   <div className="flex items-center gap-2">
-                    <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-lg bg-white px-3 py-2.5 font-mono text-[11px] text-brand-deep shadow-sm">
+                    <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-lg bg-white px-3 py-2.5 font-mono text-mini text-brand-deep shadow-sm">
                       {isSecretVisible ? createdKey.key : "••••••••••••••••••••••••••••••••"}
                     </code>
                     <button type="button" onClick={() => setIsSecretVisible((visible) => !visible)} className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand-teal shadow-sm hover:text-brand-deep" aria-label={isSecretVisible ? "키 숨기기" : "키 보기"}>
@@ -270,7 +270,7 @@ export default function DashboardPage() {
                     </button>
                   </div>
                 </div>
-                <div className="flex gap-3 rounded-xl bg-amber-50 px-4 py-3 text-[11px] leading-5 text-amber-900/75">
+                <div className="flex gap-3 rounded-xl bg-amber-50 px-4 py-3 text-mini leading-5 text-amber-900/75">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-amber" />
                   문의 키는 서버 환경 변수에 보관하고 외부에 공유하지 마세요.
                 </div>
@@ -278,11 +278,11 @@ export default function DashboardPage() {
               </div>
             ) : (
               <form className="p-6" onSubmit={createKey}>
-                <label htmlFor="key-name" className="text-[11px] font-bold text-brand-deep">키 이름</label>
+                <label htmlFor="key-name" className="text-mini font-bold text-brand-deep">키 이름</label>
                 <input id="key-name" maxLength={100} value={keyName} onChange={(event) => setKeyName(event.target.value)} placeholder="예: 웹사이트 문의 연동" autoFocus className="mt-2 h-11 w-full rounded-xl border border-brand-teal/15 bg-white px-3.5 text-xs text-brand-deep outline-none placeholder:text-brand-teal/30 focus:border-brand-cyan focus:ring-3 focus:ring-brand-cyan/10" />
 
 
-                {formError && <p role="alert" className="mt-4 text-[11px] font-semibold text-red-600">{formError}</p>}
+                {formError && <p role="alert" className="mt-4 text-mini font-semibold text-red-600">{formError}</p>}
                 <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                   <Button type="button" variant="ghost" className="rounded-xl" onClick={closeDialog}>취소</Button>
                   <Button type="submit" className="rounded-xl" disabled={!keyName.trim() || isCreating}>

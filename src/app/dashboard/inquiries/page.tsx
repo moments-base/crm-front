@@ -52,7 +52,7 @@ export default function InquiriesPage() {
           </p>
         </div>
         <div className="rounded-xl border border-brand-teal/10 bg-white px-5 py-3 shadow-[var(--shadow-card)]">
-          <p className="text-[10px] font-semibold text-brand-teal/45">전체 문의</p>
+          <p className="text-mini font-semibold text-brand-teal/45">전체 문의</p>
           <p className="mt-0.5 text-lg font-bold text-brand-deep">{inquiries.length}</p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function InquiriesPage() {
                 type="button"
                 onClick={() => setSource(item)}
                 className={cn(
-                  "h-8 shrink-0 rounded-lg px-3 text-[11px] font-semibold transition-colors",
+                  "h-8 shrink-0 rounded-lg px-3 text-mini font-semibold transition-colors",
                   source === item
                     ? "bg-brand-deep text-white"
                     : "bg-brand-cyan/[0.06] text-brand-teal/60 hover:bg-brand-cyan/12 hover:text-brand-deep",
@@ -91,7 +91,7 @@ export default function InquiriesPage() {
 
         {loadError && (
           <div className="flex items-center justify-between gap-4 border-b border-red-100 bg-red-50 px-5 py-3">
-            <p className="text-[11px] font-semibold text-red-700">{loadError}</p>
+            <p className="text-mini font-semibold text-red-700">{loadError}</p>
             <Button variant="outline" size="sm" onClick={() => void loadInquiries()}>
               <RefreshCw /> 다시 시도
             </Button>
@@ -100,7 +100,7 @@ export default function InquiriesPage() {
 
         <div className="grid min-h-[36rem] xl:grid-cols-[minmax(0,1fr)_25rem]">
           <div className="min-w-0 xl:border-r xl:border-brand-teal/10">
-            <div className="hidden grid-cols-[7rem_minmax(13rem,1fr)_8rem_8rem_2rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-5 py-3 text-[10px] font-bold tracking-wide text-brand-teal/40 uppercase md:grid">
+            <div className="hidden grid-cols-[7rem_minmax(13rem,1fr)_8rem_8rem_2rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-5 py-3 text-mini font-bold tracking-wide text-brand-teal/40 uppercase md:grid">
               <span>채널</span><span>문의 내용</span><span>문의자</span><span>접수 일시</span><span />
             </div>
 
@@ -130,13 +130,13 @@ export default function InquiriesPage() {
                       <Badge variant="secondary" className="rounded-full">{inquiry.source}</Badge>
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-bold text-brand-deep">{subject}</span>
-                        <span className="mt-1 block truncate text-[11px] text-brand-teal/45">{inquiry.externalId || inquiry.id}</span>
+                        <span className="mt-1 block truncate text-mini text-brand-teal/45">{inquiry.externalId || inquiry.id}</span>
                       </span>
-                      <span className="text-[11px] text-brand-teal/65">
+                      <span className="text-mini text-brand-teal/65">
                         <span className="block font-semibold text-brand-deep/80">{name}</span>
                         {company && <span className="mt-0.5 block truncate text-brand-teal/40">{company}</span>}
                       </span>
-                      <span className="text-[11px] leading-5 text-brand-teal/50">{formatDate(inquiry.createdAt)}</span>
+                      <span className="text-mini leading-5 text-brand-teal/50">{formatDate(inquiry.createdAt)}</span>
                       <ChevronRight className={cn("hidden size-4 md:block", isSelected ? "text-brand-cyan" : "text-brand-teal/25")} />
                     </button>
                   );
@@ -145,7 +145,7 @@ export default function InquiriesPage() {
             ) : (
               <div className="flex min-h-80 flex-col items-center justify-center px-6 text-center">
                 <p className="text-sm font-bold text-brand-deep">표시할 문의가 없습니다</p>
-                <p className="mt-1 text-[11px] text-brand-teal/45">검색어나 채널 필터를 변경해 보세요.</p>
+                <p className="mt-1 text-mini text-brand-teal/45">검색어나 채널 필터를 변경해 보세요.</p>
               </div>
             )}
           </div>
@@ -159,7 +159,7 @@ export default function InquiriesPage() {
               <div className="sticky top-20 p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[10px] font-bold tracking-[0.12em] text-brand-teal/40 uppercase">문의 상세</p>
+                    <p className="text-mini font-bold tracking-[0.12em] text-brand-teal/40 uppercase">문의 상세</p>
                     <h3 className="mt-2 text-sm font-bold leading-6 text-brand-deep">
                       {getContactText(selectedInquiry.metadata, ["subject", "title"], selectedInquiry.content)}
                     </h3>
@@ -168,7 +168,7 @@ export default function InquiriesPage() {
                 </div>
 
                 <div className="mt-5 rounded-xl border border-brand-teal/10 bg-white p-4">
-                  <dl className="space-y-3.5 text-[11px]">
+                  <dl className="space-y-3.5 text-mini">
                     <Detail label="상태" value={{ PENDING: "접수 대기", IN_PROGRESS: "처리 중", COMPLETED: "처리 완료" }[selectedInquiry.status] ?? "-"} />
                     <Detail label="문의자" value={getContactText(selectedInquiry.customer, ["name", "customerName"])} />
                     <Detail label="회사" value={getContactText(selectedInquiry.customer, ["company", "companyName"])} />
@@ -179,14 +179,14 @@ export default function InquiriesPage() {
                 </div>
 
                 <div className="mt-4">
-                  <div className="mb-2 text-[11px] font-bold text-brand-deep">문의 내용</div>
-                  <p className="whitespace-pre-wrap rounded-xl border border-brand-teal/10 bg-white p-4 text-[11px] leading-5.5 text-brand-teal/70">{selectedInquiry.content}</p>
+                  <div className="mb-2 text-mini font-bold text-brand-deep">문의 내용</div>
+                  <p className="whitespace-pre-wrap rounded-xl border border-brand-teal/10 bg-white p-4 text-mini leading-5.5 text-brand-teal/70">{selectedInquiry.content}</p>
                 </div>
 
 
               </div>
             ) : (
-              <div className="flex min-h-80 items-center justify-center px-6 text-center text-[11px] text-brand-teal/40">문의를 선택하면 상세 정보가 표시됩니다.</div>
+              <div className="flex min-h-80 items-center justify-center px-6 text-center text-mini text-brand-teal/40">문의를 선택하면 상세 정보가 표시됩니다.</div>
             )}
           </aside>
         </div>

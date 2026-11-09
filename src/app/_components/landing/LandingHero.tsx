@@ -37,7 +37,7 @@ export function LandingHero() {
         <div className="min-w-0 rounded-2xl border border-brand-teal/15 bg-white shadow-2xl shadow-brand-deep/10">
           <div className="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4">
             <span className="flex items-center gap-2 text-sm font-bold text-brand-deep"><Inbox className="size-4 text-brand-cyan" /> 문의 내역</span>
-            <span className="rounded-full bg-brand-cyan/10 px-2.5 py-1 text-[11px] font-semibold text-brand-teal">예시 화면</span>
+            <span className="rounded-full bg-brand-cyan/10 px-2.5 py-1 text-mini font-semibold text-brand-teal">예시 화면</span>
           </div>
           <div className="p-4 sm:p-6">
             <div className="flex items-center gap-2 rounded-lg bg-background px-3 py-3 text-xs text-brand-teal/65">
@@ -48,20 +48,20 @@ export function LandingHero() {
                 <div key={item.name} className={`rounded-xl border p-3.5 ${index === 0 ? "border-brand-cyan/30 bg-brand-cyan/5" : "border-brand-teal/10"}`}>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-bold text-brand-deep">{item.subject}</p>
-                    <span className="shrink-0 text-[10px] font-semibold text-brand-teal">{item.channel}</span>
+                    <span className="shrink-0 text-mini font-semibold text-brand-teal">{item.channel}</span>
                   </div>
                   <p className="mt-2 text-xs text-brand-teal/70">{item.name} · {item.company}</p>
                 </div>
               ))}
             </div>
             <div className="mt-4 rounded-xl bg-brand-deep p-4 text-white">
-              <p className="text-[11px] font-semibold text-white/60">문의 상세 · 서비스 도입 상담</p>
+              <p className="text-mini font-semibold text-white/60">문의 상세 · 서비스 도입 상담</p>
               <p className="mt-2 text-xs leading-6">웹사이트 문의 폼을 연결하고 싶습니다.<br />도입 방법을 안내받을 수 있을까요?</p>
-              <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3 text-[11px] text-white/70">
+              <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3 text-mini text-white/70">
                 <Code2 className="size-3.5 text-brand-cyan" /> 고객 정보 · 유입 채널 · 접수 일시
               </div>
             </div>
-            <p className="mt-3 text-[10px] leading-5 text-brand-teal/55">기능을 설명하기 위한 가상의 문의 데이터입니다.</p>
+            <p className="mt-3 text-mini leading-5 text-brand-teal/55">기능을 설명하기 위한 가상의 문의 데이터입니다.</p>
           </div>
         </div>
       </div>
