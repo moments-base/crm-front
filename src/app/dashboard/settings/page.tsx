@@ -10,7 +10,6 @@ import { useAuth } from "@/context/AuthContext";
 export default function SettingsPage() {
   const { user, updateProfile, deleteAccount } = useAuth();
   const [name, setName] = useState(user?.name ?? "");
-  const [picture, setPicture] = useState(user?.picture ?? "");
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,7 +23,7 @@ export default function SettingsPage() {
     setMessage("");
     setError("");
     try {
-      await updateProfile({ name: name.trim(), picture: picture.trim() });
+      await updateProfile({ name: name.trim() });
       setMessage("계정 정보를 저장했습니다.");
     } catch {
       setError("계정 정보를 저장하지 못했습니다. 다시 시도해 주세요.");
@@ -70,10 +69,6 @@ export default function SettingsPage() {
               <label className="text-xs font-bold text-brand-deep">
                 이메일
                 <input value={user?.email ?? ""} readOnly className={inputClass + " bg-slate-50"} />
-              </label>
-              <label className="text-xs font-bold text-brand-deep sm:col-span-2">
-                프로필 이미지 URL
-                <input type="url" maxLength={255} value={picture} onChange={(event) => { setPicture(event.target.value); setMessage(""); }} placeholder="https://example.com/profile.jpg" className={inputClass} />
               </label>
             </fieldset>
             <div className="flex items-center justify-end gap-3">
