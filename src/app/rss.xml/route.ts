@@ -1,8 +1,8 @@
+import { siteUrl } from "@/lib/site";
 import { getAllBlogPosts } from "@/app/blog/_lib/blog";
 
 export const dynamic = "force-static";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
 
 function escapeXml(value: string): string {
   return value

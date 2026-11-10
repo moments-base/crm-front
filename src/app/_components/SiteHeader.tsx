@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, LogOut, Menu, X } from "lucide-react";
+import { ArrowRight, LogOut, Menu, X } from "@/components/ui/icons";
 import { useAuth } from "@/context/AuthContext";
 
 interface ItemsType {
@@ -12,9 +12,9 @@ interface ItemsType {
 }
 
 const items: ItemsType[] = [
-  { href: "#plan", title: "플랜 보기"},
+  { href: "/#features", title: "주요 기능" },
+  { href: "/#how-it-works", title: "연동 방법" },
   { href: "/blog", title: "블로그" },
-  { href: "/contact", title: "문의하기" },
 ];
 
 export function SiteHeader() {
@@ -64,13 +64,13 @@ export function SiteHeader() {
                   alt={user?.name || "사용자"}
                   className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
                 />
-                <span className="font-semibold text-primary max-w-[120px] truncate">
+                <span className="font-semibold text-primary max-w-30 truncate">
                   {user?.name || user?.email}
                 </span>
               </div>
 
               <Link
-                href="/dashboard/home"
+                href="/dashboard"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary/90 transition-all shadow-md shadow-primary/20 group"
               >
                 <span>대시보드</span>

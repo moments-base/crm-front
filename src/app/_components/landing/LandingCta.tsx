@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "@/components/ui/icons";
 import { useAuth } from "@/context/AuthContext";
 
 export function LandingCta() {

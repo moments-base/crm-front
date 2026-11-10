@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
+import { serviceFaqs, siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { LandingFaq } from "./_components/landing/LandingFaq";
 import { LandingPain } from "./_components/landing/LandingPain";
 import { LandingFeatures } from "./_components/landing/LandingFeatures";
 import { LandingDemo } from "./_components/landing/LandingDemo";
 import { LandingUseCases } from "./_components/landing/LandingUseCases";
-import { LandingPricing } from "./_components/landing/LandingPricing";
 import { LandingFinalCta } from "./_components/landing/LandingFinalCta";
 import { LandingHero } from "./_components/landing/LandingHero";
 
-const title = "이메일 영업의 답장과 고객 관리를 한곳에서 | MomentsBase";
-const description =
-  "Gmail과 연결해 영업 이메일 발송, 답장 확인, 고객별 영업 단계와 퍼널을 한곳에서 관리하세요.";
+const title = siteTitle;
+const description = siteDescription;
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   keywords: [
-    "이메일 영업 관리",
-    "Gmail CRM",
-    "답장 관리",
-    "영업 퍼널",
-    "소규모 영업팀",
+    "문의 관리",
+    "Contact API",
+    "웹사이트 문의 수집",
+    "문의 폼 연동",
+    "고객 문의 조회",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "이메일 이후의 영업 진행을 관리하는 MomentsBase",
+        alt: "웹사이트 문의 수집과 관리를 위한 MomentsBase",
       },
     ],
   },
@@ -50,52 +50,61 @@ const homepageJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "FAQPage",
+      "@id": `${siteUrl}/#faq`,
+      url: siteUrl,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#software` },
+      mainEntity: serviceFaqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+    {
       "@type": "Organization",
-      "@id": "https://momentsbase.com/#organization",
+      "@id": `${siteUrl}/#organization`,
       name: "MomentsBase",
-      url: "https://momentsbase.com",
-      logo: "https://momentsbase.com/icon.png",
-      description:
-        "Gmail과 연결해 이메일 이후의 영업 진행을 관리하도록 돕는 서비스",
+      url: siteUrl,
+      logo: `${siteUrl}/icon.png`,
+      description,
       knowsAbout: [
-        "이메일 영업 관리",
-        "답장 관리",
-        "영업 파이프라인",
-        "Gmail CRM",
+        "문의 수집",
+        "문의 관리",
+        "Contact API",
+        "웹사이트 문의 폼 연동",
       ],
     },
     {
       "@type": "WebSite",
-      "@id": "https://momentsbase.com/#website",
+      "@id": `${siteUrl}/#website`,
       name: "MomentsBase",
-      url: "https://momentsbase.com",
+      url: siteUrl,
       inLanguage: "ko-KR",
       publisher: {
-        "@id": "https://momentsbase.com/#organization",
+        "@id": `${siteUrl}/#organization`,
       },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://momentsbase.com/#software",
+      "@id": `${siteUrl}/#software`,
       name: "MomentsBase",
-      url: "https://momentsbase.com",
+      url: siteUrl,
       applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Customer Management",
+      applicationSubCategory: "Customer Inquiry Management",
       operatingSystem: "Web",
       inLanguage: "ko-KR",
       description,
       provider: {
-        "@id": "https://momentsbase.com/#organization",
-      },
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "KRW",
+        "@id": `${siteUrl}/#organization`,
       },
       featureList: [
-        "Gmail 연동 이메일 발송",
-        "영업 이메일 답장 확인",
-        "고객별 영업 단계와 퍼널 관리",
+        "문의 키 발급 및 관리",
+        "Contact API를 통한 문의 수집",
+        "문의 검색과 채널별 필터링",
+        "문의 상세 및 고객 정보 조회",
+        "문의 수집량과 채널별 사용량 확인",
       ],
     },
   ],
@@ -103,7 +112,7 @@ const homepageJsonLd = {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-slate-800 selection:bg-primary selection:text-white flex flex-col font-sans">
+    <main className="min-h-screen bg-background text-slate-800 selection:bg-primary selection:text-white flex flex-col font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -115,8 +124,8 @@ export default function LandingPage() {
       <LandingDemo />
       <LandingFeatures />
       <LandingUseCases />
-      <LandingPricing />
+      <LandingFaq />
       <LandingFinalCta />
-    </div>
+    </main>
   );
 }

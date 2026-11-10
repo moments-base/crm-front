@@ -64,8 +64,8 @@
   --color-brand-amber: var(--brand-amber);
 
   /* Tailwind typography scale */
-  --text-mini: 0.75rem;
-  --text-mini--line-height: 1rem;
+  --text-mini: 0.8rem;
+  --text-mini--line-height: 1.15rem;
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.25rem;
   --text-sm: 1rem;

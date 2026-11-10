@@ -13,6 +13,7 @@ import type {
   AuthResponse,
   GoogleAuthPayload,
   UserResponse,
+  UserUpdateRequest,
 } from "@/types/auth";
 import {
   getGoogleOAuthUrl,
@@ -34,6 +35,8 @@ interface AuthContextType {
   ) => Promise<AuthResponse>;
   logout: () => void;
   setUser: (user: AuthUser | null) => void;
+  updateProfile: (data: UserUpdateRequest) => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,31 +49,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // 1. 초기 마운트 시 로컬 스토리지에서 인증 정보 복원
+  // 저장된 사용자 정보 대신 서버에서 현재 세션을 확인합니다.
   useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        if (typeof window !== "undefined") {
-          const storedToken = getAuthToken();
-          const storedUser = localStorage.getItem(STORAGE_KEY_USER);
-
-          if (storedToken) {
-            setToken(storedToken);
-          }
-          if (storedUser) {
-            try {
-              setUser(JSON.parse(storedUser));
-            } catch {
-              localStorage.removeItem(STORAGE_KEY_USER);
-            }
-          }
-        }
-      } catch (err) {
-        console.error("[AuthContext] 로컬 세션 복원 실패:", err);
-      } finally {
-        setIsLoading(false);
+    let active = true;
+    async function restoreSession() {
+      if (!getAuthToken()) {
+        if (active) setIsLoading(false);
+        return;
       }
-    });
+      try {
+        const response = await apiCaller.get<UserResponse>("/api/auth/me");
+        if (!active) return;
+        const currentUser = { ...response, name: response.name || "사용자" };
+        setUser(currentUser);
+        setToken(getAuthToken());
+        localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
+      } catch {
+        if (active) {
+          setUser(null);
+          setToken(null);
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    }
+    void restoreSession();
+    return () => { active = false; };
   }, []);
 
   // 2. apiCaller의 토큰 갱신(401 refresh, 헤더 갱신) 및 403 자동 로그아웃 이벤트 구독
@@ -114,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsLoading(true);
 
       // CSRF 상태 검증 (보안 검사)
-      if (state && !validateOAuthState(state)) {
+      if (!validateOAuthState(state ?? null)) {
         setIsLoading(false);
         throw new Error("CSRF 토큰 불일치: 유효하지 않은 인증 요청입니다.");
       }
@@ -138,6 +142,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           role: userResponse.role,
         };
 
+        if (!authToken) throw new Error("로그인 응답에서 인증 토큰을 확인할 수 없습니다.");
         if (authToken) {
           setToken(authToken);
           setAuthToken(authToken);
@@ -179,15 +184,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [router]);
 
+  const updateProfile = useCallback(async (data: UserUpdateRequest) => {
+    const response = await apiCaller.put<UserResponse, UserUpdateRequest>("/api/auth/me", data);
+    const currentUser = { ...response, name: response.name || "사용자" };
+    setUser(currentUser);
+    localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser));
+  }, []);
+
+  const deleteAccount = useCallback(async () => {
+    await apiCaller.delete("/api/auth/me");
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem(STORAGE_KEY_USER);
+    sessionStorage.removeItem("google_oauth_state");
+    removeAuthToken();
+    router.replace("/login");
+  }, [router]);
+
   const value: AuthContextType = {
     user,
     token,
-    isAuthenticated: Boolean(token || user),
+    isAuthenticated: Boolean(token && user),
     isLoading,
     loginWithGoogle,
     handleGoogleCallback,
     logout,
     setUser,
+    updateProfile,
+    deleteAccount,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

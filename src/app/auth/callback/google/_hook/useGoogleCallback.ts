@@ -23,19 +23,21 @@ export function useGoogleCallback() {
     const error = searchParams.get("error");
 
     if (error || !code) {
-      setStatus("error");
-      setErrorMessage(
-        error
-          ? "Google 로그인이 취소되었거나 승인되지 않았습니다."
-          : "로그인 정보를 확인할 수 없습니다. 다시 로그인해 주세요.",
-      );
+      queueMicrotask(() => {
+        setStatus("error");
+        setErrorMessage(
+          error
+            ? "Google 로그인이 취소되었거나 승인되지 않았습니다."
+            : "로그인 정보를 확인할 수 없습니다. 다시 로그인해 주세요.",
+        );
+      });
       return;
     }
 
     handleGoogleCallback(code, state)
       .then(() => {
         setStatus("success");
-        router.replace("/dashboard/home");
+        router.replace("/dashboard");
       })
       .catch((callbackError: unknown) => {
         console.error("Google OAuth callback failed:", callbackError);

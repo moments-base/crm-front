@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { apiCaller } from "@/lib/apiCaller";
-import type { ContactCreateRequest, ContactInquiryType } from "@/types/contact";
+import type {
+  ContactInquiryType,
+  WebsiteContactRequest,
+} from "@/types/contact";
 import {
   ArrowLeft,
   CheckCircle2,
   Mail,
   MessageCircleQuestion,
   Send,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const categories = [
   { label: "서비스 이용", type: "SERVICE_USE" },
-  { label: "Gmail 연동", type: "ACCOUNT" },
+  { label: "문의 키·계정", type: "ACCOUNT" },
   { label: "요금제·결제", type: "BILLING" },
   { label: "오류 신고", type: "OTHER" },
   { label: "기타", type: "OTHER" },
@@ -34,12 +36,20 @@ export default function ContactPage() {
     setSubmitError("");
 
     try {
-      await apiCaller.post<void, ContactCreateRequest>("/api/contacts", {
-        name: String(form.get("name") ?? "").trim(),
-        email: String(form.get("email") ?? "").trim(),
-        type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
-        content: String(form.get("message") ?? "").trim(),
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(form.get("name") ?? "").trim(),
+          email: String(form.get("email") ?? "").trim(),
+          type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
+          content: String(form.get("message") ?? "").trim(),
+        } satisfies WebsiteContactRequest),
       });
+
+      if (!response.ok) {
+        throw new Error("Contact request failed");
+      }
       setIsSubmitted(true);
     } catch {
       setSubmitError("문의 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.");
@@ -69,7 +79,7 @@ export default function ContactPage() {
               무엇을 도와드릴까요?
             </h1>
             <p className="mt-4 text-sm leading-7 text-slate-200">
-              서비스 이용, Gmail 연동, 요금제에 관한 문의를 남겨주세요. 확인 후
+              서비스 이용, 문의 폼 연결, Contact API 연동에 관한 문의를 남겨주세요. 확인 후
               이메일로 답변드리겠습니다.
             </p>
             <div className="mt-10 rounded-xl border border-white/10 bg-white/5 p-4">

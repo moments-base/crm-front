@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import DashboardShell from "./_components/DashboardShell";
+import type { ReactNode } from "react";
+import { DashboardShell } from "./_components/DashboardShell";
 
 export const metadata: Metadata = {
-  title: "대시보드",
+  title: "API 키 관리",
+  description: "MomentsBase API 키를 발급하고 관리합니다.",
   robots: { index: false, follow: false },
-  alternates: { canonical: "/dashboard" },
 };
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   return <DashboardShell>{children}</DashboardShell>;
 }

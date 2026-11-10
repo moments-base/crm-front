@@ -1,189 +1,67 @@
-"use client";
-
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Mail,
-  MessageSquareReply,
-  MoreHorizontal,
-  UsersRound,
-} from "lucide-react";
+import { ArrowRight, Code2, Inbox, Search } from "@/components/ui/icons";
 
-const conversations = [
-  {
-    company: "오브젝트랩",
-    subject: "도입 일정 문의",
-    status: "답장 도착",
-    active: true,
-  },
-  {
-    company: "스튜디오 모먼트",
-    subject: "제안서 전달",
-    status: "발송 완료",
-    active: false,
-  },
-  {
-    company: "브라이트웍스",
-    subject: "미팅 후속 안내",
-    status: "후속 필요",
-    active: false,
-  },
+const inquiries = [
+  { name: "김모먼트", channel: "WEBSITE", subject: "서비스 도입 상담", company: "모먼트 스튜디오" },
+  { name: "이베이스", channel: "FORM", subject: "프로젝트 견적 문의", company: "베이스랩" },
+  { name: "박고객", channel: "WEBSITE", subject: "이용 방법 문의", company: "오브젝트팀" },
 ];
 
 export function LandingHero() {
-
   return (
-    <section className="relative overflow-hidden px-5 py-14 sm:px-6 sm:py-20 lg:py-24">
-      <div className="pointer-events-none absolute -left-28 top-10 h-80 w-80 rounded-full bg-accent/10 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-highlight/10 blur-[130px]" />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
-        <div className="text-center lg:text-left">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-3.5 py-2 text-xs font-bold text-primary shadow-sm shadow-primary/5">
-            <span className="h-2 w-2 rounded-full bg-highlight" />
-            1인 사업자와 소규모 영업팀을 위한 이메일 영업 관리
-          </div>
-
-          <h1 className="text-[2.25rem] font-extrabold leading-[1.16] tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-[3.45rem]">
-            영업 메일을 보냈다면,
-            <br />
-            이제 <span className="text-primary">답장을 관리할</span>
-            <br className="hidden sm:block" /> 차례입니다.
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base lg:mx-0">
-            누구에게 보냈는지, 누가 답장했는지, 어떤 고객과 영업 중인지. Gmail과
-            연결해 한곳에서 관리하세요.
+    <section className="relative overflow-hidden px-5 py-16 sm:px-6 sm:py-24 lg:py-28">
+      <div className="pointer-events-none absolute -right-24 top-0 size-96 rounded-full bg-brand-cyan/10 blur-[100px]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/25 bg-white px-3.5 py-2 text-xs font-bold text-brand-teal">
+            <span className="size-2 rounded-full bg-brand-amber" /> 문의 수집부터 조회까지, Contact API
           </p>
-
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Link
-              href="/contact"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto"
-            >
-              시작하기
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <h1 className="mt-7 text-4xl font-extrabold leading-[1.2] tracking-tight text-brand-deep sm:text-5xl">
+            고객의 문의가<br />모이는 곳,<br />
+            <span className="text-brand-cyan">MomentsBase.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-sm leading-7 text-brand-teal sm:text-base">
+            웹사이트와 외부 채널의 문의를 하나의 API로 연결하세요.
+            문의 내용과 고객 정보를 모으고, 필요한 문의를 찾고, 유입 현황까지 한곳에서 확인합니다.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-xl bg-brand-deep px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-teal">
+              문의 키 발급하기 <ArrowRight className="size-4" />
+            </Link>
+            <Link href="#how-it-works" className="inline-flex items-center gap-2 rounded-xl border border-brand-teal/20 bg-white px-5 py-3.5 text-sm font-bold text-brand-deep hover:bg-brand-cyan/5">
+              연동 흐름 살펴보기
             </Link>
           </div>
+          <p className="mt-4 text-xs leading-6 text-brand-teal/65">로그인 후 대시보드에서 시작할 수 있습니다.</p>
         </div>
-
-        <div className="relative mx-auto w-full max-w-2xl">
-          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-accent/15 via-transparent to-highlight/10 blur-2xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-2xl shadow-primary/15">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 sm:px-5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                <span className="h-2.5 w-2.5 rounded-full bg-highlight" />
-              </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">
-                데모 화면
-              </span>
+        <div className="min-w-0 rounded-2xl border border-brand-teal/15 bg-white shadow-2xl shadow-brand-deep/10">
+          <div className="flex items-center justify-between gap-3 border-b border-brand-teal/10 px-5 py-4">
+            <span className="flex items-center gap-2 text-sm font-bold text-brand-deep"><Inbox className="size-4 text-brand-cyan" /> 문의 내역</span>
+            <span className="rounded-full bg-brand-cyan/10 px-2.5 py-1 text-mini font-semibold text-brand-teal">예시 화면</span>
+          </div>
+          <div className="p-4 sm:p-6">
+            <div className="flex items-center gap-2 rounded-lg bg-background px-3 py-3 text-xs text-brand-teal/65">
+              <Search className="size-4" /> 내용, 고객명, 이메일로 검색
             </div>
-
-            <div className="grid min-h-[390px] sm:grid-cols-[0.9fr_1.1fr]">
-              <div className="border-b border-slate-100 bg-slate-50/70 p-4 sm:border-b-0 sm:border-r sm:p-5">
-                <div className="mb-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-[11px] font-semibold text-slate-400">
-                      영업 메일
-                    </p>
-                    <p className="mt-0.5 text-sm font-extrabold text-slate-900">
-                      답장함
-                    </p>
+            <div className="mt-4 space-y-2">
+              {inquiries.map((item, index) => (
+                <div key={item.name} className={`rounded-xl border p-3.5 ${index === 0 ? "border-brand-cyan/30 bg-brand-cyan/5" : "border-brand-teal/10"}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-brand-deep">{item.subject}</p>
+                    <span className="shrink-0 text-mini font-semibold text-brand-teal">{item.channel}</span>
                   </div>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
-                    <Mail className="h-4 w-4" />
-                  </span>
+                  <p className="mt-2 text-xs text-brand-teal/70">{item.name} · {item.company}</p>
                 </div>
-
-                <div className="space-y-2">
-                  {conversations.map((item) => (
-                    <div
-                      key={item.company}
-                      className={`rounded-xl border p-3 ${item.active ? "border-primary/20 bg-white shadow-sm" : "border-transparent bg-white/60"}`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-slate-900">
-                            {item.company}
-                          </p>
-                          <p className="mt-1 truncate text-[11px] text-slate-500">
-                            {item.subject}
-                          </p>
-                        </div>
-                        {item.active && (
-                          <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-highlight" />
-                        )}
-                      </div>
-                      <p
-                        className={`mt-2 text-[10px] font-bold ${item.active ? "text-primary" : "text-slate-400"}`}
-                      >
-                        {item.status}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-4 sm:p-5">
-                <div className="flex items-start justify-between border-b border-slate-100 pb-4">
-                  <div>
-                    <p className="text-[11px] font-semibold text-slate-400">
-                      오브젝트랩
-                    </p>
-                    <p className="mt-1 text-sm font-extrabold text-slate-900">
-                      도입 일정 문의
-                    </p>
-                  </div>
-                  <MoreHorizontal className="h-4 w-4 text-slate-400" />
-                </div>
-
-                <div className="space-y-3 py-5">
-                  <div className="mr-8 rounded-xl rounded-tl-sm bg-slate-100 p-3 text-[11px] leading-5 text-slate-600">
-                    보내주신 제안서 확인했습니다. 다음 주 중 간단히 이야기 나눌
-                    수 있을까요?
-                  </div>
-                  <div className="ml-8 rounded-xl rounded-tr-sm bg-primary p-3 text-[11px] leading-5 text-white">
-                    네, 가능한 시간을 정리해서 바로 전달드리겠습니다.
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-primary/15 bg-primary/[0.04] p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <UsersRound className="h-4 w-4 text-primary" />
-                      <span className="text-xs font-bold text-slate-900">
-                        영업 진행 상태
-                      </span>
-                    </div>
-                    <span className="rounded-full bg-highlight/15 px-2.5 py-1 text-[10px] font-bold text-amber-700">
-                      관심 고객
-                    </span>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2">
-                    {["발송", "답장", "미팅", "계약"].map((step, index) => (
-                      <div key={step} className="min-w-0 flex-1">
-                        <div
-                          className={`h-1.5 rounded-full ${index < 2 ? "bg-accent" : "bg-slate-200"}`}
-                        />
-                        <p
-                          className={`mt-1.5 text-center text-[9px] font-semibold ${index < 2 ? "text-primary" : "text-slate-400"}`}
-                        >
-                          {step}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-3 flex items-center gap-2 rounded-xl border border-accent/20 bg-accent/5 p-3 text-[11px] font-semibold text-primary">
-                  <MessageSquareReply className="h-4 w-4 text-accent" />
-                  답장 확인부터 고객 상태 관리까지 한 화면에서
-                </div>
+              ))}
+            </div>
+            <div className="mt-4 rounded-xl bg-brand-deep p-4 text-white">
+              <p className="text-mini font-semibold text-white/60">문의 상세 · 서비스 도입 상담</p>
+              <p className="mt-2 text-xs leading-6">웹사이트 문의 폼을 연결하고 싶습니다.<br />도입 방법을 안내받을 수 있을까요?</p>
+              <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3 text-mini text-white/70">
+                <Code2 className="size-3.5 text-brand-cyan" /> 고객 정보 · 유입 채널 · 접수 일시
               </div>
             </div>
+            <p className="mt-3 text-mini leading-5 text-brand-teal/55">기능을 설명하기 위한 가상의 문의 데이터입니다.</p>
           </div>
         </div>
       </div>

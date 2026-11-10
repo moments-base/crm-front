@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail } from "lucide-react";
+import { Mail } from "@/components/ui/icons";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -25,7 +25,7 @@ export function SiteFooter() {
             </span>
             <span className="text-slate-300">·</span>
             <span className="text-xs sm:text-sm font-medium text-slate-500">
-              이메일로 시작된 영업을 관리하는 솔루션
+              고객 문의를 한곳에 모으는 문의 관리 서비스
             </span>
           </div>
         </div>
@@ -49,14 +49,14 @@ export function SiteFooter() {
               </a>
               <span className="text-slate-300">|</span>
               <Link
-                href="/terms"
+                href="/documents/terms"
                 className="hover:text-primary transition-colors"
               >
                 이용약관
               </Link>
               <span className="text-slate-300">|</span>
               <Link
-                href="/privacy"
+                href="/documents/privacy"
                 className="hover:text-primary font-semibold text-slate-600 transition-colors"
               >
                 개인정보 처리방침

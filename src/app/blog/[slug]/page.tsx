@@ -1,7 +1,8 @@
+import { siteUrl } from "@/lib/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, User } from "lucide-react";
+import { ArrowLeft, Calendar, User } from "@/components/ui/icons";
 import { getBlogPost, getAllBlogPosts } from "@/app/blog/_lib/blog";
 
 interface BlogPostPageProps {
@@ -33,7 +34,7 @@ export async function generateMetadata({
   const canonicalUrl = `/blog/${post.slug}`;
 
   return {
-    title: post.seoTitle,
+    title: { absolute: post.seoTitle.endsWith(" | MomentsBase") ? post.seoTitle : `${post.seoTitle} | MomentsBase` },
     description: post.seoDescription,
     authors: [{ name: post.author }],
     keywords: post.keywords,
@@ -82,11 +83,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
   const postUrl = `${siteUrl}/blog/${post.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    url: postUrl,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": `${siteUrl}/blog#blog` },
     headline: post.title,
     alternativeHeadline: post.seoTitle,
     description: post.seoDescription,
@@ -143,6 +147,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-snug mb-6">
               {post.title}
             </h1>
+
+            <p className="mb-6 text-sm leading-7 text-slate-600">{post.description}</p>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500">
               <div className="flex items-center gap-1.5">

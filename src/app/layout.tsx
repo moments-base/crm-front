@@ -1,10 +1,10 @@
+import { siteUrl, siteDescription, siteTitle } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteFooter, SiteHeader } from "./_components";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com";
 const googleAnalyticsId =
   process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "G-KNKWKC6JL5";
 
@@ -18,20 +18,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
+    default: siteTitle,
     template: "%s | MomentsBase",
   },
-  description:
-    "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
+  description: siteDescription,
   keywords: [
-    "고객 관리",
-    "영업 파이프라인",
-    "고객 퍼널",
-    "세일즈 관리",
-    "영업 기회",
-    "고객 생애주기",
+    "고객 문의 관리",
+    "문의 수집 API",
+    "Contact API",
+    "문의 폼 연동",
+    "문의 검색",
+    "채널별 문의 사용량",
     "MomentsBase",
-    "파이프라인 관리",
+    "문의 키 관리",
     "고객 이해",
   ],
   authors: [{ name: "MomentsBase Team" }],
@@ -53,23 +52,21 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     url: siteUrl,
     siteName: "MomentsBase",
-    title: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
-    description:
-      "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
+        alt: "MomentsBase 문의 수집·관리 서비스",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MomentsBase - 고객을 기억하고 소통하는 스마트 비즈니스 솔루션",
-    description:
-      "고객을 자동으로 기억하고 다음 할 일을 알려주는 스마트 세일즈 및 고객 관리 솔루션",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/service.png"],
   },
   robots: {

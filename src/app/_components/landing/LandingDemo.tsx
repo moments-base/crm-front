@@ -1,68 +1,28 @@
-import { BarChart3, Mail, MessageSquareReply } from "lucide-react";
+import { BarChart3, Search, KeyRound, FileJson } from "@/components/ui/icons";
 
-const demos = [
-  {
-    icon: BarChart3,
-    title: "보낸 메일의 반응을 한눈에",
-    text: "발송 수, 열람률, 답장률과 기간별 추이를 확인하세요.",
-    value: "답장률 18%",
-  },
-  {
-    icon: Mail,
-    title: "Gmail 연결 및 일괄 발송",
-    text: "기존 Gmail 계정을 연결해 메일을 작성하고 발송합니다.",
-    value: "캠페인 3개",
-  },
-  {
-    icon: MessageSquareReply,
-    title: "답장 확인과 고객 관리",
-    text: "답장 온 메일과 다음 영업 대상을 한곳에서 정리합니다.",
-    value: "답장 9건",
-  },
+const features = [
+  { icon: Search, title: "필요한 문의를 빠르게 검색", text: "내용, 고객명, 이메일로 찾고 유입 채널별로 필터링하세요.", detail: "문의 검색 · 채널 필터" },
+  { icon: FileJson, title: "고객과 문의의 맥락을 함께", text: "문의 내용과 고객 이름, 회사, 이메일, 외부 문의 ID와 접수 일시를 상세 화면에서 확인하세요.", detail: "고객 정보 · 문의 내용 · 접수 일시" },
+  { icon: BarChart3, title: "얼마나 들어오는지 한눈에", text: "전체·오늘·이번 달의 문의 건수와 최근 7일 추이, 채널별 사용량을 살펴보세요.", detail: "저장된 문의 기준 집계" },
+  { icon: KeyRound, title: "연동 환경별 문의 키 관리", text: "이름과 만료일을 지정해 키를 발급하고, 사용하지 않는 키는 삭제하세요.", detail: "키 발급 · 목록 조회 · 삭제" },
 ];
 
 export function LandingDemo() {
   return (
-    <section className="bg-background px-5 py-20 sm:px-6 sm:py-28">
+    <section id="features" className="scroll-mt-24 bg-white px-5 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-accent">
-            Product demo
-          </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            메일을 보낸 뒤의 결과까지 확인하세요.
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-            발송, 반응 확인, 다음 영업을 하나의 흐름으로 이어갑니다.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {demos.map(({ icon: Icon, title, text, value }) => (
-            <article
-              key={title}
-              className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm shadow-primary/5 sm:p-7"
-            >
-              <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-white">
-                <Icon className="size-5" />
-              </span>
-              <h3 className="mt-6 text-lg font-extrabold text-slate-900">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              <div className="mt-6 rounded-xl border border-accent/15 bg-accent/5 p-4">
-                <p className="text-[11px] font-semibold text-slate-500">
-                  예시 데이터
-                </p>
-                <p className="mt-1 text-xl font-extrabold text-primary">
-                  {value}
-                </p>
-              </div>
+        <p className="text-xs font-extrabold tracking-[0.2em] text-brand-cyan">FEATURES</p>
+        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-brand-deep sm:text-4xl">문의가 들어온 다음도, 한곳에서.</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {features.map(({ icon: Icon, title, text, detail }) => (
+            <article key={title} className="rounded-2xl border border-brand-teal/10 bg-background p-6 sm:p-8">
+              <Icon className="size-6 text-brand-cyan" />
+              <h3 className="mt-5 text-xl font-bold text-brand-deep">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-brand-teal">{text}</p>
+              <p className="mt-6 text-xs font-semibold text-brand-teal/65">{detail}</p>
             </article>
           ))}
         </div>
-        <p className="mt-5 text-center text-xs text-slate-400">
-          표시된 수치는 제품 사용 방식을 설명하기 위한 예시 데이터입니다.
-        </p>
       </div>
     </section>
   );

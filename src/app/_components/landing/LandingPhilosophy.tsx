@@ -1,4 +1,4 @@
-import { Inbox, Search, Sheet } from "lucide-react";
+import { Inbox, Search, Sheet } from "@/components/ui/icons";
 
 const painPoints = [
   {

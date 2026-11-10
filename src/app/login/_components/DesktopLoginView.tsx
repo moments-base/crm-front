@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2 } from "@/components/ui/icons";
 import type { AuthUser } from "@/types/auth";
 import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";
@@ -20,7 +20,7 @@ export default function DesktopLoginView({
   onGoogleLogin,
 }: DesktopLoginViewProps) {
   return (
-    <div className="mx-auto hidden w-full max-w-6xl overflow-hidden rounded-[28px] border border-primary/10 bg-white shadow-[0_24px_80px_-32px_rgba(34,66,72,0.28)] lg:grid lg:min-h-[660px] lg:grid-cols-[0.88fr_1.12fr]">
+    <div className="mx-auto hidden w-full max-w-6xl overflow-hidden rounded-[28px] border border-primary/10 bg-white shadow-[0_24px_80px_-32px_rgba(34,66,72,0.28)] lg:grid lg:min-h-165 lg:grid-cols-[0.88fr_1.12fr]">
       <section className="flex items-center px-6 py-10 sm:px-12 lg:px-16 lg:py-14">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8">
@@ -48,7 +48,7 @@ export default function DesktopLoginView({
                 님으로 로그인 중입니다.
               </p>
               <Link
-                href="/dashboard/home"
+                href="/dashboard"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 font-semibold text-white transition-colors hover:bg-primary/90"
               >
                 대시보드로 이동
@@ -98,7 +98,7 @@ export default function DesktopLoginView({
             width={560}
             height={560}
             priority
-            className="relative h-auto w-full max-w-[420px] object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
+            className="relative h-auto w-full max-w-105 object-contain drop-shadow-[0_28px_28px_rgba(34,66,72,0.16)]"
           />
         </div>
       </section>
