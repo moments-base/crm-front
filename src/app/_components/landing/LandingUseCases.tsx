@@ -1,4 +1,4 @@
-import { Globe, Code2, Rocket } from "lucide-react";
+import { Globe, Code2, Rocket } from "@/components/ui/icons";
 
 const useCases = [
   { icon: Globe, title: "자체 웹사이트를 운영하는 팀", text: "서비스 소개 페이지의 상담·도입 문의를 기존 폼과 연결해 모아보세요." },

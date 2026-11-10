@@ -2,7 +2,7 @@ import { siteUrl } from "@/lib/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, FileText } from "lucide-react";
+import { ChevronRight, FileText } from "@/components/ui/icons";
 import { getAllBlogPosts } from "./_lib/blog";
 
 export const metadata: Metadata = {

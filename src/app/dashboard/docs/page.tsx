@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "../_components/CodeBlock";
 

@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { CheckCircle2, CircleAlert } from "lucide-react";
+import { CheckCircle2, CircleAlert } from "@/components/ui/icons";
 import { useGoogleCallback } from "./_hook/useGoogleCallback";
 import { HeroDots } from "../../../_components/landing/HeroDots";
 

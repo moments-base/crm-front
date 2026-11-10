@@ -2,7 +2,7 @@ import { siteUrl } from "@/lib/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, User } from "lucide-react";
+import { ArrowLeft, Calendar, User } from "@/components/ui/icons";
 import { getBlogPost, getAllBlogPosts } from "@/app/blog/_lib/blog";
 
 interface BlogPostPageProps {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail } from "lucide-react";
+import { Mail } from "@/components/ui/icons";
 
 export function SiteFooter() {
   const pathname = usePathname();

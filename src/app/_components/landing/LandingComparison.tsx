@@ -1,4 +1,4 @@
-import { Check, Mail, MoveRight, UsersRound } from "lucide-react";
+import { Check, Mail, MoveRight, UsersRound } from "@/components/ui/icons";
 
 export function LandingComparison() {
   return (

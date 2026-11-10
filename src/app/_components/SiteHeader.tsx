@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, LogOut, Menu, X } from "lucide-react";
+import { ArrowRight, LogOut, Menu, X } from "@/components/ui/icons";
 import { useAuth } from "@/context/AuthContext";
 
 interface ItemsType {

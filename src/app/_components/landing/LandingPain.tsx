@@ -1,4 +1,4 @@
-import { Files, Search, ChartNoAxesCombined } from "lucide-react";
+import { Files, Search, ChartNoAxesCombined } from "@/components/ui/icons";
 
 const pains = [
   { icon: Files, title: "여러 곳에 쌓이는 문의", text: "웹사이트와 외부 폼의 문의를 각각 확인하고 있나요?" },

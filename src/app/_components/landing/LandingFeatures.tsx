@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Inbox, KeyRound } from "lucide-react";
+import { ArrowRight, Code2, Inbox, KeyRound } from "@/components/ui/icons";
 
 const steps = [
   { icon: KeyRound, title: "문의 키 발급", description: "대시보드에서 연동 환경을 구분할 이름과 만료일을 정해 문의 키를 만드세요.", detail: "원본 키는 발급 직후 한 번만 표시됩니다." },

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2 } from "@/components/ui/icons";
 import type { AuthUser } from "@/types/auth";
 import signinCharacter from "../../../../public/charactor/signin-charactor.png";
 import GoogleSignInButton from "./GoogleSignInButton";

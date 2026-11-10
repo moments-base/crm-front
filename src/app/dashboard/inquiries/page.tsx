@@ -5,7 +5,7 @@ import {
   LoaderCircle,
   RefreshCw,
   Search,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

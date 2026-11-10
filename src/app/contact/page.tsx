@@ -12,7 +12,7 @@ import {
   Mail,
   MessageCircleQuestion,
   Send,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const categories = [
   { label: "서비스 이용", type: "SERVICE_USE" },

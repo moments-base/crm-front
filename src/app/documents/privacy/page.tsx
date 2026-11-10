@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, Mail } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Mail } from "@/components/ui/icons";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

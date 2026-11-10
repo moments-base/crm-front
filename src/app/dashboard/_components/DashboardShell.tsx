@@ -17,9 +17,10 @@ import {
   Settings,
   Sparkles,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
+import { AgentChat } from "./AgentChat";
 
 const navigation = [
   {
@@ -243,6 +244,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
+      {(user?.id || user?.email) && <AgentChat key={user.id || user.email} userId={(user.id || user.email)!} />}
     </div>
   );
 }

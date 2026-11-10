@@ -1,4 +1,4 @@
-import { BarChart3, Search, KeyRound, FileJson } from "lucide-react";
+import { BarChart3, Search, KeyRound, FileJson } from "@/components/ui/icons";
 
 const features = [
   { icon: Search, title: "필요한 문의를 빠르게 검색", text: "내용, 고객명, 이메일로 찾고 유입 채널별로 필터링하세요.", detail: "문의 검색 · 채널 필터" },

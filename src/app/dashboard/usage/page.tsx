@@ -1,4 +1,4 @@
-import { BarChart3, Clock3, Gauge, Layers3 } from "lucide-react";
+import { BarChart3, Clock3, Gauge, Layers3 } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 

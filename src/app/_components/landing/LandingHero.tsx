@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Inbox, Search } from "lucide-react";
+import { ArrowRight, Code2, Inbox, Search } from "@/components/ui/icons";
 
 const inquiries = [
   { name: "김모먼트", channel: "WEBSITE", subject: "서비스 도입 상담", company: "모먼트 스튜디오" },
