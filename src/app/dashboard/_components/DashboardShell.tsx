@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BarChart3,
   Boxes,
@@ -13,9 +13,9 @@ import {
   Inbox,
   KeyRound,
   LoaderCircle,
+  LogOut,
   Menu,
   Settings,
-  Sparkles,
   X,
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
@@ -47,21 +47,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col bg-brand-deep text-white">
       <div className="flex h-20 items-center border-b border-white/10 px-6">
         <Link
-          href="/dashboard"
+          href="/"
           onClick={onNavigate}
-          className="flex items-center gap-3"
+          className="flex flex-col"
         >
-          <span className="flex size-9 items-center justify-center rounded-xl bg-brand-cyan text-white shadow-lg shadow-black/10">
-            <Sparkles className="size-4.5" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block text-sm font-bold tracking-tight">
-              MomentsBase
-            </span>
-            <span className="block text-mini font-medium text-white/45">
-              Developer Console
-            </span>
-          </span>
+          <span className="text-sm font-bold tracking-tight">MomentBase</span>
+          <span className="text-mini font-medium text-white/45">Dashboard Console</span>
         </Link>
       </div>
 
@@ -138,6 +129,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const profileMenu = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
@@ -158,6 +151,27 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       router.replace("/login");
     }
   }, [isAuthenticated, isLoading, router]);
+
+  useEffect(() => {
+    if (!isProfileMenuOpen) return;
+
+    function closeProfileMenu(event: PointerEvent) {
+      if (profileMenu.current && !profileMenu.current.contains(event.target as Node)) {
+        setIsProfileMenuOpen(false);
+      }
+    }
+
+    function closeProfileMenuWithEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsProfileMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeProfileMenu);
+    document.addEventListener("keydown", closeProfileMenuWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeProfileMenu);
+      document.removeEventListener("keydown", closeProfileMenuWithEscape);
+    };
+  }, [isProfileMenuOpen]);
 
   if (isLoading || !isAuthenticated) {
     return (
@@ -211,7 +225,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </button>
             <div>
               <p className="text-mini font-semibold text-brand-teal/55">
-                Developer Console
+                Dashboard Console
               </p>
               <h1 className="text-base font-bold tracking-tight text-brand-deep">
                 {pageTitle}
@@ -219,25 +233,59 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={logout}
-            className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-brand-cyan/5 sm:px-3"
-            title="로그아웃"
-          >
-            <span className="flex size-9 items-center justify-center rounded-full bg-brand-cyan/14 text-xs font-bold text-brand-deep">
-              {initials}
-            </span>
-            <span className="hidden sm:block">
-              <span className="block text-xs font-bold text-brand-deep">
-                {user?.name || "사용자"}
+          <div ref={profileMenu} className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={isProfileMenuOpen}
+              aria-controls="dashboard-profile-menu"
+              onClick={() => setIsProfileMenuOpen((isOpen) => !isOpen)}
+              className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-brand-cyan/5 sm:px-3"
+            >
+              <span className="flex size-9 items-center justify-center rounded-full bg-brand-cyan/14 text-xs font-bold text-brand-deep">
+                {initials}
               </span>
-              <span className="block max-w-40 truncate text-mini text-brand-teal/50">
-                {user?.email || "로그아웃"}
+              <span className="hidden sm:block">
+                <span className="block text-xs font-bold text-brand-deep">
+                  {user?.name || "사용자"}
+                </span>
+                <span className="block max-w-40 truncate text-mini text-brand-teal/50">
+                  {user?.email || "계정 설정"}
+                </span>
               </span>
-            </span>
-            <ChevronDown className="hidden size-4 text-brand-teal/45 sm:block" />
-          </button>
+              <ChevronDown className="hidden size-4 text-brand-teal/45 sm:block" />
+            </button>
+
+            {isProfileMenuOpen && (
+              <div
+                id="dashboard-profile-menu"
+                role="menu"
+                className="absolute top-full right-0 mt-2 w-40 overflow-hidden rounded-xl border border-brand-teal/10 bg-white p-1.5 shadow-xl shadow-brand-deep/10"
+              >
+                <Link
+                  href="/dashboard/settings"
+                  role="menuitem"
+                  onClick={() => setIsProfileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-brand-teal transition-colors hover:bg-brand-cyan/5 hover:text-brand-deep"
+                >
+                  <Settings className="size-4" aria-hidden="true" />
+                  설정
+                </Link>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setIsProfileMenuOpen(false);
+                    logout();
+                  }}
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-brand-teal transition-colors hover:bg-brand-cyan/5 hover:text-brand-deep"
+                >
+                  <LogOut className="size-4" aria-hidden="true" />
+                  로그아웃
+                </button>
+              </div>
+            )}
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-[96rem] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">

@@ -1,7 +1,7 @@
 {
-  "name": "momentsBase - B2B 파이프라인 & 고객 퍼널 CRM",
-  "short_name": "momentsBase",
-  "description": "대표와 소규모 영업팀을 위한 B2B 영업 파이프라인 및 고객 생애주기 관리 시스템",
+  "name": "MomentsBase - 고객 문의 관리·AI 요약",
+  "short_name": "MomentsBase",
+  "description": "고객 문의를 수집·관리하고 AI 모비로 문의 현황을 확인하는 서비스",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8FAFB",

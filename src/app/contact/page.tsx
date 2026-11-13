@@ -47,6 +47,11 @@ export default function ContactPage() {
         } satisfies WebsiteContactRequest),
       });
 
+      if (response.status === 402) {
+        setSubmitError("문의 저장 한도를 초과했습니다.");
+        return;
+      }
+
       if (!response.ok) {
         throw new Error("Contact request failed");
       }

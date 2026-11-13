@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { ArrowRight, LogOut, Menu, X } from "@/components/ui/icons";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, LogOut, Menu, Settings, X } from "@/components/ui/icons";
 import { useAuth } from "@/context/AuthContext";
 
 interface ItemsType {
@@ -14,14 +14,38 @@ interface ItemsType {
 const items: ItemsType[] = [
   { href: "/#features", title: "주요 기능" },
   { href: "/#how-it-works", title: "연동 방법" },
-  { href: "/blog", title: "블로그" },
+  { href: "/#pricing", title: "요금제" },
+  { href: "/blog", title: "인사이트" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { isAuthenticated, user, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const profileMenu = useRef<HTMLDivElement>(null);
   const isLoginPage = pathname === "/login";
+
+  useEffect(() => {
+    if (!isProfileMenuOpen) return;
+
+    function closeProfileMenu(event: PointerEvent) {
+      if (profileMenu.current && !profileMenu.current.contains(event.target as Node)) {
+        setIsProfileMenuOpen(false);
+      }
+    }
+
+    function closeProfileMenuWithEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsProfileMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeProfileMenu);
+    document.addEventListener("keydown", closeProfileMenuWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeProfileMenu);
+      document.removeEventListener("keydown", closeProfileMenuWithEscape);
+    };
+  }, [isProfileMenuOpen]);
 
   if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
     return null;
@@ -57,16 +81,55 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/5 border border-primary/15 text-xs">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={"/charactor/charator.png"}
-                  alt={user?.name || "사용자"}
-                  className="w-5 h-5 rounded-full object-cover ring-1 ring-primary/20"
-                />
-                <span className="font-semibold text-primary max-w-30 truncate">
-                  {user?.name || user?.email}
-                </span>
+              <div ref={profileMenu} className="relative hidden sm:block">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={isProfileMenuOpen}
+                  aria-controls="header-profile-menu"
+                  onClick={() => setIsProfileMenuOpen((isOpen) => !isOpen)}
+                  className="flex items-center gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 py-1.5 text-xs transition-colors hover:bg-primary/10"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={"/charactor/charactor.png"}
+                    alt=""
+                    className="h-5 w-5 rounded-full object-cover ring-1 ring-primary/20"
+                  />
+                  <span className="max-w-30 truncate font-semibold text-primary">
+                    {user?.name || user?.email}
+                  </span>
+                </button>
+
+                {isProfileMenuOpen && (
+                  <div
+                    id="header-profile-menu"
+                    role="menu"
+                    className="absolute top-full right-0 mt-2 w-40 overflow-hidden rounded-xl border border-primary/10 bg-white p-1.5 shadow-xl shadow-slate-900/10"
+                  >
+                    <Link
+                      href="/dashboard/settings"
+                      role="menuitem"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary"
+                    >
+                      <Settings className="h-4 w-4" aria-hidden="true" />
+                      설정
+                    </Link>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsProfileMenuOpen(false);
+                        logout();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-600 transition-colors hover:bg-primary/5 hover:text-primary"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      로그아웃
+                    </button>
+                  </div>
+                )}
               </div>
 
               <Link
@@ -77,13 +140,6 @@ export function SiteHeader() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
-              <button
-                onClick={logout}
-                title="로그아웃"
-                className="hidden md:inline-flex p-2 rounded-xl text-slate-400 hover:text-primary hover:bg-slate-100 transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
             </div>
           ) : (
             <>

@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: siteUrl,
       changeFrequency: "weekly",
       priority: 1,
+      images: [new URL("/service.png", siteUrl).toString()],
     },
     {
       url: `${siteUrl}/blog`,
