@@ -16,6 +16,7 @@ const items: ItemsType[] = [
   { href: "/#how-it-works", title: "연동 방법" },
   { href: "/#pricing", title: "요금제" },
   { href: "/blog", title: "인사이트" },
+  { href: "/contact", title: "문의하기" },
 ];
 
 export function SiteHeader() {
@@ -183,7 +184,8 @@ export function SiteHeader() {
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors hover:bg-primary/5 hover:text-primary ${
-                  item.href === "/blog" && pathname.startsWith("/blog")
+                  (item.href === "/blog" && pathname.startsWith("/blog")) ||
+                  (item.href === "/contact" && pathname === "/contact")
                     ? "bg-primary/5 text-primary"
                     : "text-slate-600"
                 }`}

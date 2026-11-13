@@ -12,7 +12,7 @@ export function LandingFinalCta() {
           MomentsBase가 고객 문의를 모아볼 공간이 됩니다.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-6 py-3.5 text-sm font-bold text-brand-deep hover:bg-brand-amber/90">
+          <Link href="/dashboard/key" className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-6 py-3.5 text-sm font-bold text-brand-deep hover:bg-brand-amber/90">
             문의 키 발급하기 <ArrowRight className="size-4" />
           </Link>
           <Link href="/contact" className="inline-flex items-center rounded-xl border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">

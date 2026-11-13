@@ -33,7 +33,7 @@ const navigation = [
   {
     label: "개발자",
     items: [
-      { label: "문의 키", href: "/dashboard", icon: KeyRound },
+      { label: "문의 키", href: "/dashboard/key", icon: KeyRound },
       { label: "연동", href: "/dashboard/integrations", icon: Boxes },
       { label: "API 문서", href: "/dashboard/docs", icon: Code2 },
     ],
@@ -66,9 +66,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               <div className="space-y-1">
                 {group.items.map((item) => {
                   const isActive =
-                    item.label === "문의 키"
-                      ? pathname === "/dashboard"
-                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                    pathname === item.href || pathname.startsWith(`${item.href}/`);
                   const Icon = item.icon;
 
                   return (

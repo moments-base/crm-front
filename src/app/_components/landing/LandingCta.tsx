@@ -36,7 +36,7 @@ export function LandingCta() {
           </p>
 
           <Link
-            href={isAuthenticated ? "/dashboard/home" : "/login"}
+            href={isAuthenticated ? "/dashboard" : "/login"}
             className="group mx-auto mt-9 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-highlight px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-highlight/90 sm:w-auto"
           >
             지금 무료로 시작하기
