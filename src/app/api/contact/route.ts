@@ -5,7 +5,7 @@ import type {
 } from "@/types/contact";
 
 export async function POST(request: Request) {
-  const contactKey = process.env.CONTACT_API_KEY;
+  const contactKey = process.env.MOMENTSBASE_CONTACT_KEY;
 
   if (!contactKey) {
     return NextResponse.json(
@@ -34,9 +34,8 @@ export async function POST(request: Request) {
     );
   }
   const apiBaseUrl =
-    process.env.API_BASE_URL ||
-    process.env.NEXT_PUBLIC_API_BASE_URL ||
-    "http://localhost:8080";
+    process.env.MOMENTSBASE_CONTACT_API_BASE_URL ||
+    "https://api.momentsbase.com";
   const payload: ContactCreateRequest = {
     source: "WEBSITE",
     content: body.content.trim(),

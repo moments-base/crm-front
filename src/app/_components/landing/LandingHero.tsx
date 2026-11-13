@@ -25,7 +25,7 @@ export function LandingHero() {
             문의 내용과 고객 정보를 모으고, 필요한 문의를 찾고, 모비에게 문의 현황을 물어보세요.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-xl bg-brand-deep px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-teal">
+            <Link href="/dashboard/key" className="inline-flex items-center gap-2 rounded-xl bg-brand-deep px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-teal">
               문의 키 발급하기 <ArrowRight className="size-4" />
             </Link>
             <Link href="#how-it-works" className="inline-flex items-center gap-2 rounded-xl border border-brand-teal/20 bg-white px-5 py-3.5 text-sm font-bold text-brand-deep hover:bg-brand-cyan/5">

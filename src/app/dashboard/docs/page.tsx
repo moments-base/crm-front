@@ -123,7 +123,7 @@ export default function ApiDocsPage() {
                 <p className="mt-1 text-mini leading-5 text-brand-teal/60">브라우저 코드가 아닌 서버 환경 변수에 보관하세요.</p>
               </div>
             </div>
-            <Link href="/dashboard" className="mt-4 inline-flex items-center gap-1.5 text-mini font-bold text-brand-teal hover:text-brand-cyan">
+            <Link href="/dashboard/key" className="mt-4 inline-flex items-center gap-1.5 text-mini font-bold text-brand-teal hover:text-brand-cyan">
               문의 키 발급하기 <ArrowRight className="size-3.5" />
             </Link>
           </section>
