@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiCaller } from "@/lib/apiCaller";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ export default function UsagePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -20,6 +22,13 @@ export default function UsagePage() {
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [revision]);
+
+  useEffect(() => {
+    const updateNow = () => setNow(Date.now());
+    updateNow();
+    const timer = window.setInterval(updateNow, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   function refresh() {
     setLoading(true);
@@ -32,30 +41,33 @@ export default function UsagePage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-brand-deep sm:text-3xl">사용량</h2>
-          <p className="mt-2 text-sm text-brand-teal/60">AI 누적 사용 금액과 문의 저장 현황을 확인하세요.</p>
+          <p className="mt-2 text-sm text-brand-teal/60">AI 누적 사용량과 문의 저장 현황을 확인하세요.</p>
         </div>
-        <Button variant="outline" onClick={refresh} disabled={loading}>{loading ? "조회 중…" : "새로고침"}</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={refresh} disabled={loading}>{loading ? "조회 중…" : "새로고침"}</Button>
+          <Button asChild><Link href="/contact">업그레이드하기</Link></Button>
+        </div>
       </header>
       {error && <p role="alert" className="rounded-xl bg-brand-amber/10 p-4 text-xs text-brand-deep">{error}{data && " 아래는 마지막 조회 결과입니다."}</p>}
       {loading && <p role="status" className="text-xs text-brand-teal">사용량을 불러오는 중입니다…</p>}
       {data && <div className="grid gap-6 lg:grid-cols-2" aria-busy={loading}>
-        <UsageCard title="AI 사용 금액" description="누적 사용 금액 · 미국 달러(USD) 기준" used={data.aiUsage} limit={data.aiUsageLimit} money />
+        <UsageCard title="AI 사용량" description={formatWeeklyUsagePeriod(now)} used={data.aiUsage} limit={data.aiUsageLimit} token />
         <UsageCard title="문의 저장량" description="현재 저장된 문의 수와 저장 한도" used={data.contactCount} limit={data.contactLimit} />
       </div>}
     </div>
   );
 }
 
-function UsageCard({ title, description, used, limit, money = false }: {
-  title: string; description: string; used?: number; limit?: number; money?: boolean;
+function UsageCard({ title, description, used, limit, token = false }: {
+  title: string; description: string; used?: number; limit?: number; token?: boolean;
 }) {
   const valid = typeof used === "number" && Number.isFinite(used) && used >= 0;
   const hasLimit = typeof limit === "number" && Number.isFinite(limit) && limit >= 0;
   const ratio = valid && hasLimit && limit > 0 ? used / limit * 100 : null;
   const reached = valid && hasLimit && used >= limit;
   const warning = reached || (ratio !== null && ratio >= 80);
-  const format = (value: number) => money
-    ? new Intl.NumberFormat("ko-KR", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(value)
+  const format = (value: number) => token
+    ? new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 4 }).format(value) + " 토큰"
     : value.toLocaleString("ko-KR") + "건";
 
   return (
@@ -76,4 +88,20 @@ function UsageCard({ title, description, used, limit, money = false }: {
       <p className="mt-4 text-xs text-brand-teal/70">{valid && hasLimit ? "잔여 한도 " + format(Math.max(0, limit - used)) : "사용량 또는 한도 정보가 없습니다."}</p>
     </section>
   );
+}
+
+function formatWeeklyUsagePeriod(timestamp: number | null) {
+  if (timestamp === null) return "AI 누적 사용량";
+
+  const now = new Date(timestamp);
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const nextMonday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
+  const remainingMinutes = Math.max(0, Math.ceil((nextMonday.getTime() - timestamp) / 60_000));
+  const days = Math.floor(remainingMinutes / 1_440);
+  const hours = Math.floor((remainingMinutes % 1_440) / 60);
+  const minutes = remainingMinutes % 60;
+  const remaining = [days && `${days}일`, hours && `${hours}시간`, minutes && `${minutes}분`].filter(Boolean).join(" ") || "1분 미만";
+  const dateFormat = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short" });
+
+  return `AI 누적 사용량 · 남은 시간 ${remaining}`;
 }

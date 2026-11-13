@@ -14,7 +14,7 @@ export function LandingHero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/25 bg-white px-3.5 py-2 text-xs font-bold text-brand-teal">
-            <span className="size-2 rounded-full bg-brand-amber" /> 문의 수집부터 조회까지, Contact API
+            <span className="size-2 rounded-full bg-brand-amber" /> 문의 수집부터 AI 활용까지
           </p>
           <h1 className="mt-7 text-4xl font-extrabold leading-[1.2] tracking-tight text-brand-deep sm:text-5xl">
             고객의 문의가<br />모이는 곳,<br />
@@ -22,7 +22,7 @@ export function LandingHero() {
           </h1>
           <p className="mt-6 max-w-lg text-sm leading-7 text-brand-teal sm:text-base">
             웹사이트와 외부 채널의 문의를 하나의 API로 연결하세요.
-            문의 내용과 고객 정보를 모으고, 필요한 문의를 찾고, 유입 현황까지 한곳에서 확인합니다.
+            문의 내용과 고객 정보를 모으고, 필요한 문의를 찾고, 모비에게 문의 현황을 물어보세요.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-xl bg-brand-deep px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-teal">

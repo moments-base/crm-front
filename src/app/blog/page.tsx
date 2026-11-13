@@ -6,7 +6,7 @@ import { ChevronRight, FileText } from "@/components/ui/icons";
 import { getAllBlogPosts } from "./_lib/blog";
 
 export const metadata: Metadata = {
-  title: { absolute: "CRM·고객관리 비즈니스 인사이트 | MomentsBase 블로그" },
+  title: { absolute: "CRM·고객관리 비즈니스 인사이트 | MomentsBase" },
   description:
     "CRM, 고객관리, 마케팅과 비즈니스 성장에 필요한 실무 인사이트를 확인하세요. 고객을 더 깊이 이해하고 관계를 관리하는 방법을 소개합니다.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     canonical: "/blog",
   },
   openGraph: {
-    title: "CRM·고객관리 비즈니스 인사이트 | MomentsBase 블로그",
+    title: "CRM·고객관리 비즈니스 인사이트 | MomentsBase",
     description:
       "CRM, 고객관리, 마케팅과 비즈니스 성장에 필요한 실무 인사이트를 확인하세요.",
     url: "/blog",
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "CRM과 고객관리 비즈니스 인사이트를 전하는 MomentsBase 블로그",
+        alt: "CRM과 고객관리 비즈니스 인사이트를 전하는 MomentsBase",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRM·고객관리 비즈니스 인사이트 | MomentsBase 블로그",
+    title: "CRM·고객관리 비즈니스 인사이트 | MomentsBase",
     description:
       "CRM, 고객관리, 마케팅과 비즈니스 성장에 필요한 실무 인사이트를 확인하세요.",
     images: ["/service.png"],
@@ -52,7 +52,7 @@ export default async function BlogListPage() {
       {
         "@type": "Blog",
         "@id": `${siteUrl}/blog#blog`,
-        name: "MomentsBase CRM·고객관리 블로그",
+        name: "MomentsBase CRM·고객관리 인사이트",
         url: `${siteUrl}/blog`,
         description:
           "CRM, 고객관리, 마케팅과 비즈니스 성장을 위한 실무 인사이트",
@@ -81,7 +81,7 @@ export default async function BlogListPage() {
       },
       {
         "@type": "ItemList",
-        name: "MomentsBase 블로그 글 목록",
+        name: "MomentsBase 인사이트 글 목록",
         numberOfItems: posts.length,
         itemListElement: posts.map((post, index) => ({
           "@type": "ListItem",
@@ -102,7 +102,7 @@ export default async function BlogListPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "블로그",
+            name: "인사이트",
             item: `${siteUrl}/blog`,
           },
         ],

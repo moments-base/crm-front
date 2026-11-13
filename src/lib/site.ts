@@ -2,9 +2,9 @@ export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://momentsbase.com",
 ).origin;
 
-export const siteTitle = "웹사이트 문의 수집·관리 API | MomentsBase";
+export const siteTitle = "고객 문의 관리·AI 요약 서비스 | MomentsBase";
 export const siteDescription =
-  "MomentsBase는 웹사이트와 외부 채널의 고객 문의를 한곳에 모으는 문의 관리 서비스입니다. 문의 키 발급, Contact API 연동, 문의 검색·상세 조회와 채널별 사용량 확인을 지원합니다.";
+  "MomentsBase는 웹사이트와 외부 채널의 고객 문의를 한곳에 모으는 문의 관리 서비스입니다. 문의 키 발급, Contact API 연동, 문의 검색·상세 조회와 AI를 활용한 문의 요약을 지원합니다.";
 
 export const serviceFaqs = [
   {
@@ -21,7 +21,11 @@ export const serviceFaqs = [
   },
   {
     question: "사용량 화면에서는 무엇을 확인하나요?",
-    answer: "저장된 문의를 기준으로 전체·이번 달·오늘의 수집 건수, 최근 7일 추이와 채널별 사용량을 확인합니다. 요금제 한도나 실패한 API 요청 수를 나타내는 통계는 아닙니다.",
+    answer: "현재 저장된 문의 수와 저장 한도, 이번 주 AI 토큰 사용량과 남은 한도를 확인할 수 있습니다. AI 토큰 한도는 매주 월요일 00:00에 갱신됩니다.",
+  },
+  {
+    question: "모비에게 어떤 내용을 물어볼 수 있나요?",
+    answer: "대시보드에서 최근 문의를 요약하거나 아직 처리하지 않은 문의를 확인하는 등 저장된 문의 현황을 대화하듯 물어볼 수 있습니다.",
   },
   {
     question: "문의 키는 어떻게 관리하나요?",

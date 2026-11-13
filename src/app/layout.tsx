@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     "문의 폼 연동",
     "문의 검색",
     "채널별 문의 사용량",
+    "AI 문의 요약",
+    "AI 고객 문의 분석",
+    "문의 관리 AI",
     "MomentsBase",
     "문의 키 관리",
     "고객 이해",
@@ -59,7 +62,7 @@ export const metadata: Metadata = {
         url: "/service.png",
         width: 1200,
         height: 630,
-        alt: "MomentsBase 문의 수집·관리 서비스",
+        alt: "MomentsBase 고객 문의 관리·AI 요약 서비스",
       },
     ],
   },
@@ -96,6 +99,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full bg-white antialiased">
       <head>
+        <link rel="describedby" href="/llms.txt" type="text/markdown" />
         <link
           rel="stylesheet"
           as="style"

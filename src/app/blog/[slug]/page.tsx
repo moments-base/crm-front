@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#224248] transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>블로그 목록으로</span>
+            <span>인사이트 목록으로</span>
           </Link>
         </div>
 
@@ -171,7 +171,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
 
           <section className="mt-16 border-t border-slate-200 pt-8">
-            <h2 className="mb-3 text-sm font-bold text-slate-900">블로그 글</h2>
+            <h2 className="mb-3 text-sm font-bold text-slate-900">인사이트 글</h2>
             <ul className="divide-y divide-slate-100">
               {posts.map((blogPost) => (
                 <li key={blogPost.slug}>
