@@ -186,28 +186,24 @@ export default function DashboardPage() {
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-6 py-3 text-mini font-bold tracking-wide text-brand-teal/45 uppercase md:grid">
+                <div className="hidden grid-cols-[minmax(10rem,1fr)_10rem_3rem] gap-4 border-b border-brand-teal/8 bg-slate-50/70 px-6 py-3 text-mini font-bold tracking-wide text-brand-teal/45 uppercase md:grid">
                   <span>이름</span>
                   <span>생성일</span>
-                  <span>키 확인</span>
                   <span />
                 </div>
                 <div className="divide-y divide-brand-teal/8">
                   {keys.map((key) => (
                     <div
                       key={key.id}
-                      className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(10rem,1fr)_10rem_8rem_3rem] md:items-center md:px-6"
+                      className="grid gap-4 px-5 py-5 md:grid-cols-[minmax(10rem,1fr)_10rem_3rem] md:items-center md:px-6"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-brand-deep">{key.name}</p>
-                          <p className="mt-0.5 truncate font-mono text-mini text-brand-teal/40">{key.id}</p>
+                          <p className="mt-0.5 truncate font-mono text-mini text-brand-teal/40" title={key.key}>{key.key}</p>
                         </div>
                       </div>
                       <p className="text-mini text-brand-teal/55">{formatDate(key.createdAt)}</p>
-                      <div>
-                        <Button variant="outline" size="sm" onClick={() => { setCreatedKey(key); setIsCreateOpen(true); }}><Eye className="size-4" /> 키 보기</Button>
-                      </div>
                       <button
                         type="button"
                         onClick={() => void deleteKey(key)}
