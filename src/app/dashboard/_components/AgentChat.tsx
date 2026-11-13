@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Streamdown } from "streamdown";
+import "streamdown/styles.css";
 import { MessageCircle, Plus, Send, Sparkles, Square, X } from "@/components/ui/icons";
 import { streamAgentChat, type AgentMessage } from "@/lib/agentChat";
 import { cn } from "@/lib/utils";
@@ -117,8 +119,21 @@ export function AgentChat({ userId }: { userId: string }) {
               <div className="ml-8 rounded-2xl rounded-br-md bg-brand-teal px-4 py-3 text-xs leading-6 whitespace-pre-wrap break-words text-white">{turn.question}</div>
               <div className="mr-4">
                 <p className="mb-1.5 flex items-center gap-1.5 text-mini font-semibold text-brand-teal"><Sparkles className="size-3.5 text-brand-cyan" />MomentsBase AI</p>
-                <div className="rounded-2xl rounded-tl-md border border-brand-teal/10 bg-white px-4 py-3 text-xs leading-6 whitespace-pre-wrap break-words text-brand-deep">
-                  {turn.answer || (turn.status === "pending" ? "답변을 준비하고 있어요…" : "완료된 답변이 없습니다.")}
+                <div className="rounded-2xl rounded-tl-md border border-brand-teal/10 bg-white px-4 py-3 text-brand-deep">
+                  {turn.answer ? (
+                    <Streamdown
+                      animated
+                      caret="circle"
+                      isAnimating={turn.status === "pending"}
+                      className="min-w-0 break-words text-xs leading-6 text-brand-deep [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_a]:font-semibold [&_a]:text-brand-cyan [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-3 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-cyan [&_blockquote]:pl-3 [&_blockquote]:text-brand-teal [&_code]:rounded-md [&_code]:bg-brand-cyan/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-mini [&_code]:text-brand-teal [&_h1]:my-3 [&_h1]:text-base [&_h1]:font-bold [&_h2]:my-3 [&_h2]:text-sm [&_h2]:font-bold [&_h3]:my-2 [&_h3]:text-xs [&_h3]:font-bold [&_li]:pl-1 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_p]:my-2 [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-brand-deep [&_pre]:p-3 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-white [&_strong]:font-bold [&_strong]:text-brand-deep [&_table]:my-3 [&_table]:w-full [&_table]:text-left [&_td]:border-t [&_td]:border-brand-teal/10 [&_td]:p-2 [&_th]:bg-surface-muted [&_th]:p-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
+                    >
+                      {turn.answer}
+                    </Streamdown>
+                  ) : (
+                    <p className="text-xs leading-6 text-brand-teal/70">
+                      {turn.status === "pending" ? "답변을 준비하고 있어요…" : "완료된 답변이 없습니다."}
+                    </p>
+                  )}
                 </div>
                 {turn.status === "failed" && <div className="mt-2 flex items-center justify-between gap-2 text-mini text-brand-teal/70"><span>완료되지 않은 대화</span><button type="button" disabled={busy} onClick={() => void send(turn.question)} className="font-semibold text-brand-teal underline underline-offset-4 disabled:opacity-40">다시 시도</button></div>}
               </div>
