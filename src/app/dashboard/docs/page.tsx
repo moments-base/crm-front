@@ -27,7 +27,7 @@ const curlExample = `curl -X POST '${apiBaseUrl}/api/contacts?key=YOUR_CONTACT_K
   }'`;
 
 const fetchExample = `const url = new URL("${apiBaseUrl}/api/contacts");
-url.searchParams.set("key", process.env.MOMENTSBASE_CONTACT_KEY!);
+url.searchParams.set("key", process.env.NEXT_PUBLIC_MOMENTSBASE_CONTACT_KEY!);
 const response = await fetch(url, {
   method: "POST",
   headers: {
