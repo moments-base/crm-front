@@ -23,10 +23,3 @@ export type ContactInquiryType =
   | "BILLING"
   | "PARTNERSHIP"
   | "OTHER";
-
-export interface WebsiteContactRequest {
-  name: string;
-  email: string;
-  type: ContactInquiryType;
-  content: string;
-}

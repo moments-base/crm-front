@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type {
+  ContactCreateRequest,
   ContactInquiryType,
-  WebsiteContactRequest,
 } from "@/types/contact";
 import {
   ArrowLeft,
@@ -22,6 +22,13 @@ const categories = [
   { label: "기타", type: "OTHER" },
 ] satisfies Array<{ label: string; type: ContactInquiryType }>;
 
+const contactApiBaseUrl = (
+  process.env.NEXT_PUBLIC_MOMENTSBASE_CONTACT_API_BASE_URL ||
+  "https://api.momentsbase.com"
+).replace(/\/$/, "");
+
+const contactKey = process.env.NEXT_PUBLIC_MOMENTSBASE_CONTACT_KEY;
+
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -36,15 +43,30 @@ export default function ContactPage() {
     setSubmitError("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      if (!contactKey) {
+        throw new Error("Contact key is not configured");
+      }
+
+      const url = new URL(`${contactApiBaseUrl}/api/contacts`);
+      url.searchParams.set("key", contactKey);
+
+      const payload: ContactCreateRequest = {
+        source: "WEBSITE",
+        content: String(form.get("message") ?? "").trim(),
+        customer: {
           name: String(form.get("name") ?? "").trim(),
           email: String(form.get("email") ?? "").trim(),
+        },
+        metadata: {
           type: String(form.get("category") ?? "OTHER") as ContactInquiryType,
-          content: String(form.get("message") ?? "").trim(),
-        } satisfies WebsiteContactRequest),
+        },
+      };
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
       });
 
       if (response.status === 402) {
