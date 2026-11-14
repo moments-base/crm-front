@@ -22,11 +22,7 @@ const categories = [
   { label: "기타", type: "OTHER" },
 ] satisfies Array<{ label: string; type: ContactInquiryType }>;
 
-const contactApiBaseUrl = (
-  process.env.NEXT_PUBLIC_MOMENTSBASE_CONTACT_API_BASE_URL ||
-  "https://api.momentsbase.com"
-).replace(/\/$/, "");
-
+const contactApiUrl = "https://api.momentsbase.com/api/contacts"
 const contactKey = process.env.NEXT_PUBLIC_MOMENTSBASE_CONTACT_KEY;
 
 export default function ContactPage() {
@@ -47,7 +43,7 @@ export default function ContactPage() {
         throw new Error("Contact key is not configured");
       }
 
-      const url = new URL(`${contactApiBaseUrl}/api/contacts`);
+      const url = new URL(`${contactApiUrl}`);
       url.searchParams.set("key", contactKey);
 
       const payload: ContactCreateRequest = {

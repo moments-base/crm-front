@@ -31,6 +31,7 @@ jobs:
             --build-arg NEXT_PUBLIC_GOOGLE_CLIENT_ID=143453473252-3it9t7b6ter8dgnmtevd8tj63tisbcva.apps.googleusercontent.com \
             --build-arg NEXT_PUBLIC_GOOGLE_REDIRECT_URI=https://momentsbase.com/auth/callback/google \
             --build-arg NEXT_PUBLIC_SITE_URL=https://momentsbase.com \
+            --build-arg NEXT_PUBLIC_MOMENTSBASE_CONTACT_KEY=momentsbase_contact_49271c1c-df6e-4e69-a166-3cb5e4815266 \
             -t ${DOCKER_USER}/frontend:latest .
           docker push ${DOCKER_USER}/frontend:latest
 
